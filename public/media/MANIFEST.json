@@ -1,0 +1,381 @@
+{
+  "generated_by": "media-curator",
+  "total_files": 41,
+  "videos_ok": {
+    "md-cnt-fracture.mp4": true,
+    "md-silicon-sw.mp4": true
+  },
+  "assets": [
+    {
+      "filename": "utrip-fig1.webp",
+      "type": "image",
+      "width": 636,
+      "height": 454,
+      "bytes": 34716,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image1.png",
+      "caption": "Crystallographic representation of the tetragonal anatase lattice with pentavalent Ta5+ substitution on octahedral Ti4+ sites."
+    },
+    {
+      "filename": "utrip-fig2.webp",
+      "type": "image",
+      "width": 832,
+      "height": 260,
+      "bytes": 40772,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image2.png",
+      "caption": "Experimental methodology schematic encompassing substrate cleaning, RF magnetron sputtering under controlled f(O2), high-vacuum thermal crystallization, and multi-technique characterization."
+    },
+    {
+      "filename": "utrip-fig3.webp",
+      "type": "image",
+      "width": 1095,
+      "height": 585,
+      "bytes": 19640,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image3.png",
+      "caption": "Van der Pauw method four-terminal resistance measurement configurations under forward and reverse current polarities."
+    },
+    {
+      "filename": "utrip-fig4.webp",
+      "type": "image",
+      "width": 772,
+      "height": 818,
+      "bytes": 44732,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image4.png",
+      "caption": "Thin film layer formation comparison of vacuum-annealed polycrystalline TTO deposited on glass substrates."
+    },
+    {
+      "filename": "utrip-fig5.webp",
+      "type": "image",
+      "width": 1068,
+      "height": 818,
+      "bytes": 52228,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image5.png",
+      "caption": "Raman spectroscopy comparison of annealed TTO film on glass (blue) against the bare glass baseline spectrum (red)."
+    },
+    {
+      "filename": "utrip-fig6.webp",
+      "type": "image",
+      "width": 526,
+      "height": 502,
+      "bytes": 39928,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image6.png",
+      "caption": "High-resolution stacked GI-XRD diffraction patterns of Ti0.94Ta0.06O2 thin films as a function of sputtering oxygen partial pressure f(O2) (0.00% to 0.95%)."
+    },
+    {
+      "filename": "utrip-fig7.webp",
+      "type": "image",
+      "width": 1241,
+      "height": 771,
+      "bytes": 74418,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image7.png",
+      "caption": "Bulk electrical resistivity (rho) of sputtered Ti0.94Ta0.06O2 thin films plotted as a function of sputtering oxygen partial pressure f(O2), showing the global minimum at f(O2) = 0.20%."
+    },
+    {
+      "filename": "utrip-fig8.webp",
+      "type": "image",
+      "width": 1160,
+      "height": 780,
+      "bytes": 75774,
+      "source": "Personal Research/UTRIP 2026 Christian A Keintjem Report.docx#word/media/image8.png",
+      "caption": "Schematic illustration of native and extrinsic point defect mechanisms in anatase TTO as a function of sputtering oxygen partial pressure f(O2)."
+    },
+    {
+      "filename": "rhac-fig4.webp",
+      "type": "image",
+      "width": 1256,
+      "height": 1010,
+      "bytes": 34926,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_4_Mass_Loading_Capacitance.png",
+      "caption": "Mass loading vs. specific capacitance of RHAC supercapacitor electrodes from RC-discharge measurements."
+    },
+    {
+      "filename": "rhac-fig5.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 642,
+      "bytes": 254466,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_5_Optical_Microscopy_Shim_vs_Mesh_600dpi.png",
+      "caption": "Optical microscopy comparison of stainless steel shim vs. mesh current collectors."
+    },
+    {
+      "filename": "rhac-fig6.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1078,
+      "bytes": 142484,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_6_Torsional_Twisting_Folding_Durability_600dpi.png",
+      "caption": "Torsional twisting and folding mechanical durability comparison of shim vs. mesh electrodes."
+    },
+    {
+      "filename": "rhac-fig7.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 671,
+      "bytes": 76172,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_7_Nyquist_Screening_600dpi.png",
+      "caption": "Corrected Nyquist EIS screening spectra for SMNP, SSCP, and SSHP at 10 mV AC amplitude."
+    },
+    {
+      "filename": "rhac-fig8.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1987,
+      "bytes": 189534,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_8_Bode_Screening_600dpi.png",
+      "caption": "Corrected Bode magnitude and phase EIS screening spectra for SMNP, SSCP, and SSHP."
+    },
+    {
+      "filename": "rhac-fig9.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 839,
+      "bytes": 101818,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_9_EIS_Compaction_Pressures_600dpi.png",
+      "caption": "EIS compaction pressure study on SMHP electrodes across 5, 7, 8, and 10 MPa at 10 mV AC amplitude."
+    },
+    {
+      "filename": "rhac-fig10.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1170,
+      "bytes": 68008,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_10_Nyquist_AC_Amplitude_600dpi.png",
+      "caption": "Nyquist EIS amplitude linearity comparison at 10 mV vs. 50 mV for 10 MPa SMHP."
+    },
+    {
+      "filename": "rhac-fig11.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1142,
+      "bytes": 66948,
+      "source": "Personal Research/Technical Writing/Manuscript_Graphs_600dpi/Figure_11_Nyquist_Collector_Geometry_600dpi.png",
+      "caption": "Nyquist EIS collector geometry comparison of 10 MPa SMHP vs. SSHP at 50 mV AC amplitude."
+    },
+    {
+      "filename": "rhac-exp-twisting.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "bytes": 47614,
+      "source": "Personal Research/Technical Writing/Experiment Images/Twisting test.jpeg",
+      "caption": "Torsional twisting durability test of flexible RHAC supercapacitor electrode assembly."
+    },
+    {
+      "filename": "rhac-exp-shim-twisted.webp",
+      "type": "image",
+      "width": 1512,
+      "height": 1512,
+      "bytes": 115708,
+      "source": "Personal Research/Technical Writing/Experiment Images/Shim after twisting .jpeg",
+      "caption": "Stainless steel shim electrode after torsional twisting test showing coating delamination/stress."
+    },
+    {
+      "filename": "rhac-exp-mesh-folded.webp",
+      "type": "image",
+      "width": 900,
+      "height": 1600,
+      "bytes": 199534,
+      "source": "Personal Research/Technical Writing/Experiment Images/Mesh after twisting and folding twice .jpeg",
+      "caption": "Stainless steel mesh electrode after torsional twisting and folding twice."
+    },
+    {
+      "filename": "rhac-exp-mesh-microscope.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 372460,
+      "source": "Personal Research/Technical Writing/Experiment Images/Supercap Images 1st December 2026/Mesh Microscope View.bmp",
+      "caption": "Optical microscope view of RHAC-coated stainless steel mesh current collector."
+    },
+    {
+      "filename": "rhac-exp-shim-microscope.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 432832,
+      "source": "Personal Research/Technical Writing/Experiment Images/Supercap Images 1st December 2026/Shim Microscope View.bmp",
+      "caption": "Optical microscope view of RHAC-coated stainless steel shim current collector."
+    },
+    {
+      "filename": "md-cnt-comparison.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 992,
+      "bytes": 110340,
+      "source": "Personal Research/[Extra] Molecular dynamics/Tutorials/stress_strain_comparison.png",
+      "caption": "Tensile stress-strain comparison of unbreakable (OPLS-AA) vs. breakable (AIREBO) carbon nanotubes."
+    },
+    {
+      "filename": "md-cnt-unbreakable.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1035,
+      "bytes": 79280,
+      "source": "Personal Research/[Extra] Molecular dynamics/Tutorials/unbreakable_stress_strain.png",
+      "caption": "Unbreakable CNT (OPLS-AA harmonic potential) tensile stress-strain curve."
+    },
+    {
+      "filename": "md-cnt-ovito.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "bytes": 25904,
+      "source": "Personal Research/[Extra] Molecular dynamics/Ovito/Tutorial 20000.png",
+      "caption": "OVITO visualization of CNT tensile simulation snapshot at timestep 20000."
+    },
+    {
+      "filename": "md-cnt-hw-1.webp",
+      "type": "image",
+      "width": 696,
+      "height": 1112,
+      "bytes": 61912,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image1.png",
+      "caption": "LAMMPS-GUI slideshow of the unbreakable CNT (OPLS-AA) at frames 1, 16, and 31."
+    },
+    {
+      "filename": "md-cnt-hw-2.webp",
+      "type": "image",
+      "width": 964,
+      "height": 1010,
+      "bytes": 51946,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image3.png",
+      "caption": "OVITO visualization of the unbreakable CNT under tensile extension."
+    },
+    {
+      "filename": "md-cnt-hw-3.webp",
+      "type": "image",
+      "width": 768,
+      "height": 900,
+      "bytes": 35034,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image4.png",
+      "caption": "LAMMPS-GUI slideshow of the breakable CNT (AIREBO) during tensile deformation and fracture."
+    },
+    {
+      "filename": "md-cnt-hw-4.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 978,
+      "bytes": 108634,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image5.png",
+      "caption": "Breakable CNT (AIREBO) tensile stress-strain curve generated from LAMMPS YAML output."
+    },
+    {
+      "filename": "md-cnt-hw-5.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 673,
+      "bytes": 53602,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image6.png",
+      "caption": "Breakable CNT total energy vs. simulation time and tensile force during deformation."
+    },
+    {
+      "filename": "md-cnt-hw-6.webp",
+      "type": "image",
+      "width": 900,
+      "height": 1054,
+      "bytes": 42444,
+      "source": "Personal Research/[Extra] Molecular dynamics/HW/HW_1_CNT_Unbreakable_Breakable_Tutorial_Report_Final.docx#word/media/image7.png",
+      "caption": "OVITO visualization of the breakable CNT highlighting the deformed and fractured region."
+    },
+    {
+      "filename": "md-si-persp.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "bytes": 56708,
+      "source": "Personal Research/[Extra] Molecular dynamics/Mat-sci-Tutorial 9/perspective/frame 0 - 80024.png",
+      "caption": "Stillinger-Weber silicon LAMMPS simulation (perspective view, frame 24 of 48)."
+    },
+    {
+      "filename": "md-si-ortho.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "bytes": 56744,
+      "source": "Personal Research/[Extra] Molecular dynamics/Mat-sci-Tutorial 9/ortho/frame 0 - 80024.png",
+      "caption": "Stillinger-Weber silicon LAMMPS simulation (orthographic view, frame 24 of 48)."
+    },
+    {
+      "filename": "md-si-xy.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 900,
+      "bytes": 34910,
+      "source": "Personal Research/[Extra] Molecular dynamics/Mat-sci-Tutorial 9/x-y plane/frame 0 - 80024.png",
+      "caption": "Stillinger-Weber silicon LAMMPS simulation (x-y plane view, frame 24 of 48)."
+    },
+    {
+      "filename": "potentiostat-fig0.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 781,
+      "bytes": 79904,
+      "source": "Personal Research/Technical Writing/DIY_CV_Potentiostat/gate5_delivery/figures/fig0_system_architecture.png",
+      "caption": "DIY cyclic voltammetry potentiostat system architecture diagram."
+    },
+    {
+      "filename": "potentiostat-fig1.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 981,
+      "bytes": 130196,
+      "source": "Personal Research/Technical Writing/DIY_CV_Potentiostat/gate3_analog/figures/fig1_bode_real_eis_stability.png",
+      "caption": "Analog potentiostat Bode stability analysis against real measured RHAC EIS impedance."
+    },
+    {
+      "filename": "potentiostat-fig2.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 997,
+      "bytes": 137414,
+      "source": "Personal Research/Technical Writing/DIY_CV_Potentiostat/gate3_analog/figures/fig2_monte_carlo_1000corners.png",
+      "caption": "1000-corner Monte Carlo tolerance analysis of the potentiostat analog front-end."
+    },
+    {
+      "filename": "potentiostat-fig3.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 708,
+      "bytes": 92300,
+      "source": "Personal Research/Technical Writing/DIY_CV_Potentiostat/gate3_analog/figures/fig3_simulated_rhac_cv_50hz.png",
+      "caption": "Simulated RHAC cyclic voltammetry response at 50 Hz scan benchmark."
+    },
+    {
+      "filename": "potentiostat-fig4.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 639,
+      "bytes": 94564,
+      "source": "Personal Research/Technical Writing/DIY_CV_Potentiostat/gate4_software/figures/fig4_virtual_hil_cv_validation.png",
+      "caption": "Virtual hardware-in-the-loop (HIL) CV software validation results."
+    },
+    {
+      "filename": "christian-portrait.webp",
+      "type": "image",
+      "width": 800,
+      "height": 1067,
+      "bytes": 33520,
+      "source": "Identity Docs/Christian Keintjem Photo2-min.jpg",
+      "caption": "Portrait of Christian Abhipraya Keintjem."
+    },
+    {
+      "filename": "md-cnt-fracture.mp4",
+      "type": "video",
+      "width": 960,
+      "height": 384,
+      "duration": "00:00:05.13",
+      "bytes": 256797,
+      "source": "Personal Research/[Extra] Molecular dynamics/Tutorials/myimage.00000.ppm..myimage.40000.ppm",
+      "caption": "LAMMPS breakable CNT (AIREBO) tensile deformation and fracture trajectory (81 frames, timestep 0 to 40000, 16 fps)."
+    },
+    {
+      "filename": "md-silicon-sw.mp4",
+      "type": "video",
+      "width": 960,
+      "height": 540,
+      "duration": "00:00:04.90",
+      "bytes": 228787,
+      "source": "Personal Research/[Extra] Molecular dynamics/Mat-sci-Tutorial 9/frame 0 - 8.mov",
+      "caption": "Stillinger-Weber silicon LAMMPS molecular dynamics simulation (frames 0-8 animation)."
+    }
+  ]
+}

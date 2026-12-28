@@ -1,0 +1,1262 @@
+import type {
+  FlagshipProject,
+  HeroSlide,
+  HonorItem,
+  ProfileInfo,
+  PublicationItem,
+  SecondaryProject,
+} from '../types/portfolio';
+
+export const PROFILE_INFO: ProfileInfo = {
+  name: 'Christian Abhipraya Keintjem',
+  email: 'christian.keintjem04@gmail.com',
+  phone: '+62 81284111694',
+  location: 'Jakarta, Indonesia',
+  githubUrl: 'https://github.com/Chripsss',
+  linkedinUrl: 'https://www.linkedin.com/in/christian-keintjem-73a191243/',
+  portraitSrc: './media/christian-portrait.webp',
+  heroKicker: 'B.S. Mechanical Engineering · Double Degree (UA × SU)',
+  heroRole:
+    'The University of Arizona & Sampoerna University · Solid-State Materials & Electrochemical Interfaces',
+  heroThesis:
+    'Investigating how atomic-scale defect chemistry, electrode–collector interfaces, and custom instrumentation govern electronic transport and sustainable energy storage — from UHV magnetron-sputtered oxides at the University of Tokyo to fluorine-free biomass supercapacitors and reactive molecular dynamics.',
+  education: [
+    {
+      institution: 'The University of Arizona & Sampoerna University',
+      degree: 'B.S. Mechanical Engineering (Double-Degree Program)',
+      period: 'Fall 2024 – Expected 2028',
+      gpa: '3.80 / 4.00',
+      highlights: [
+        'Fall 2026 semester GPA: 4.00 / 4.00 (7/7 A grades across 19 credits; updated official transcript PDF pending posting; archived 17 Nov 2026 interim PDF reflects 3.75 / 4.00 pre-Fall).',
+        'Special Group Scholarship recipient on entry; 97 total earned credits (94 SU graded + 3 transfer Pass).',
+        'Coursework highlights: Fundamentals of Materials for Engineers (A), Mechanical Behavior of Engineering Materials (A), Instrumentation Lab (A), Engineering Analysis (A), Fluid Mechanics (A), Technical Writing (A).',
+      ],
+    },
+    {
+      institution: 'The University of Tokyo (UTRIP 2026)',
+      degree: 'Visiting Research Intern · Hitosugi Solid-State Chemistry Laboratory',
+      period: 'June 2026 – August 2026',
+      gpa: '1 of 16',
+      highlights: [
+        'Selected from 3,000+ global applicants for the University of Tokyo Research Internship Program.',
+        'Independently operated UHV RF magnetron sputtering, vacuum annealing, GI-XRD, XRR, micro-Raman, and automated 4-point Van der Pauw transport characterization.',
+      ],
+    },
+    {
+      institution: 'Institute of Science Tokyo (BESTS Exchange)',
+      degree: 'International Exchange Research Program · Sustainable Technology',
+      period: 'September 2025 – October 2025',
+      gpa: 'Best Student',
+      highlights: [
+        'Awarded "Best Participant / Best Student Award" under Dr. Eng. Ir. Farid Triawan for biomass-derived electrode engineering.',
+      ],
+    },
+  ],
+  skills: [
+    {
+      category: 'Thin Films & Synthesis',
+      items: [
+        'UHV RF Magnetron Sputtering',
+        'Post-Deposition Vacuum Annealing',
+        'Wet-Chemical Acid Etching',
+        'Doctor-Blade Casting',
+        'Hydraulic Hot-Press Consolidation',
+      ],
+    },
+    {
+      category: 'Characterization',
+      items: [
+        'GI-XRD & XRR Fitting',
+        'Broadband EIS (1 Hz–100 kHz)',
+        '4-Point Van der Pauw Transport',
+        'Micro-Raman Spectroscopy',
+        'AFM & Reflected-Light Microscopy',
+        'Spectrophotometry',
+      ],
+    },
+    {
+      category: 'Simulation & Analysis',
+      items: [
+        'LAMMPS Atomistic MD (AIREBO / OPLS-AA / SW)',
+        'OVITO Visualization',
+        'Kröger–Vink Defect Modeling',
+        'SPICE / Monte Carlo Stability',
+        'Python (NumPy / SciPy)',
+        'MATLAB',
+      ],
+    },
+    {
+      category: 'Instrumentation & Embedded',
+      items: [
+        'STM32F411 / ESP32 / Arduino',
+        'Analog Front-End Design',
+        '16-bit DAC / 24-bit ADC (SPI)',
+        'C++ & Embedded Firmware',
+        'Virtual HIL Validation',
+        'UDP IoT Telemetry',
+      ],
+    },
+    {
+      category: 'Robotics & CAD',
+      items: [
+        'ROS 2 Jazzy (Linux)',
+        'Gazebo / robot_localization EKF',
+        'SolidWorks',
+        'Siemens NX',
+        'Fusion 360',
+      ],
+    },
+    {
+      category: 'Documentation & Stack',
+      items: [
+        'Peer-Reviewed Technical Writing',
+        'Equivalent-Circuit Modeling',
+        'Git & GitHub Actions',
+        'PHP / MySQL / Tkinter',
+        'Agile Kanban & Lab Instruction',
+      ],
+    },
+  ],
+  languages: [
+    'English (TOEFL 118/120)',
+    'German (Goethe B2)',
+    'Japanese (Professional)',
+    'Indonesian (Native)',
+  ],
+};
+
+export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-utrip',
+    tabLabel: 'TTO Thin Films',
+    kicker: 'UTRIP 2026 · University of Tokyo',
+    title: 'Modulating Electrical Transport in Ta-Doped Anatase TiO₂',
+    summary:
+      'Oxygen partial pressure tuning of RF-sputtered Ti₀.₉₄Ta₀.₀₆O₂ on glass eliminates rutile segregation and reaches a global resistivity minimum via Kröger–Vink defect balance.',
+    metric: 'ρ_min = 2.418 × 10⁻³ Ω·cm @ 0.20% O₂',
+    mediaType: 'image',
+    mediaSrc: './media/utrip-fig7.webp',
+    routeSlug: 'utrip-tto',
+    ctaLabel: 'Read UTRIP Case Study',
+  },
+  {
+    id: 'slide-rhac',
+    tabLabel: 'RHAC Supercapacitors',
+    kicker: 'Submitted · J. Appl. Electrochem.',
+    title: 'Fluorine-Free Rice-Husk Activated Carbon Electrodes',
+    summary:
+      'Hot-pressing etched stainless-steel collectors cuts 100 kHz series resistance by 94.3% vs. cold-pressed shims and boosts 1.0 Hz capacitance 10.6× without toxic solvents or nanofillers.',
+    metric: 'R_s = 0.607 Ω · 83.0° Phase @ 7 MPa',
+    mediaType: 'image',
+    mediaSrc: './media/rhac-fig7.webp',
+    routeSlug: 'rhac-supercapacitors',
+    ctaLabel: 'Read EIS Case Study',
+  },
+  {
+    id: 'slide-cnt',
+    tabLabel: 'LAMMPS CNT Fracture',
+    kicker: 'Atomistic Molecular Dynamics',
+    title: 'Reactive Bond Rupture in Single-Walled Carbon Nanotubes',
+    summary:
+      'Direct comparison of harmonic OPLS-AA against reactive AIREBO potentials captures covalent bond breaking, elastic softening, and catastrophic fracture under axial tension.',
+    metric: 'UTS = 330.0 GPa @ 31.2% · Rupture 33.8%',
+    mediaType: 'video',
+    mediaSrc: './media/md-cnt-fracture.mp4',
+    posterSrc: './media/md-cnt-comparison.webp',
+    routeSlug: 'lammps-cnt-fracture',
+    ctaLabel: 'Explore MD Case Study',
+  },
+];
+
+export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
+  {
+    slug: 'utrip-tto',
+    category: 'Materials & Thin Films',
+    title:
+      'Modulating Electrical Transport in Magnetron-Sputtered Ta-Doped Anatase TiO₂ Thin Films',
+    shortTitle: 'Ta-Doped Anatase TiO₂ Thin Films',
+    subtitle:
+      'Oxygen partial pressure optimization, GI-XRD phase stabilization, and Kröger–Vink defect thermodynamics in indium-free Ti₀.₉₄Ta₀.₀₆O₂ transparent conducting oxides deposited on commercial soda-lime glass.',
+    cardSummary:
+      'RF magnetron sputtering and 500 °C vacuum annealing of 106 nm TTO films at Prof. Taro Hitosugi’s lab (UTRIP 2026), resolving the transition from rutile-mixed disorder to phase-pure degenerate anatase.',
+    coverSrc: './media/utrip-fig7.webp',
+    coverAlt:
+      'Bulk electrical resistivity of sputtered Ti0.94Ta0.06O2 thin films versus oxygen partial pressure f(O2), showing the global minimum at 0.20% O2.',
+    kpis: [
+      {
+        value: '2.418 mΩ·cm',
+        label: 'Min. Bulk Resistivity',
+        sublabel: 'Global minimum at f(O₂) = 0.20%',
+      },
+      {
+        value: '106 ± 1.1 nm',
+        label: 'XRR Film Thickness',
+        sublabel: 'Soda-lime glass substrate',
+      },
+      {
+        value: '< 2.0×10⁻⁴ Pa',
+        label: 'UHV Base Pressure',
+        sublabel: '500 °C vacuum anneal',
+      },
+      {
+        value: '1 of 16',
+        label: 'UTRIP 2026 Cohort',
+        sublabel: 'From 3,000+ global applicants',
+      },
+    ],
+    metadata: [
+      { label: 'Program & Host', value: 'UTRIP 2026 · University of Tokyo' },
+      { label: 'Laboratory', value: 'Prof. Taro Hitosugi Lab (Solid-State Chem.)' },
+      { label: 'Timeline', value: 'June 2026 – August 2026' },
+      { label: 'Material System', value: 'Ti₀.₉₄Ta₀.₀₆O₂ (TTO) on Glass' },
+    ],
+    recognition:
+      'Selected 1 of 16 interns from 3,000+ global applicants for the University of Tokyo Research Internship Program (UTRIP 2026).',
+    sections: [
+      {
+        id: 'overview',
+        title: 'Motivation & Defect Chemistry Context',
+        paragraphs: [
+          'Indium-based transparent conducting oxides (ITO) dominate commercial optoelectronics but face indium scarcity, supply concentration, and chemical instability in reducing atmospheres. Pentavalent tantalum-doped anatase TiO₂ (TTO) offers an earth-abundant, non-toxic, high-refractive-index alternative capable of retaining near-infrared transparency for silicon and perovskite tandem solar cells.',
+          'While epitaxial TTO grown on lattice-matched single-crystal substrates exhibits metallic conduction, translating low resistivity to polycrystalline films on inexpensive amorphous soda-lime glass requires tightly managing both crystallographic phase purity and native point-defect compensation. During UTRIP 2026, I independently fabricated and characterized Ti₀.₉₄Ta₀.₀₆O₂ thin films across controlled sputtering oxygen partial pressure ratios f(O₂) to isolate the processing window governing carrier activation.',
+        ],
+        widget: 'anatase-crystal',
+        figures: [
+          {
+            src: './media/utrip-fig1.webp',
+            alt: 'Crystallographic representation of tetragonal anatase lattice with Ta5+ substitution on Ti4+ octahedral sites.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Crystallographic representation of the tetragonal anatase lattice with pentavalent Ta⁵⁺ substitution on octahedral Ti⁴⁺ sites.',
+          },
+        ],
+      },
+      {
+        id: 'fabrication',
+        title: 'UHV RF Magnetron Sputtering & Crystallization',
+        paragraphs: [
+          'Commercial soda-lime glass slides (5.0 × 5.0 × 0.5 mm³) were ultrasonically cleaned in electronic-grade acetone, ethanol, and deionized water. A sintered Ti₀.₉₄Ta₀.₀₆O₂ ceramic target (5 cm diameter, 5 mm thick) was sputtered inside a rotary-vane plus turbomolecular-pumped chamber evacuated below 2.0 × 10⁻⁴ Pa prior to gas admission.',
+          'Depositions ran at room temperature under 100 W RF power (13.56 MHz) and 0.50 Pa total working pressure with independently regulated Ar and O₂ mass flow controllers across f(O₂) = 0.00%, 0.20%, 0.60%, 0.80%, and 0.95%. As-deposited films were amorphous and electrically insulating (> 10⁵ Ω·cm); post-deposition high-vacuum annealing at 500 °C (10 °C/min ramp, < 2.0 × 10⁻⁴ Pa) crystallized the films into polycrystalline anatase.',
+        ],
+        figures: [
+          {
+            src: './media/utrip-fig2.webp',
+            alt: 'Experimental workflow schematic showing substrate cleaning, RF magnetron sputtering, vacuum annealing, and characterization.',
+            figLabel: 'Fig. 2',
+            caption:
+              'Experimental methodology schematic encompassing substrate cleaning, RF magnetron sputtering under controlled f(O₂), high-vacuum thermal crystallization, and multi-technique characterization.',
+          },
+          {
+            src: './media/utrip-fig4.webp',
+            alt: 'Thin film layer formation comparison of vacuum-annealed polycrystalline TTO deposited on glass.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Thin film layer formation comparison of vacuum-annealed polycrystalline TTO deposited on glass substrates.',
+          },
+        ],
+      },
+      {
+        id: 'structure',
+        title: 'Phase Purity via GI-XRD & Micro-Raman',
+        paragraphs: [
+          'Grazing-incidence XRD (Bruker D8 Discover, Cu Kα₁, λ = 1.5406 Å, fixed α = 0.80°) and confocal micro-Raman spectroscopy (JASCO RMP-510) were used to isolate thin-film diffraction and vibrational modes from the amorphous glass substrate. At f(O₂) = 0.00% (pure Ar), oxygen deficiency destabilized the anatase framework and nucleated a secondary rutile (110) peak near 27.42°.',
+          'Introducing ≥ 0.20% O₂ eliminated rutile segregation completely, producing phase-pure polycrystalline anatase indexed across (101) at 25.32° through 62.74°, with (101) FWHM of 0.32–0.38° corresponding to Scherrer crystallite sizes of 26–32 nm. X-ray reflectivity (XRR) confirmed uniform film thickness of 106.0 ± 1.1 nm, surface roughness ≤ 1.4 nm, and mass density of 3.88 g cm⁻³.',
+        ],
+        figures: [
+          {
+            src: './media/utrip-fig5.webp',
+            alt: 'Micro-Raman spectroscopy comparing annealed TTO film on glass against bare glass baseline.',
+            figLabel: 'Fig. 4',
+            caption:
+              'Raman spectroscopy comparison of annealed TTO film on glass (blue) against the bare glass baseline spectrum (red), highlighting the anatase E_g(1) mode near 144.2 cm⁻¹.',
+          },
+          {
+            src: './media/utrip-fig6.webp',
+            alt: 'High-resolution stacked GI-XRD patterns of Ti0.94Ta0.06O2 thin films across f(O2) from 0.00% to 0.95%.',
+            figLabel: 'Fig. 5',
+            caption:
+              'High-resolution stacked GI-XRD diffraction patterns of Ti₀.₉₄Ta₀.₀₆O₂ thin films as a function of sputtering oxygen partial pressure f(O₂) (0.00% to 0.95%).',
+          },
+        ],
+      },
+      {
+        id: 'transport',
+        title: 'Electrical Transport & Van der Pauw Solver',
+        paragraphs: [
+          'Room-temperature sheet resistance and bulk resistivity were extracted using four-terminal Van der Pauw measurements with In/Al ohmic corner contacts across forward and reverse current polarities. I wrote an automated iterative Python solver to compute the exact geometric correction factor f from the symmetry ratio Q = R_A / R_B via (Q − 1)/(Q + 1) = (f / ln 2) arcosh(½ exp(ln 2 / f)).',
+          'Bulk resistivity exhibits a sharp, non-monotonic dependence on oxygen partial pressure, plunging to a global minimum of ρ = 2.418 × 10⁻³ Ω·cm (derived sheet resistance R_s ≈ 228.1 Ω/sq at 106 nm) at f(O₂) = 0.20%. Explore the measured dataset, Kröger–Vink defect regimes, and live iterative solver directly below.',
+        ],
+        widget: 'tto-transport',
+        callout: {
+          label: 'Source Data Provenance Note',
+          text: 'Plotted resistivity values match the embedded data table inside Figure 7 of the UTRIP 2026 final report (0.00%: 1.670 × 10⁻² Ω·cm; 0.20%: 2.418 × 10⁻³ Ω·cm; 0.60%: 9.745 × 10⁻³ Ω·cm; 0.80%: 1.190 × 10⁻² Ω·cm; 0.95%: 1.254 × 10⁻² Ω·cm). The original narrative prose on p. 4 reported 2.850 × 10⁻² Ω·cm at 0.00% and omitted 0.80%; the Figure 7 table & plotted marker are preserved here transparently.',
+        },
+        figures: [
+          {
+            src: './media/utrip-fig3.webp',
+            alt: 'Van der Pauw four-terminal resistance configurations under forward and reverse current polarities.',
+            figLabel: 'Fig. 6',
+            caption:
+              'Van der Pauw method four-terminal resistance measurement configurations under forward and reverse current polarities.',
+          },
+          {
+            src: './media/utrip-fig7.webp',
+            alt: 'Original UTRIP report plot of bulk electrical resistivity versus oxygen partial pressure.',
+            figLabel: 'Fig. 7',
+            caption:
+              'Bulk electrical resistivity (ρ) of sputtered Ti₀.₉₄Ta₀.₀₆O₂ thin films plotted as a function of sputtering oxygen partial pressure f(O₂), showing the global minimum at f(O₂) = 0.20%.',
+          },
+        ],
+      },
+      {
+        id: 'defect-model',
+        title: 'Kröger–Vink Defect Thermodynamic Interpretation',
+        paragraphs: [
+          'The non-monotonic transport curve reflects a thermodynamic competition between three regimes. Under strongly reducing pure-Ar sputtering (0.00% O₂), high oxygen vacancy concentrations (V_O••) accompany minor rutile (110) precipitation, introducing inter-phase barriers and deep scattering states.',
+          'At f(O₂) = 0.20%, phase-pure anatase forms while keeping oxygen chemical potential low enough for shallow Ta_Ti• donors and residual V_O•• to populate the Ti 3d conduction band efficiently. Above 0.60% O₂, excess oxygen incorporates as interstitial acceptor defects (O_i″) and neutral Ta_Ti•–O_i″ complexes, trapping free electrons and driving resistivity back above 1.2 × 10⁻² Ω·cm at 0.95% O₂.',
+        ],
+        figures: [
+          {
+            src: './media/utrip-fig8.webp',
+            alt: 'Schematic illustration of point defect mechanisms in anatase TTO across oxygen partial pressure.',
+            figLabel: 'Fig. 8',
+            caption:
+              'Schematic illustration of native and extrinsic point defect mechanisms in anatase TTO as a function of sputtering oxygen partial pressure f(O₂).',
+          },
+        ],
+      },
+    ],
+    acknowledgments:
+      'Conducted during UTRIP 2026 in the Solid-State Chemistry Laboratory at the University of Tokyo under Prof. Taro Hitosugi, with direct mentorship from Assoc. Prof. Dr. Tomohito Sudare and Asst. Prof. Dr. Augie Atqa. Supported by the University of Tokyo Graduate School of Science.',
+  },
+
+  {
+    slug: 'rhac-supercapacitors',
+    category: 'Materials & Thin Films',
+    title:
+      'Interfacial Optimization of Fluorine-Free Rice-Husk Activated Carbon Supercapacitors',
+    shortTitle: 'RHAC Supercapacitor Interfaces',
+    subtitle:
+      'Engineering electrode–collector contact resistance, pore compaction, and mechanical adhesion in aqueous 1 M Na₂SO₄ electric double-layer capacitors using rice-husk activated carbon and water-soluble CMC binder without conductive additives or fluorinated solvents.',
+    cardSummary:
+      'First- and corresponding-author manuscript submitted to Journal of Applied Electrochemistry (15 Dec 2026). Broadband EIS, optical microscopy, and torsional durability tests linking hot-pressing protocols to interfacial impedance.',
+    coverSrc: './media/rhac-fig7.webp',
+    coverAlt:
+      'Corrected Nyquist EIS screening spectra for SMNP, SSCP, and SSHP RHAC supercapacitor electrodes at 10 mV AC amplitude.',
+    kpis: [
+      {
+        value: '0.607 Ω',
+        label: '100 kHz R_s (SSHP)',
+        sublabel: '−94.3% vs. SSCP · −87.9% vs. SMNP',
+      },
+      {
+        value: '10.6×',
+        label: '1.0 Hz C Gain',
+        sublabel: '5.651 mF (SSHP) vs. 0.535 mF (SMNP)',
+      },
+      {
+        value: '83.0°',
+        label: 'Phase Tail @ 7 MPa',
+        sublabel: 'R_0 = 241.1 mΩ on etched 60M mesh',
+      },
+      {
+        value: '28.88 mg/cm²',
+        label: 'Interpolated M_opt',
+        sublabel: 'Passive RC peak (~14.2 mF/g)',
+      },
+    ],
+    metadata: [
+      { label: 'Status', value: 'Submitted · J. Appl. Electrochem. (15 Dec 2026)' },
+      { label: 'Prior Output', value: 'Proc. ICEAST 2025 (DOI: 10.24853/iceast.1.1.1-8)' },
+      { label: 'Advisor', value: 'Assoc. Prof. Kushendarsyah Saptaji (SU)' },
+      { label: 'Role', value: 'First & Corresponding Author (Jan 2025 – Present)' },
+    ],
+    recognition:
+      '1st Prize Global & SEA (ISETS-ESCAP Youth Voice, July 2026) · Bronze Medal (CICSIC ASEAN-Indonesia, June 2026) · Best Student Award (BESTS Exchange, Institute of Science Tokyo).',
+    links: [
+      {
+        label: 'Proc. ICEAST 2025 (DOI)',
+        href: 'https://doi.org/10.24853/iceast.1.1.1-8',
+      },
+      {
+        label: 'ACE ACCEPT II Feature',
+        href: 'https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition',
+      },
+    ],
+    sections: [
+      {
+        id: 'context',
+        title: 'Sustainable Electrode–Collector Architecture',
+        paragraphs: [
+          'Commercial electric double-layer capacitors (EDLCs) rely heavily on fluorinated binders (PVDF) and toxic organic solvents (NMP) paired with conductive carbon black additives. To investigate a fully benign alternative, we fabricated symmetric two-electrode pouch cells using rice-husk-derived activated carbon (RHAC, Oryza sativa precursor) bound exclusively with water-soluble sodium carboxymethyl cellulose (CMC, 2–6 wt%) in neutral aqueous 1 M Na₂SO₄ electrolyte — zero conductive nanofillers and zero fluorinated polymers.',
+          'Type 316 stainless-steel current collectors — both 20 μm planar shims and 60-mesh (60M) woven wire grids — were acid-etched in 1 M HCl at 80 °C for 10 min to generate micro-pitted anchoring sites. Slurries were doctor-blade cast (500 μm wet gap, 10.29–40.00 mg cm⁻² areal mass loading) and consolidated via non-pressed (SMNP), cold-pressed (SSCP), or hydraulic hot-pressed (SSHP at 10 MPa; SMHP across 5–10 MPa, 200 °C heating element / 100 °C platen) protocols.',
+        ],
+      },
+      {
+        id: 'mass-loading',
+        title: 'Areal Mass-Loading Optimization',
+        paragraphs: [
+          'Passive RC discharge tests across a 2 kΩ load from 2.0 V quantified gravimetric capacitance utilization as electrode thickness increased. Specific capacitance followed a quadratic trajectory, rising more than threefold from 10.29 to 25.60 mg cm⁻² before ionic-transport tortuosity degraded deep-pore accessibility at 40.00 mg cm⁻².',
+          'A parabolic fit located an interpolated optimum at M_opt ≈ 28.88 mg cm⁻² (~14.2 mF g⁻¹), setting the mass-loading regime for subsequent interfacial pressing and compaction-pressure screening.',
+        ],
+        figures: [
+          {
+            src: './media/rhac-fig4.webp',
+            alt: 'Quadratic relationship between areal mass loading and specific capacitance of RHAC electrodes.',
+            figLabel: 'Fig. 4',
+            caption:
+              'Mass loading vs. specific capacitance of RHAC supercapacitor electrodes from passive RC-discharge measurements (2 kΩ load from 2.0 V).',
+          },
+        ],
+      },
+      {
+        id: 'durability',
+        title: 'Microscopy & Mechanical Durability Trade-Off',
+        paragraphs: [
+          'Although hot-pressed planar shims delivered the lowest absolute series resistance, reflected-light optical microscopy (100 μm scale) revealed drying micro-cracks on flat foil surfaces. Manual torsional twisting induced delamination and edge peeling on planar shims.',
+          'By contrast, the open-weave 60M stainless-steel mesh created 3D mechanical interlocking with the CMC-bound carbon layer, retaining uniform coating adhesion even after torsional twisting and double-folding (ASTM D1876-08 quantitative peel testing designated as follow-on work).',
+        ],
+        figures: [
+          {
+            src: './media/rhac-fig5.webp',
+            alt: 'Optical microscopy comparison of stainless steel shim versus woven mesh current collectors.',
+            figLabel: 'Fig. 5',
+            caption:
+              'Optical microscopy comparison of acid-etched stainless-steel shim vs. 60M woven mesh current collectors.',
+          },
+          {
+            src: './media/rhac-fig6.webp',
+            alt: 'Torsional twisting and folding mechanical durability comparison of shim versus mesh electrodes.',
+            figLabel: 'Fig. 6',
+            caption:
+              'Torsional twisting and folding mechanical durability comparison of planar shim vs. woven mesh electrodes.',
+          },
+          {
+            src: './media/rhac-exp-mesh-microscope.webp',
+            alt: 'Close-up microscope view of RHAC-coated stainless steel mesh.',
+            figLabel: 'Fig. 6a',
+            caption:
+              'Reflected-light microscope image of the RHAC-coated 60M stainless-steel mesh confirming conformal pore filling.',
+          },
+          {
+            src: './media/rhac-exp-shim-microscope.webp',
+            alt: 'Close-up microscope view of RHAC-coated stainless steel shim.',
+            figLabel: 'Fig. 6b',
+            caption:
+              'Reflected-light microscope image of the RHAC-coated planar SS316 shim highlighting drying micro-cracks.',
+          },
+          {
+            src: './media/rhac-exp-shim-twisted.webp',
+            alt: 'Stainless steel shim electrode after torsional twisting showing peeling.',
+            figLabel: 'Fig. 6c',
+            caption:
+              'Planar SS316 shim electrode following manual torsional twisting, showing interfacial cracking and peeling.',
+          },
+          {
+            src: './media/rhac-exp-mesh-folded.webp',
+            alt: 'Stainless steel mesh electrode after torsional twisting and folding twice.',
+            figLabel: 'Fig. 6d',
+            caption:
+              'Woven 60M mesh electrode after torsional twisting and double-folding, preserving homogeneous active-layer adhesion.',
+          },
+        ],
+      },
+      {
+        id: 'eis-explorer',
+        title: 'Broadband EIS Screening & Interactive Explorer',
+        paragraphs: [
+          'Broadband electrochemical impedance spectroscopy (1.0 Hz – 100 kHz, 10 mV AC) separated pressing-protocol resistance drops from double-layer capacitance activation. Hot-pressing planar shims (SSHP) lowered 100 kHz series resistance to 0.607 Ω — an 87.9% reduction versus non-pressed mesh (SMNP, 4.998 Ω) and a 94.3% reduction versus cold-pressed shims (SSCP, 10.704 Ω) — while raising 1.0 Hz capacitance 10.6-fold relative to SMNP (5.651 vs. 0.535 mF, 79.0° blocking tail) and removing SSCP’s Kramers–Kronig-violating interfacial drift.',
+          'Because woven mesh proved far more durable under deformation, we then swept uniaxial hot-press pressure across 5, 7, 8, and 10 MPa on etched 60M mesh (SMHP, 500 frequency points) and fitted the equivalent circuit L_HF – R_0 – (R_ct ∥ CPE_int) – CPE_DL. Pressures of 7–8 MPa suppressed the 5 MPa contact semicircle (R_ct = 567.5 mΩ) and restored steep capacitive tails above 73°: 7 MPa maximized ideality (83.0°, R_0 = 241.1 mΩ), while 8 MPa maximized charge storage (583.27 μF, +13.8% over 7 MPa and +20.4% over 10 MPa) before over-compaction increased resistance at 10 MPa (R_0 = 318.2 mΩ, +32.0% vs. 7 MPa).',
+        ],
+        widget: 'rhac-eis',
+        figures: [
+          {
+            src: './media/rhac-fig7.webp',
+            alt: 'Corrected Nyquist EIS screening spectra for SMNP, SSCP, and SSHP at 10 mV.',
+            figLabel: 'Fig. 7',
+            caption:
+              'Corrected Nyquist EIS screening spectra for SMNP, SSCP, and SSHP at 10 mV AC amplitude.',
+          },
+          {
+            src: './media/rhac-fig8.webp',
+            alt: 'Corrected Bode magnitude and phase EIS screening spectra.',
+            figLabel: 'Fig. 8',
+            caption:
+              'Corrected Bode magnitude and phase EIS screening spectra for SMNP, SSCP, and SSHP.',
+          },
+          {
+            src: './media/rhac-fig9.webp',
+            alt: 'EIS compaction pressure study on SMHP electrodes across 5, 7, 8, and 10 MPa.',
+            figLabel: 'Fig. 9',
+            caption:
+              'EIS compaction pressure study on SMHP electrodes across 5, 7, 8, and 10 MPa at 10 mV AC amplitude.',
+          },
+        ],
+      },
+      {
+        id: 'linearity',
+        title: 'AC Amplitude Linearity & Collector Inductance',
+        paragraphs: [
+          'Diagnostic amplitude sweeps at 10 mV versus 50 mV AC confirmed that 10 mV preserves linear time-invariant (LTI) double-layer response, whereas 50 mV introduces harmonic and minor faradaic distortion on 10 MPa SMHP cells.',
+          'Comparing collector geometries under identical hot-pressing also revealed a 4.1× lower high-frequency parasitic inductance in planar SSHP (57.8 nH) relative to woven SMHP (235.1 nH), establishing a quantitative design trade-off between high-frequency inductive reactance and mechanical peel durability.',
+        ],
+        figures: [
+          {
+            src: './media/rhac-fig10.webp',
+            alt: 'Nyquist EIS amplitude linearity comparison at 10 mV vs 50 mV.',
+            figLabel: 'Fig. 10',
+            caption:
+              'Nyquist EIS amplitude linearity comparison at 10 mV vs. 50 mV AC excitation for 10 MPa SMHP.',
+          },
+          {
+            src: './media/rhac-fig11.webp',
+            alt: 'Nyquist EIS collector geometry comparison of 10 MPa SMHP versus SSHP.',
+            figLabel: 'Fig. 11',
+            caption:
+              'Nyquist EIS collector geometry comparison of 10 MPa SMHP vs. SSHP highlighting parasitic inductance differences.',
+          },
+        ],
+      },
+    ],
+    acknowledgments:
+      'Manuscript submitted 15 December 2026 to Journal of Applied Electrochemistry (Springer) by C. A. Keintjem*, K. Saptaji, M. J. A. Irsan, Y. Wu (Nanjing Forestry University), and P. N. Darma. Supported in part by NSFC Grant 62501288 and Sampoerna University Faculty of Engineering and Technology.',
+  },
+
+  {
+    slug: 'lammps-cnt-fracture',
+    category: 'Molecular Dynamics',
+    title:
+      'Atomistic Tensile Mechanics & Reactive Bond Rupture of Carbon Nanotubes',
+    shortTitle: 'LAMMPS CNT Fracture MD',
+    subtitle:
+      'Benchmarking non-reactive harmonic force fields (OPLS-AA) against reactive bond-order potentials (AIREBO) in LAMMPS to resolve Young’s modulus, ultimate tensile strength, and catastrophic covalent rupture under uniaxial strain.',
+    cardSummary:
+      'LAMMPS atomistic tensile simulations comparing unbreakable OPLS-AA (E ≈ 1925.8 GPa) and reactive AIREBO (E ≈ 1728.0 GPa, UTS = 330.04 GPa @ 31.23%, rupture at 33.8%) carbon nanotubes (r = 5.2 Å) with live trajectory playback and 3D strain preview.',
+    coverSrc: './media/md-cnt-fracture.mp4',
+    coverAlt:
+      'Looping LAMMPS molecular dynamics trajectory of a reactive AIREBO carbon nanotube undergoing axial tension and covalent fracture.',
+    coverType: 'video',
+    coverPoster: './media/md-cnt-comparison.webp',
+    kpis: [
+      {
+        value: '1728 GPa',
+        label: 'AIREBO Young’s Mod.',
+        sublabel: 'Linear fit (0–2.5% strain)',
+      },
+      {
+        value: '330.04 GPa',
+        label: 'Reactive UTS',
+        sublabel: 'Peak stress @ 31.23% strain',
+      },
+      {
+        value: '33.8%',
+        label: 'Rupture Strain',
+        sublabel: 'Toughness ≈ 70.0 GJ/m³',
+      },
+      {
+        value: 'r = 5.2 Å',
+        label: 'CNT Geometry',
+        sublabel: 'A = πr² = 84.95 Å²',
+      },
+    ],
+    metadata: [
+      { label: 'Engine & Vis.', value: 'LAMMPS · OVITO · Python' },
+      { label: 'Force Fields', value: 'OPLS-AA (Harmonic) vs. AIREBO (Reactive)' },
+      { label: 'Raw Outputs', value: '301 AIREBO / 101 OPLS-AA steps' },
+      { label: 'Trajectory', value: '81 Frames · 0–40,000 Timesteps' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        title: 'Why Force-Field Physics Governs Fracture Mechanics',
+        paragraphs: [
+          'Classical molecular dynamics (MD) force fields differ sharply in how they encode covalent C–C bonding. Non-reactive molecular mechanics potentials such as OPLS-AA represent bonds as fixed harmonic springs whose restoring force grows monotonically with extension — useful near equilibrium, but physically unable to dissociate a carbon–carbon bond under extreme tension.',
+          'By contrast, the Adaptive Intermolecular Reactive Empirical Bond Order (AIREBO) potential dynamically updates bond order from local coordination geometry, smoothly softening bond stiffness at large strain and enabling realistic covalent rupture. This study runs paired uniaxial tensile tests in LAMMPS on a single-walled carbon nanotube (r = 5.2 Å, cross-sectional area A = 84.95 Å²) to quantify where the two descriptions diverge.',
+        ],
+        table: {
+          title: 'Verified Force-Field & Mechanical Output Comparison',
+          columns: ['Metric', 'OPLS-AA (Unbreakable)', 'AIREBO (Reactive Breakable)'],
+          rows: [
+            ['LAMMPS Unit System', 'real — kcal/(mol·Å³)', 'metal — eV/Å³'],
+            ['Conversion Factor to GPa', '6.947695457 (sign-inverted)', '160.2176634'],
+            ['Young’s Modulus E (0–2.5%)', '1,925.8 GPa (1.93 TPa)', '1,728.0 GPa (1.73 TPa)'],
+            ['Peak Stress (UTS)', '386.45 GPa @ 17.85% (non-ruptured)', '330.04 GPa @ 31.23%'],
+            ['Fracture / Rupture Behavior', 'No rupture (harmonic ceiling)', 'Catastrophic rupture @ 33.8%'],
+            ['Integrated Energy / Toughness', '36.1 GJ/m³ (up to 18.03% max)', '70.0 GJ/m³ (to fracture)'],
+          ],
+          caption:
+            'Computed directly from raw LAMMPS outputs (breakable.dat and unbreakable.dat) matching the unit-conversion pipeline in plot_stress_strain_comparison.py.',
+        },
+      },
+      {
+        id: 'stress-strain',
+        title: 'Interactive Stress–Strain Comparison',
+        paragraphs: [
+          'In the low-strain elastic window (0 ≤ ε ≤ 2.5%), both models yield realistic TPa-scale stiffness consistent with sp² carbon frameworks (1.93 TPa for OPLS-AA vs. 1.73 TPa for AIREBO). Beyond ~5% strain, AIREBO exhibits physically expected nonlinear bond softening, reaching an ultimate tensile strength of 330.04 GPa at 31.23% strain before stress collapses sharply to zero near 33.8%.',
+        ],
+        widget: 'cnt-stress-strain',
+        figures: [
+          {
+            src: './media/md-cnt-comparison.webp',
+            alt: 'LAMMPS stress-strain comparison plot of OPLS-AA unbreakable vs AIREBO breakable carbon nanotubes.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Tensile stress–strain comparison of unbreakable (OPLS-AA) vs. breakable (AIREBO) carbon nanotubes generated from LAMMPS output data.',
+          },
+          {
+            src: './media/md-cnt-hw-4.webp',
+            alt: 'Breakable CNT AIREBO stress-strain curve from LAMMPS YAML output.',
+            figLabel: 'Fig. 2',
+            caption:
+              'Breakable CNT (AIREBO) tensile stress–strain curve generated from LAMMPS YAML output.',
+          },
+        ],
+      },
+      {
+        id: 'trajectory',
+        title: 'Bond Rupture Trajectory & Interactive 3D Lattice',
+        paragraphs: [
+          'Animating all 81 exported LAMMPS frames (timestep 0 to 40,000) shows localized necking and sudden covalent cleavage near the center of the tube, followed by elastic recoil of the severed segments. Use the interactive 3D armchair CNT schematic below to scrub axial strain from 0% to 35% and inspect how bond-stress redistribution precedes fracture.',
+        ],
+        widget: 'cnt-atomistic',
+        figures: [
+          {
+            src: './media/md-cnt-fracture.mp4',
+            alt: 'Looping video of breakable CNT AIREBO tensile deformation and rupture.',
+            figLabel: 'Video 1',
+            caption:
+              'LAMMPS breakable CNT (AIREBO) tensile deformation and fracture trajectory (81 frames, timesteps 0–40,000, 16 fps).',
+            mediaType: 'video',
+            poster: './media/md-cnt-comparison.webp',
+          },
+          {
+            src: './media/md-cnt-hw-5.webp',
+            alt: 'Breakable CNT total energy versus simulation time and tensile force.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Breakable CNT total energy vs. simulation time and tensile force during deformation, capturing the sharp energy release at bond rupture.',
+          },
+        ],
+      },
+      {
+        id: 'ovito-views',
+        title: 'OVITO & LAMMPS-GUI Verification Snapshots',
+        paragraphs: [
+          'Cross-checking trajectories inside OVITO and LAMMPS-GUI confirmed bond-topology integrity in the harmonic model (frames 1, 16, and 31 stretched indefinitely with zero missing bonds) and cleanly localized bond-breaking regions in the reactive AIREBO simulation.',
+        ],
+        figures: [
+          {
+            src: './media/md-cnt-ovito.webp',
+            alt: 'OVITO visualization of CNT tensile simulation snapshot at timestep 20000.',
+            figLabel: 'Fig. 4',
+            caption:
+              'OVITO visualization of the CNT tensile simulation snapshot at timestep 20,000.',
+          },
+          {
+            src: './media/md-cnt-hw-6.webp',
+            alt: 'OVITO visualization highlighting deformed and fractured region of breakable CNT.',
+            figLabel: 'Fig. 5',
+            caption:
+              'OVITO visualization of the breakable CNT highlighting the deformed and fractured region.',
+          },
+          {
+            src: './media/md-cnt-hw-1.webp',
+            alt: 'LAMMPS-GUI slideshow of unbreakable CNT at frames 1, 16, and 31.',
+            figLabel: 'Fig. 6',
+            caption:
+              'LAMMPS-GUI slideshow of the unbreakable CNT (OPLS-AA) at frames 1, 16, and 31 showing continuous harmonic stretching.',
+          },
+          {
+            src: './media/md-cnt-hw-3.webp',
+            alt: 'LAMMPS-GUI slideshow of breakable CNT during deformation and fracture.',
+            figLabel: 'Fig. 7',
+            caption:
+              'LAMMPS-GUI slideshow of the breakable CNT (AIREBO) during tensile deformation and fracture.',
+          },
+        ],
+      },
+    ],
+    acknowledgments:
+      'Independent computational mechanics study executed with LAMMPS, Python, and OVITO using verified YAML/DAT outputs from the CNT tensile benchmark suite.',
+  },
+
+  {
+    slug: 'diy-cv-potentiostat',
+    category: 'Instrumentation & Systems',
+    title: 'Custom STM32 Cyclic Voltammetry Potentiostat for Supercapacitor Diagnostics',
+    shortTitle: 'DIY STM32 CV Potentiostat',
+    subtitle:
+      'Gated systems design (Gates 1–5) of a battery-isolated, 5-decade ±100 mA cyclic voltammetry potentiostat validated against real measured RHAC supercapacitor EIS spectra, 1,000-corner Monte Carlo stability sweeps, and Virtual HIL firmware tests.',
+    cardSummary:
+      'Pre-build engineering package (simulated & Virtual HIL verified; not yet bench-assembled) combining STM32F411, DAC8563, ADS1220, ADuM3160 isolation, and Indonesian-stocked BOM (~Rp 1.80M / $110 USD).',
+    coverSrc: './media/potentiostat-fig0.webp',
+    coverAlt:
+      'System architecture diagram of the custom STM32 cyclic voltammetry potentiostat for supercapacitor diagnostics.',
+    kpis: [
+      {
+        value: '99.9%',
+        label: '1,000-Corner MC Pass',
+        sublabel: 'Min PM: 56.9° CA / 62.8° TIA (nom.)',
+      },
+      {
+        value: '±10 µA–100 mA',
+        label: '5-Decade TIA Range',
+        sublabel: 'Permanent 200 kΩ loop safety',
+      },
+      {
+        value: '−0.30% / −0.55%',
+        label: 'Virtual HIL CV Error',
+        sublabel: 'SS_CP 50 mV/s · SS_HP 500 mV/s',
+      },
+      {
+        value: 'Rp 1.80M',
+        label: 'Local ID BOM (~$110)',
+        sublabel: '49 lines, 100% stocked locally',
+      },
+    ],
+    metadata: [
+      { label: 'Verification Status', value: 'Gates 1–5 PASS (Sim & Virtual HIL)' },
+      { label: 'Core MCU / Converters', value: 'STM32F411 · DAC8563 · ADS1220' },
+      { label: 'Current & Sweep Span', value: '±100 mA · ±2.50 V · 1 mV/s–1 V/s' },
+      { label: 'Target DUT', value: 'RHAC EDLC (0.13–13.23 mF, 0.21–10.7 Ω)' },
+    ],
+    links: [
+      {
+        label: 'Based on IO Rodeo Backbone',
+        href: 'https://github.com/iorodeo/potentiostat',
+      },
+    ],
+    sections: [
+      {
+        id: 'architecture',
+        title: 'CV-Only Architecture & Honest Build Status',
+        paragraphs: [
+          'Commercial electrochemical workstations cost thousands of dollars and often ship overseas with long lead times. To enable accessible cyclic voltammetry (CV) testing on our lab’s rice-husk activated carbon (RHAC) supercapacitors (0.13–13.23 mF measured; 100 mF–1 F headroom; sub-ohm ESR down to 0.214 Ω), I engineered a CV-only potentiostat using an IO Rodeo Rodeostat backbone augmented with five targeted patches and an Occam’s-Razor cut list removing EIS/FRA, galvanostat, and hardware iR feedback loops.',
+          'Rather than improvising on a breadboard first, the design progressed through five audited gates (Gate 0 Charter through Gate 5 Bring-Up Playbook & Pitch Deck), locking a single-source-of-truth specification (design_spec.json v2.1.0) paired with a 49-line bill of materials stocked entirely in Indonesia (~Rp 1,800,500 / ~$110 USD).',
+        ],
+        callout: {
+          label: 'Engineering Transparency — Pre-Build Status',
+          text: 'All electrical stability margins, 50 Hz rejection metrics, 5-decade calibration residuals, and cyclic voltammetry curves shown here are verified via SPICE/SciPy simulation against real measured RHAC EIS CSVs and Virtual Hardware-in-the-Loop (HIL) testing. Physical soldering and bench bring-up follow the locked Gate 5 playbook as the next hardware milestone.',
+        },
+        figures: [
+          {
+            src: './media/potentiostat-fig0.webp',
+            alt: 'Complete system architecture diagram showing STM32F411, ADuM3160 USB isolation, DAC8563, analog front-end, and dual 3S battery rails.',
+            figLabel: 'Fig. 0',
+            caption:
+              'Unified system architecture of the DIY CV-only potentiostat showing signal chain, relay bank, single-supply ADS1220 interface, ADuM3160 USB isolation, and floating dual 3S 18650 power tree.',
+          },
+        ],
+        table: {
+          title: 'Locked Electrical & System Specifications (design_spec.json v2.1.0)',
+          columns: ['Subsystem', 'Locked Specification', 'Design Rationale'],
+          rows: [
+            ['Operating Modes', 'CV, OCP, CAL_HOLD (3-el / 2-el)', 'Eliminates EIS/FRA & pulse complexity'],
+            ['Analog Rails & Isolation', '±8.50 V (LM317/337), 2× 3S 18650 + ADuM3160', 'Breaks 50 Hz PC ground loop; 2.0 V dropout margin'],
+            ['Op-Amps & Boosters', '3× TL072 (DIP-8) + BD139/BD140 Class-AB', 'T_J ≤ 62.0 °C (CA) & 63.4 °C (LM7805) w/ HS'],
+            ['DAC & Reconstruction LPF', 'DAC8563 (16-bit) → 0.25× → ±2.50 V, 10.73/107.3 Hz', '76.29 µV/LSB; 4× charge-pump noise reduction'],
+            ['ADC & 50 Hz Rejection', 'ADS1220 (24-bit, +3.3 V), 20 SPS / 1 kSPS+boxcar', '−61.0 dB @ 50 mV/s; −47.3 dB @ 500 mV/s'],
+            ['TIA Range Switching', 'Permanent 200 kΩ + 4× HK4100F-DC5V-SHG relays', 'Feedback loop never opens during switching'],
+          ],
+        },
+      },
+      {
+        id: 'stability',
+        title: 'Real-EIS Bode Stability & 1,000-Corner Monte Carlo',
+        paragraphs: [
+          'Supercapacitors with sub-ohm ESR (0.214 Ω) and millifarad-to-farad capacitance severely erode op-amp phase margin. Instead of simulating idealized RC dummy cells, we loaded five real measured lab EIS CSVs (SM_NP_001, SS_CP_001, SS_HP_001, SMHP_8MPa, SMHP_10MPa) plus three synthetic headroom cells (0.13 mF low-ESR to 1 F high/low-ESR) across all five TIA decades — 40 nominal corners total.',
+          'Locking C_c = 1.0 nF, R_iso = 10.0 Ω, and per-range feedback capacitors (C_f = 1, 1, 22, 100, 470 nF) achieved ≥ 56.9° CA phase margin and ≥ 62.8° TIA phase margin with no −180° crossing below 5 MHz. Across a 1,000-corner Monte Carlo tolerance sweep (seed = 42), joint pass rate reached 99.90% (CA: 99.90%, TIA: 100.00%) and CAL_HOLD nulling compressed raw gain error (±1.75% max) down to 0.036% RMS.',
+        ],
+        figures: [
+          {
+            src: './media/potentiostat-fig1.webp',
+            alt: 'Bode stability plot of CA and TIA loops across real measured RHAC EIS impedance.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Analog potentiostat Bode stability analysis evaluated against real measured RHAC EIS impedance spectra and synthetic headroom cells (40 nominal corners).',
+          },
+          {
+            src: './media/potentiostat-fig2.webp',
+            alt: '1000-corner Monte Carlo tolerance analysis histogram of phase margins and gain errors.',
+            figLabel: 'Fig. 2',
+            caption:
+              '1,000-corner Monte Carlo tolerance analysis of the analog front-end confirming 99.9% joint stability pass rate and 0.036% RMS post-calibration gain error.',
+          },
+        ],
+      },
+      {
+        id: 'hil-validation',
+        title: '50 Hz Rejection, Firmware Parity & Virtual HIL',
+        paragraphs: [
+          'The Gate 4 software suite pairs STM32F411CEU6 C++ firmware (verified bit-by-bit against TI DAC8563 SLAS719G and ADS1220 SBAS501C datasheets) with a Python host client communicating via NDJSON over isolated USB CDC. An automated three-way consistency check verified 0.000% drift across design_spec.json, protocol_contract.json, and config_ssot.h (23 constants, 25 pins, 5 ranges).',
+          'Time-domain 50 Hz interference simulations showed dual-rate filtering suppresses Indonesia mains error from +24.0% down to −0.29% (−61.0 dB) on SS_CP_001 at 50 mV/s, and from +53.3% down to −0.55% (−47.3 dB) on SS_HP_001 at 500 mV/s. Virtual HIL tests reproduced 5-decade Ohm’s-law calibration (R² = 1.000000, 0.758% raw → 0.0057% post-cal residual) and extracted capacitance within −0.30% (13.191 mF) and −0.55% (5.619 mF) with zero saturation.',
+        ],
+        figures: [
+          {
+            src: './media/potentiostat-fig3.webp',
+            alt: 'Simulated RHAC cyclic voltammetry response under 50 Hz mains interference.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Simulated RHAC cyclic voltammetry response under 50 Hz mains interference comparing unfiltered waveforms against dual-rate notch/boxcar rejection.',
+          },
+          {
+            src: './media/potentiostat-fig4.webp',
+            alt: 'Virtual HIL validation results showing 5-decade calibration and reconstructed CV rectangles.',
+            figLabel: 'Fig. 4',
+            caption:
+              'Virtual hardware-in-the-loop (HIL) validation: 5-decade calibration (R² = 1.000000, 0.0057% residual) and extracted SS_CP_001 / SS_HP_001 CV curves.',
+          },
+        ],
+      },
+      {
+        id: 'bringup',
+        title: 'Local Sourcing & Counterfeit-Defense Playbook',
+        paragraphs: [
+          'The Gate 5 bring-up playbook establishes strict Stage 0 incoming checks tailored to Indonesian online marketplaces (Tokopedia, Shopee, DigiWare): JFET input-bias screening of TL072CP across a 10 MΩ resistor (< 2 mV pass vs. > 50 mV remarked bipolar fake), DMM reverse-block check on WeAct Black Pill Schottky diode D4 (B5819WS) to avoid back-feeding ADuM3160, 125 Ω coil screening for high-sensitivity HK4100F-DC5V-SHG relays, and > 1 MΩ mica/sil-pad tab isolation checks across all seven heatsink assemblies.',
+        ],
+        bullets: [
+          'Stage 0–1: Incoming counterfeit screening, unpowered short checks, and ±8.507 / +5.00 / +3.30 / +1.650 V rail verification.',
+          'Stage 2–3: PlatformIO compile-first check (pio run), DAC8563 DMM midpoint/full-scale test, and 1.000 kΩ dummy loop check with IUPAC sign validation.',
+          'Stage 4–7: Automated 5-decade CAL_HOLD calibration (R² ≥ 0.9999) and live RHAC cell CV with post-run Python iR correction (E_corr = E_app − I · R_s).',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Independent instrumentation engineering project developed to support RHAC supercapacitor testing at Sampoerna University. Audited internally across Gates 1–5 against measured lab EIS data.',
+  },
+
+  {
+    slug: 'thermotalkers',
+    category: 'Instrumentation & Systems',
+    title:
+      'Thermotalkers: Affordable Text-to-Speech Assistive Thermometer for Visually Impaired STEM Learners',
+    shortTitle: 'Thermotalkers (YSEALI Grant)',
+    subtitle:
+      'Grant-funded assistive laboratory instrument pairing analog NTC thermistor conditioning with on-device Indonesian LPC speech synthesis — built and distributed to 90+ devices across Indonesia and Malaysia.',
+    cardSummary:
+      'YSEALI Seeds for the Future ($5,000 USD) project delivering talking chemistry thermometers with predictive EMA slope narration for 50+ visually impaired youth and educators.',
+    coverSrc: './media/christian-portrait.webp',
+    coverAlt:
+      'Project lead portrait for Thermotalkers assistive STEM outreach initiative.',
+    kpis: [
+      {
+        value: '$5,000 USD',
+        label: 'YSEALI Seeds Grant',
+        sublabel: 'US-ASEAN Emerging Leaders Award',
+      },
+      {
+        value: '90+',
+        label: 'Devices Distributed',
+        sublabel: 'Jakarta (ID) & Johor Bahru (MY)',
+      },
+      {
+        value: '50+',
+        label: 'Students & Educators',
+        sublabel: 'Interactive chemistry workshops',
+      },
+      {
+        value: '10 Iterations',
+        label: 'Firmware Tracked',
+        sublabel: 'v1 → v5_4Indo_ImprovedInterval',
+      },
+    ],
+    metadata: [
+      { label: 'Role', value: 'Founder & Project Leader' },
+      { label: 'Timeline', value: 'April 2024 – January 2026' },
+      { label: 'Team Scale', value: '5 Core Members · 30 Volunteers' },
+      { label: 'Repository', value: 'Chripsss/Thermotalkers (C++ / Arduino)' },
+    ],
+    recognition:
+      'YSEALI Seeds for the Future "Emerging Leaders" Grant Awardee ($5,000 USD, April 2025).',
+    links: [
+      {
+        label: 'GitHub: Chripsss/Thermotalkers',
+        href: 'https://github.com/Chripsss/Thermotalkers',
+      },
+    ],
+    sections: [
+      {
+        id: 'mission',
+        title: 'Closing the Accessible Wet-Lab Gap',
+        paragraphs: [
+          'Standard laboratory glass and digital thermometers rely exclusively on visual readouts, excluding blind and low-vision students from active participation in exothermic, endothermic, and titration experiments. Thermotalkers was founded to replace high-cost imported talking instruments with an open, field-repairable audio thermometer tailored to Indonesian-language classrooms.',
+          'Leading a multinational team of 5 core members and 30 volunteers supported by a $5,000 USD YSEALI Seeds for the Future grant, we engineered, assembled, and distributed over 90 units to special-needs schools in Jakarta (Indonesia) and Johor Bahru (Malaysia), accompanying hardware delivery with hands-on chemistry workshops for 50+ visually impaired youth and educators.',
+        ],
+      },
+      {
+        id: 'firmware-architecture',
+        title: 'Analog Conditioning & Indonesian LPC Speech Firmware',
+        paragraphs: [
+          'Inspection of the public firmware repository (Chripsss/Thermotalkers, 29 tracked files across 10 sketch iterations from v1 through v5_4Indo_ImprovedInterval) shows a lean, zero-internet embedded design optimized for classroom reliability without cloud TTS dependencies.',
+          'Temperature is sensed via an NTC thermistor (10 kΩ at 25 °C, β = 3950) fed through an op-amp conditioning stage into Arduino pin A0 (5.0 V reference) and converted via the Steinhart–Hart beta model. To ensure spoken readings keep pace during rapid heating or cooling, v5.4 introduces exponential moving average smoothing (EMA_ALPHA = 0.20), an 8-sample rolling slope estimator (calcSlopeDegPerSec), and predictive lead-time narration triggering early updates when temperature changes quickly.',
+        ],
+        table: {
+          title: 'Verified Firmware & Signal-Processing Parameters (Chripsss/Thermotalkers)',
+          columns: ['Parameter / Module', 'Repository Value', 'Function'],
+          rows: [
+            ['Latest Sketch', 'thermotalker_code_v5_4Indo_ImprovedInterval', 'Adaptive integer/decimal readout'],
+            ['Speech Engine', 'Talkie LPC + Vocab_ID_Large.h (PROGMEM)', 'Offline Indonesian spoken numerals & words'],
+            ['Thermistor Model', 'NTC 10 kΩ, β = 3950, R_fixed = 10 kΩ, T₀ = 298.15 K', 'Op-amp buffered on analog pin A0'],
+            ['Smoothing & Slope', 'EMA_ALPHA = 0.20 · 8-sample ring buffer', 'Suppresses ADC jitter without lag'],
+            ['Predictive Triggers', 'LEAD_TIME_S = 0.60 s · SLOPE_FAST_THRESH = 0.40 °C/s', 'Pre-empts narration delta ≥ 0.30 °C'],
+            ['Audio Amplifier Mute', 'AUDIO_MUTE_PIN = D6', 'Prevents idle hiss between readouts'],
+          ],
+          caption:
+            'Extracted directly from Chripsss/Thermotalkers public source headers (snapshot 2026-12-28).',
+        },
+      },
+      {
+        id: 'impact',
+        title: 'Field Deployment & Pedagogical Impact',
+        paragraphs: [
+          'Workshops paired tactile glassware protocols with live audio temperature feedback so students could independently track reaction progress, identify thermal equilibrium, and record experimental endpoints. Iterating directly on educator feedback drove the firmware shift from fixed-interval English prototypes (v1) to adaptive Indonesian phrasing and slope-aware announcements (v5.4).',
+        ],
+        bullets: [
+          '90+ field-ready devices fabricated, calibrated, and donated across Jakarta (Indonesia) and Johor Bahru (Malaysia).',
+          '50+ visually impaired students and STEM educators trained through structured interactive chemistry workshops.',
+          'All firmware iterations and custom Indonesian Talkie vocabulary open-sourced on GitHub for community replication.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Funded by the U.S. Department of State YSEALI Seeds for the Future program ($5,000 USD) and executed by the Thermotalkers core team and 30 student volunteers across Indonesia and Malaysia.',
+  },
+
+  {
+    slug: 'cps-rover-iot',
+    category: 'Instrumentation & Systems',
+    title: 'ROS 2 Differential-Drive Localization & Wireless Sports-Science IoT Telemetry',
+    shortTitle: 'ROS 2 Rover & IoT Telemetry',
+    subtitle:
+      'Embedded robotics and multi-station sensor architecture developed at the Sampoerna University Cyber Physical Systems Lab — spanning Gazebo/EKF rover localization (Chripsss/rover_ws) and ESP32 RFID/HTTP sports telemetry (Chripsss/SportHub).',
+    cardSummary:
+      'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, and 30 Hz EKF sensor fusion alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
+    coverSrc: './media/md-si-persp.webp',
+    coverAlt:
+      'Placeholder technical grid visualization representing CPS Lab simulation and systems work.',
+    kpis: [
+      {
+        value: '6 Packages',
+        label: 'ROS 2 Authored Source',
+        sublabel: 'Under src/ in Chripsss/rover_ws',
+      },
+      {
+        value: '30 Hz EKF',
+        label: 'State Estimation',
+        sublabel: 'robot_localization 2D fusion',
+      },
+      {
+        value: '5 Drill Domains',
+        label: 'SportHub Telemetry',
+        sublabel: 'Sprint, agility, reaction, wall, shot',
+      },
+      {
+        value: '10 Months',
+        label: 'CPS Lab Tenure',
+        sublabel: 'June 2025 – April 2026',
+      },
+    ],
+    metadata: [
+      { label: 'Laboratory', value: 'Sampoerna University CPS Lab' },
+      { label: 'Timeline', value: 'June 2025 – April 2026' },
+      { label: 'Stack', value: 'ROS 2 Jazzy · Linux · C++ · ESP32 · PHP/SQL' },
+      { label: 'Repositories', value: 'Chripsss/rover_ws & Chripsss/SportHub' },
+    ],
+    links: [
+      {
+        label: 'GitHub: Chripsss/rover_ws',
+        href: 'https://github.com/Chripsss/rover_ws',
+      },
+      {
+        label: 'GitHub: Chripsss/SportHub',
+        href: 'https://github.com/Chripsss/SportHub',
+      },
+    ],
+    sections: [
+      {
+        id: 'rover-localization',
+        title: 'Differential-Drive Rover Localization (Chripsss/rover_ws)',
+        paragraphs: [
+          'As a Research Assistant at the Sampoerna University Cyber Physical Systems (CPS) Lab, I modeled and implemented differential-drive robot odometry and localization in ROS 2 Jazzy on Linux. The authored workspace contains six packages under src/ supporting both Gazebo Ignition (Humble) and modern Gazebo (Iron+/Jazzy) via conditional package.xml dependencies and ros_gz_bridge.',
+          'Sensor fusion combines wheel Hall-effect RPM encoder odometry and IMU measurements inside both a robot_localization Extended Kalman Filter (ekf_filter_node at 30 Hz in 2D mode, publishing /tf) and a custom C++ Kalman filter node. Supporting hardware-interface nodes handle gamepad teleoperation and serial motor commands via libserial-dev.',
+        ],
+        table: {
+          title: 'Verified ROS 2 Package Architecture (Chripsss/rover_ws/src/)',
+          columns: ['Package', 'Key Source Files', 'Responsibility'],
+          rows: [
+            ['halleffect_controller', 'simple_controller.cpp, noisy_controller.cpp, rpm_republisher.cpp', 'Differential-drive kinematics & noisy wheel odometry'],
+            ['rover_localization', 'ekf.yaml, kalman_filter.cpp, imu_republisher.cpp', '30 Hz EKF fusion & custom C++ Kalman filter'],
+            ['rover_description', 'rover.urdf.xacro, rover_ros2_control.xacro', 'URDF kinematics & ros2_control simulation plugins'],
+            ['rover_firmware', 'simple_serial_transmitter.cpp', 'Serial microcontroller motor bridge (libserial-dev)'],
+            ['rover_utils', 'trajectory_drawer.cpp', 'Real-time path/trajectory visualization node'],
+            ['urdf_tutorial_cpp', 'Reference URDF package', 'Simulation scaffolding & verification'],
+          ],
+          caption:
+            'Note: the rover_ws GitHub repo also commits colcon build/install/log artifacts; authored source lives in these six src/ packages.',
+        },
+      },
+      {
+        id: 'sporthub-telemetry',
+        title: 'Multi-Station Sports-Science IoT Telemetry (Chripsss/SportHub)',
+        paragraphs: [
+          'In parallel at the CPS Lab, I developed wireless ESP32 and Arduino peripheral nodes (including UDP-based wireless IoT speed-tracking peripherals reported in lab milestones) and integrated them with a modular sports-science timing and registration suite archived in Chripsss/SportHub (98 tracked files across C++, Python, PHP, and SQL).',
+          'Five drill domains — Sprint, Agility, Reaction, Smart Wall, and Shooting Accuracy — connect RFID athlete onboarding (via serial UID reads into a Python Tkinter client using pymysql) with paired wireless button stations, LED rings, agility gate poles, and local PHP/MySQL HTTP ingestion endpoints backed by display.sql.',
+        ],
+        bullets: [
+          'Sprint & Agility nodes: SPRINT32_LEFT/RIGHT, SPRINT_FINALE, AGILITY_FINALE3, and wireless Pole1–3 / Station1–6 sketches.',
+          'Reaction & Smart Wall nodes: ButtonStation_Latest_RFID_wPairing.ino with LED rings, buzzers, and wireless pairing.',
+          'Backend stack: PHP GET endpoints (AGILITY32.php, REACTION_TRAINING32.php, SPRINT32_LEFT/RIGHT.php, SMART_WALL32.php, SHOOTING_ACCURACY32.php) plus test_send_data.py smoke test.',
+        ],
+      },
+      {
+        id: 'systems-note',
+        title: 'Note on Cover Media',
+        paragraphs: [
+          'The card thumbnail uses a real Stillinger–Weber molecular dynamics lattice perspective view as a clean systems placeholder pending future export of Gazebo rover screenshots and bench photos of the SportHub wireless nodes. All architectural details above are verified directly from the public GitHub repositories.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Developed at the Cyber Physical Systems (CPS) Laboratory, Faculty of Engineering and Technology, Sampoerna University (June 2025 – April 2026).',
+  },
+];
+
+export const SECONDARY_PROJECTS: SecondaryProject[] = [
+  {
+    id: 'sw-silicon-md',
+    category: 'Molecular Dynamics',
+    title: 'Stillinger–Weber Silicon Condensed-Phase MD Trajectory',
+    summary:
+      'Three-body Stillinger–Weber interatomic potential simulation of crystalline silicon in LAMMPS, exported across perspective, orthographic, and x–y plane projections plus looping movie playback.',
+    thumbnailSrc: './media/md-si-persp.webp',
+    thumbnailAlt: 'Stillinger-Weber silicon LAMMPS simulation perspective view.',
+    tags: ['LAMMPS', 'Stillinger–Weber', 'Silicon', 'OVITO'],
+    paragraphs: [
+      'A companion condensed-phase molecular dynamics study modeling tetrahedral diamond-cubic silicon using the three-body Stillinger–Weber potential, which penalizes bond-angle distortion away from the ideal 109.47° sp³ angle.',
+      'Frames were exported across 48 steps in perspective, orthographic, and x–y plane views alongside a looping 960×540 H.264 trajectory video.',
+    ],
+    figures: [
+      {
+        src: './media/md-silicon-sw.mp4',
+        alt: 'Stillinger-Weber silicon LAMMPS molecular dynamics trajectory animation.',
+        figLabel: 'Video 1',
+        caption:
+          'Stillinger–Weber silicon LAMMPS molecular dynamics simulation (frames 0–8 animation, 4.90 s loop).',
+        mediaType: 'video',
+        poster: './media/md-si-persp.webp',
+      },
+      {
+        src: './media/md-si-persp.webp',
+        alt: 'Perspective projection of Stillinger-Weber silicon simulation frame 24.',
+        figLabel: 'Fig. 1',
+        caption: 'Stillinger–Weber silicon simulation — perspective view (frame 24 of 48).',
+      },
+      {
+        src: './media/md-si-ortho.webp',
+        alt: 'Orthographic projection of Stillinger-Weber silicon simulation frame 24.',
+        figLabel: 'Fig. 2',
+        caption: 'Stillinger–Weber silicon simulation — orthographic view (frame 24 of 48).',
+      },
+      {
+        src: './media/md-si-xy.webp',
+        alt: 'x-y plane projection of Stillinger-Weber silicon simulation frame 24.',
+        figLabel: 'Fig. 3',
+        caption: 'Stillinger–Weber silicon simulation — x–y plane projection (frame 24 of 48).',
+      },
+    ],
+  },
+  {
+    id: 'boids-matlab',
+    category: 'Molecular Dynamics',
+    title: '3D Boids Swarm & Leader-Following Simulation (MATLAB)',
+    summary:
+      'Self-contained 3D Craig Reynolds flocking models (alignment, cohesion, inverse-distance separation) with toroidal boundaries, circular leader guidance, and optional KDTreeSearcher acceleration.',
+    thumbnailSrc: './media/md-cnt-ovito.webp',
+    thumbnailAlt: 'Particle-interaction schematic thumbnail for 3D Boids MATLAB simulation.',
+    tags: ['MATLAB', 'Swarm Dynamics', 'KD-Tree', 'Simulation'],
+    paragraphs: [
+      'Two single-file 3D MATLAB scripts archived in Chripsss/boids explore emergent collective motion from local interaction rules analogous to short-range particle potentials.',
+      'boids3d.m (141 lines) simulates N = 50 agents in a [-50, 50]³ periodic box (dt = 0.05 s, neighRad = 8.0, sepRad = 3.0, maxSpeed = 6.0, maxSteer = 0.35, weights wAlign = 0.8, wCoh = 0.7, wSep = 1.5).',
+      'boids3d_leader.m (196 lines) tracks N = 20 followers in [-500, 500]³ (dt = 0.005 s) following a leader on a circular trajectory (R = 180, z₀ = 0, ω = 0.05 rad/s) with position/velocity guidance (wLeadPos = 400, wLeadVel = 320.2) and automatic fallback when KDTreeSearcher is unavailable.',
+    ],
+    figures: [],
+    links: [
+      {
+        label: 'GitHub: Chripsss/boids',
+        href: 'https://github.com/Chripsss/boids',
+      },
+    ],
+  },
+  {
+    id: 'imeche-cad-instruction',
+    category: 'Instrumentation & Systems',
+    title: 'IMechE National CAD Tournament (Hitachi Sunway) & STEM Lab Instruction',
+    summary:
+      'Presidency of IMechE Sampoerna University Student Chapter (100+ participant national CAD event with Hitachi Sunway, SOfE 2025) alongside ongoing Chemistry & Physics lab instruction for 65 undergraduates.',
+    thumbnailSrc: './media/rhac-exp-twisting.webp',
+    thumbnailAlt: 'Laboratory testing and engineering instruction highlight thumbnail.',
+    tags: ['Leadership', 'CAD / SolidWorks', 'Lab Teaching', 'IMechE'],
+    paragraphs: [
+      'As President of the IMechE Sampoerna University Student Chapter (March 2025 – June 2026), I directed team execution using Trello Kanban sprints, founded and supervised the IMechE 2026 National CAD Tournament & Workshop in partnership with Hitachi Sunway (100+ participants across Indonesia), and project-led Speak Out for Engineering (SOfE) 2025 institutional and national rounds involving ITB, UGM, UMJ, SU, and Akamigas.',
+      'Since September 2026, I have concurrently served as Laboratory Assistant for both General Chemistry I Lab (25 freshman engineering students across 10 modules including titration, stoichiometry, electrochemistry, and kinetics) and General Physics II Lab (40 sophomore engineering students across mechanics, electrical circuits, and magnetism).',
+    ],
+    figures: [],
+  },
+  {
+    id: 'ace-accept-ii',
+    category: 'Materials & Thin Films',
+    title: 'ASEAN Centre of Energy (ACCEPT II): Circular Supercapacitors',
+    summary:
+      'Regional sustainability feature translating biomass rice-husk activated carbon EDLC research into policy-facing analysis for ASEAN’s circular clean-energy transition.',
+    thumbnailSrc: './media/rhac-fig4.webp',
+    thumbnailAlt: 'RHAC supercapacitor mass-loading curve featured alongside ASEAN Centre of Energy article.',
+    tags: ['Energy Policy', 'Circular Economy', 'ACCEPT II', 'Outreach'],
+    paragraphs: [
+      'Published through the ASEAN Centre of Energy (ACE) ACCEPT II platform, this overview article communicates how agricultural waste rice husks can be upcycled into sustainable, fluorine-free electric double-layer capacitors supporting grid-stability and hybrid energy storage goals across Southeast Asia.',
+    ],
+    figures: [
+      {
+        src: './media/rhac-fig4.webp',
+        alt: 'RHAC electrode mass loading versus specific capacitance graph.',
+        figLabel: 'Fig. 1',
+        caption:
+          'Experimental RHAC supercapacitor mass-loading curve underpinning the circular electrode manufacturing narrative.',
+      },
+    ],
+    links: [
+      {
+        label: 'Read Article on ACCEPT II',
+        href: 'https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition',
+      },
+    ],
+  },
+  {
+    id: 'cad-sandbox',
+    category: 'Instrumentation & Systems',
+    title: 'Extensible 3D CAD Assembly Sandbox',
+    summary:
+      'Interactive Three.js WebGL CAD viewer displaying a procedural RF magnetron sputtering substrate holder with edge-overlay toggles — pre-wired to load future .glb assemblies dropped into public/models/.',
+    thumbnailSrc: './media/utrip-fig4.webp',
+    thumbnailAlt: 'Thin-film substrate holder context thumbnail for 3D CAD viewer sandbox.',
+    tags: ['Three.js', 'WebGL', 'GLTF / Draco', 'CAD Slot'],
+    paragraphs: [
+      'This reusable viewport demonstrates the portfolio’s CAD integration slot. By default, it renders a procedural RF magnetron sputtering substrate holder and clamp assembly (machined flange base, radial bolt ring, ceramic insulator collar, plasma-purple wafer chuck, and four corner clips) with crisp CAD edge-line toggles.',
+      'To display any future SolidWorks, Siemens NX, or Fusion 360 assembly, export it as a standard or Draco-compressed .glb file into Portfolio/public/models/ and pass modelUrl="./models/<assembly>.glb" to <CadModelViewer />.',
+    ],
+    figures: [],
+    widget: 'cad-sandbox',
+  },
+];
+
+export const PUBLICATIONS: PublicationItem[] = [
+  {
+    id: 'jae-2026',
+    type: 'Journal Manuscript',
+    status: 'Submitted · Under Review',
+    title:
+      'Interfacial Optimization of Sustainable Aqueous Rice Husk Activated Carbon Supercapacitors',
+    authors:
+      'C. A. Keintjem*, K. Saptaji, M. J. A. Irsan, Y. Wu, and P. N. Darma',
+    venue: 'Journal of Applied Electrochemistry (Springer)',
+    year: '2026',
+    summary:
+      'First- and corresponding-author manuscript (submitted 15 December 2026) demonstrating fluorine-free RHAC/CMC electrodes on acid-etched SS316 shims and 60M mesh, achieving 94.3% R_s reduction via hot-pressing and 83.0° capacitive tails at 7 MPa.',
+    bibtex: `@article{keintjem2026interfacial,
+  author  = {Keintjem, Christian Abhipraya and Saptaji, Kushendarsyah and Irsan, Muhammad Jibril Afzal and Wu, Yang and Darma, Panji Nursetia},
+  title   = {Interfacial Optimization of Sustainable Aqueous Rice Husk Activated Carbon Supercapacitors},
+  journal = {Journal of Applied Electrochemistry},
+  year    = {2026},
+  note    = {Submitted 15 December 2026; under review}
+}`,
+    apa: 'Keintjem, C. A., Saptaji, K., Irsan, M. J. A., Wu, Y., & Darma, P. N. (2026). Interfacial optimization of sustainable aqueous rice husk activated carbon supercapacitors [Manuscript submitted for publication, December 15, 2026]. Journal of Applied Electrochemistry.',
+  },
+  {
+    id: 'iceast-2025',
+    type: 'Conference Paper',
+    status: 'Published · Peer-Reviewed',
+    title:
+      'Rice Husk-Derived Activated Carbon Electrodes: Effect of Mass Loading, Current Collector, and Porosity on Capacitance Performance Introduction',
+    authors: 'C. A. Keintjem and K. Saptaji',
+    venue: 'Proceedings of ICEAST 2025',
+    year: '2025',
+    doi: '10.24853/iceast.1.1.1-8',
+    url: 'https://doi.org/10.24853/iceast.1.1.1-8',
+    summary:
+      'Baseline peer-reviewed study investigating how areal mass loading, stainless-steel collector geometry, and electrode porosity govern capacitance in aqueous biomass-derived EDLCs.',
+    bibtex: `@inproceedings{keintjem2025rhac,
+  author    = {Keintjem, Christian Abhipraya and Saptaji, Kushendarsyah},
+  title     = {Rice Husk-Derived Activated Carbon Electrodes: Effect of Mass Loading, Current Collector, and Porosity on Capacitance Performance Introduction},
+  booktitle = {Proceedings of ICEAST 2025},
+  year      = {2025},
+  pages     = {1--8},
+  doi       = {10.24853/iceast.1.1.1-8}
+}`,
+    apa: 'Keintjem, C. A., & Saptaji, K. (2025). Rice husk-derived activated carbon electrodes: Effect of mass loading, current collector, and porosity on capacitance performance introduction. Proceedings of ICEAST 2025, 1–8. https://doi.org/10.24853/iceast.1.1.1-8',
+  },
+  {
+    id: 'ace-accept-2025',
+    type: 'Feature Article',
+    status: 'Published · Policy Outreach',
+    title:
+      'From Rice Husks to Renewable Power: Circular Supercapacitors Driving ASEAN’s Energy Transition',
+    authors: 'C. A. Keintjem',
+    venue: 'ASEAN Centre of Energy — ACCEPT II',
+    year: '2025',
+    url: 'https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition',
+    summary:
+      'Public-facing sustainability analysis linking agricultural waste valorization and aqueous supercapacitor engineering to ASEAN renewable grid resilience.',
+    bibtex: `@online{keintjem2025accept,
+  author       = {Keintjem, Christian Abhipraya},
+  title        = {From Rice Husks to Renewable Power: Circular Supercapacitors Driving ASEAN's Energy Transition},
+  organization = {ASEAN Centre of Energy (ACCEPT II)},
+  year         = {2025},
+  url          = {https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition}
+}`,
+    apa: 'Keintjem, C. A. (2025). From rice husks to renewable power: Circular supercapacitors driving ASEAN’s energy transition. ASEAN Centre of Energy (ACCEPT II). https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition',
+  },
+];
+
+export const HONORS: HonorItem[] = [
+  {
+    date: 'Jul 2026',
+    title: '1st Prize — Global & Southeast Asian Divisions',
+    org: 'ISETS-ESCAP Youth Voice Competition',
+    detail: 'Awarded for sustainable rice-husk activated carbon EDLC research.',
+  },
+  {
+    date: 'Jun–Aug 2026',
+    title: 'UTRIP 2026 Research Fellowship (1 of 16 Selected)',
+    org: 'The University of Tokyo · Graduate School of Science',
+    detail: 'Selected from 3,000+ international applicants; Hitosugi Solid-State Chemistry Lab.',
+  },
+  {
+    date: 'Jun 2026',
+    title: 'Bronze Medal — Southeast Asian Division',
+    org: 'CICSIC ASEAN-Indonesia',
+    detail: 'China International College Students’ Innovation Competition for RHAC EDLC electrodes.',
+  },
+  {
+    date: 'Oct 2025',
+    title: '1st Place — Indonesian Country Rounds',
+    org: 'ASEAN-China-India Youth Leadership Sustainability Startathon (ACIYLS)',
+    detail: 'Renewable energy case-study modeling and technical pitch.',
+  },
+  {
+    date: 'Sep–Oct 2025',
+    title: 'Best Participant / Best Student Award',
+    org: 'BESTS Exchange · Institute of Science Tokyo',
+    detail: 'International exchange research program supervised by Dr. Eng. Ir. Farid Triawan.',
+  },
+  {
+    date: 'Apr 2025',
+    title: 'YSEALI Seeds for the Future Grant ($5,000 USD)',
+    org: 'U.S. Department of State · US-ASEAN',
+    detail: '"Emerging Leaders" award funding 90+ Thermotalkers assistive devices.',
+  },
+  {
+    date: 'Oct 2024',
+    title: '1st Place (Indonesia) & 2nd Place (Southeast Asia)',
+    org: 'IMechE Speak Out for Engineering (SOfE)',
+    detail: 'International engineering technical presentation competition.',
+  },
+];

@@ -1,0 +1,161 @@
+export type ProjectCategory =
+  | 'Materials & Thin Films'
+  | 'Molecular Dynamics'
+  | 'Instrumentation & Systems';
+
+export type InteractiveWidgetId =
+  | 'tto-transport'
+  | 'anatase-crystal'
+  | 'rhac-eis'
+  | 'cnt-stress-strain'
+  | 'cnt-atomistic'
+  | 'cad-sandbox';
+
+export interface HeroSlide {
+  id: string;
+  tabLabel: string;
+  kicker: string;
+  title: string;
+  summary: string;
+  metric: string;
+  mediaType: 'image' | 'video';
+  mediaSrc: string;
+  posterSrc?: string;
+  routeSlug: string;
+  ctaLabel: string;
+}
+
+export interface KpiMetric {
+  value: string;
+  label: string;
+  sublabel?: string;
+}
+
+export interface MetadataItem {
+  label: string;
+  value: string;
+}
+
+export interface FigureItem {
+  src: string;
+  alt: string;
+  figLabel: string;
+  caption: string;
+  credit?: string;
+  aspect?: string;
+  mediaType?: 'image' | 'video';
+  poster?: string;
+}
+
+export interface SpecTable {
+  title?: string;
+  columns: string[];
+  rows: string[][];
+  caption?: string;
+}
+
+export interface ProjectSection {
+  id: string;
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  callout?: {
+    label: string;
+    text: string;
+  };
+  figures?: FigureItem[];
+  table?: SpecTable;
+  widget?: InteractiveWidgetId;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface FlagshipProject {
+  slug: string;
+  category: ProjectCategory;
+  title: string;
+  shortTitle: string;
+  subtitle: string;
+  cardSummary: string;
+  coverSrc: string;
+  coverAlt: string;
+  coverType?: 'image' | 'video';
+  coverPoster?: string;
+  kpis: KpiMetric[];
+  metadata: MetadataItem[];
+  recognition?: string;
+  links?: ProjectLink[];
+  sections: ProjectSection[];
+  acknowledgments?: string;
+}
+
+export interface SecondaryProject {
+  id: string;
+  category: ProjectCategory;
+  title: string;
+  summary: string;
+  thumbnailSrc: string;
+  thumbnailAlt: string;
+  thumbnailType?: 'image' | 'video';
+  thumbnailPoster?: string;
+  tags: string[];
+  figures: FigureItem[];
+  paragraphs: string[];
+  widget?: InteractiveWidgetId;
+  links?: { label: string; href: string }[];
+}
+
+export interface PublicationItem {
+  id: string;
+  type: string;
+  status: string;
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  doi?: string;
+  url?: string;
+  summary: string;
+  bibtex: string;
+  apa: string;
+}
+
+export interface HonorItem {
+  date: string;
+  title: string;
+  org: string;
+  detail: string;
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  period: string;
+  gpa: string;
+  highlights: string[];
+}
+
+export interface ProfileInfo {
+  name: string;
+  email: string;
+  phone: string;
+  location: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  portraitSrc: string;
+  heroKicker: string;
+  heroRole: string;
+  heroThesis: string;
+  education: EducationItem[];
+  skills: SkillGroup[];
+  languages: string[];
+}
