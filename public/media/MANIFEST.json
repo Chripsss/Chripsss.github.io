@@ -376,6 +376,24 @@
       "bytes": 228787,
       "source": "Personal Research/[Extra] Molecular dynamics/Mat-sci-Tutorial 9/frame 0 - 8.mov",
       "caption": "Stillinger-Weber silicon LAMMPS molecular dynamics simulation (frames 0-8 animation)."
+    },
+    {
+      "filename": "utrip-sputter-machine.webp",
+      "type": "image",
+      "width": 1402,
+      "height": 792,
+      "bytes": 203524,
+      "source": "Personal Research/Internship Sampoerna University/Canva Submission/4 - Christian_Internship Report.docx (Figure 13)",
+      "caption": "Annotated UHV RF magnetron sputtering system at Hitosugi Solid-State Chemistry Laboratory, University of Tokyo."
+    },
+    {
+      "filename": "utrip-plasma-process.webp",
+      "type": "image",
+      "width": 370,
+      "height": 308,
+      "bytes": 28298,
+      "source": "Personal Research/Internship Sampoerna University/Canva Submission/4 - Christian_Internship Report.docx (Figure 19)",
+      "caption": "RF magnetron plasma sputtering process inside the Hitosugi Lab deposition chamber."
     }
   ]
 }

@@ -238,14 +238,29 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         id: 'fabrication',
         title: 'UHV RF Magnetron Sputtering & Crystallization',
         paragraphs: [
-          'Commercial soda-lime glass slides (5.0 × 5.0 × 0.5 mm³) were ultrasonically cleaned in electronic-grade acetone, ethanol, and deionized water. A sintered Ti₀.₉₄Ta₀.₀₆O₂ ceramic target (5 cm diameter, 5 mm thick) was sputtered inside a rotary-vane plus turbomolecular-pumped chamber evacuated below 2.0 × 10⁻⁴ Pa prior to gas admission.',
-          'Depositions ran at room temperature under 100 W RF power (13.56 MHz) and 0.50 Pa total working pressure with independently regulated Ar and O₂ mass flow controllers across f(O₂) = 0.00%, 0.20%, 0.60%, 0.80%, and 0.95%. As-deposited films were amorphous and electrically insulating (> 10⁵ Ω·cm); post-deposition high-vacuum annealing at 500 °C (10 °C/min ramp, < 2.0 × 10⁻⁴ Pa) crystallized the films into polycrystalline anatase.',
+          'Commercial soda-lime glass substrates (5.0 × 5.0 × 0.5 mm³, diced from 10 × 10 mm blanks) were ultrasonically degreased in electronic-grade acetone and ethanol (6 min each), clamped onto a C-shaped stainless-steel transfer puck, and inserted via an N₂-vented load-lock chamber evacuated by rotary vane (< 1 Pa Pirani) and turbomolecular pumps (< 5 × 10⁻⁴ Pa) before transfer through the MV23 gate valve into the main chamber (base < 2.0 × 10⁻⁴ Pa).',
+          'Facing a 2-inch sintered Ti₀.₉₄Ta₀.₀₆O₂ ceramic target at a fixed 25 mm working distance, depositions ran at 100 W RF power (13.56 MHz, reflected power < 2 W) and 0.50 Pa total working pressure metered by three Horiba Stec mass flow controllers (Pure Ar, Pure O₂, and Ar+O₂ 0.95%) across three shutter-controlled stages: 5 min pre-pre sputtering (pure Ar, closed), 10 min pre-sputtering (gas equilibration, closed), and 20–27 min main deposition (~106 nm amorphous film), followed by 500 °C high-vacuum quartz-tube annealing.',
         ],
+        widget: 'magnetron-sputterer',
         figures: [
+          {
+            src: './media/utrip-sputter-machine.webp',
+            alt: 'Annotated photograph of the RF magnetron sputtering machine at Hitosugi Lab showing TMP 1, deposition chamber, load-lock, MV23 valve, rotary pump, TMP 2, and MFC controls.',
+            figLabel: 'Fig. 2a',
+            caption:
+              'Actual UHV RF magnetron sputtering system at Hitosugi Solid-State Chemistry Laboratory (University of Tokyo) used as the mechanical reference for the interactive 3D cutaway above.',
+          },
+          {
+            src: './media/utrip-plasma-process.webp',
+            alt: 'Viewport photograph of active purple RF magnetron plasma between the 2-inch TTO target and glass substrate.',
+            figLabel: 'Fig. 2b',
+            caption:
+              'In-operando purple RF magnetron plasma photographed through the front circular CF viewport during TTO thin-film deposition.',
+          },
           {
             src: './media/utrip-fig2.webp',
             alt: 'Experimental workflow schematic showing substrate cleaning, RF magnetron sputtering, vacuum annealing, and characterization.',
-            figLabel: 'Fig. 2',
+            figLabel: 'Fig. 2c',
             caption:
               'Experimental methodology schematic encompassing substrate cleaning, RF magnetron sputtering under controlled f(O₂), high-vacuum thermal crystallization, and multi-technique characterization.',
           },
