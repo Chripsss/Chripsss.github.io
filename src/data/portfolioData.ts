@@ -29,7 +29,7 @@ export const PROFILE_INFO: ProfileInfo = {
       period: 'Fall 2024 – Expected 2028',
       gpa: '3.80 / 4.00',
       highlights: [
-        'Fall 2026 semester GPA: 4.00 / 4.00 (7/7 A grades across 19 credits; updated official transcript PDF pending posting; archived 17 Nov 2026 interim PDF reflects 3.75 / 4.00 pre-Fall).',
+        'Fall 2026 semester GPA: 4.00 / 4.00 (7/7 A grades across 19 credits; 3.80 / 4.00 cumulative verified on official December 2026 transcript).',
         'Special Group Scholarship recipient on entry; 97 total earned credits (94 SU graded + 3 transfer Pass).',
         'Coursework highlights: Fundamentals of Materials for Engineers (A), Mechanical Behavior of Engineering Materials (A), Instrumentation Lab (A), Engineering Analysis (A), Fluid Mechanics (A), Technical Writing (A).',
         'Teaching & Leadership: Laboratory Assistant for General Chemistry I Lab (25 students) & General Physics II Lab (40 students), Sept 2026 – Ongoing; President, IMechE SU Student Chapter (2025–2026).',
