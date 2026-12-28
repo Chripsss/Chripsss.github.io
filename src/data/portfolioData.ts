@@ -16,7 +16,7 @@ export const PROFILE_INFO: ProfileInfo = {
   location: 'Jakarta, Indonesia',
   githubUrl: 'https://github.com/Chripsss',
   linkedinUrl: 'https://www.linkedin.com/in/christian-keintjem-73a191243/',
-  portraitSrc: './media/christian-portrait.webp',
+  portraitSrc: './media/christian-portrait.webp?v=2',
   heroKicker: 'B.S. Mechanical Engineering · Double Degree (UA × SU)',
   heroRole:
     'The University of Arizona & Sampoerna University · Solid-State Materials & Electrochemical Interfaces',
