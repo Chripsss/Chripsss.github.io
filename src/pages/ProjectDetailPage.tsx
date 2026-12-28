@@ -12,7 +12,77 @@ import {
   TtoTransportChart,
 } from '../components/interactive';
 import { FLAGSHIP_PROJECTS, PROFILE_INFO } from '../data/portfolioData';
-import type { InteractiveWidgetId, ProjectSection } from '../types/portfolio';
+import type { InteractiveWidgetId, ProjectCategory, ProjectSection } from '../types/portfolio';
+
+function getCategoryAnchor(category: ProjectCategory): string {
+  switch (category) {
+    case 'Research':
+      return 'section-research';
+    case 'Simulations':
+      return 'section-simulations';
+    case 'Coding & Embedded':
+      return 'section-coding';
+    case 'CAD Projects':
+      return 'section-cad';
+    default:
+      return 'section-research';
+  }
+}
+
+const SCIENTIFIC_TOKEN_RE = /(Ta_Ti•|V_O••|O_i″|O_O×|R_ct|R_s|R_0)/g;
+
+function formatScientificText(text: string): React.ReactNode {
+  const parts = text.split(SCIENTIFIC_TOKEN_RE);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    switch (part) {
+      case 'Ta_Ti•':
+        return (
+          <span key={idx}>
+            Ta<sub>Ti</sub><sup>•</sup>
+          </span>
+        );
+      case 'V_O••':
+        return (
+          <span key={idx}>
+            V<sub>O</sub><sup>••</sup>
+          </span>
+        );
+      case 'O_i″':
+        return (
+          <span key={idx}>
+            O<sub>i</sub><sup>″</sup>
+          </span>
+        );
+      case 'O_O×':
+        return (
+          <span key={idx}>
+            O<sub>O</sub><sup>×</sup>
+          </span>
+        );
+      case 'R_ct':
+        return (
+          <span key={idx}>
+            R<sub>ct</sub>
+          </span>
+        );
+      case 'R_s':
+        return (
+          <span key={idx}>
+            R<sub>s</sub>
+          </span>
+        );
+      case 'R_0':
+        return (
+          <span key={idx}>
+            R<sub>0</sub>
+          </span>
+        );
+      default:
+        return part;
+    }
+  });
+}
 
 function renderWidget(widgetId: InteractiveWidgetId): React.ReactNode {
   switch (widgetId) {
@@ -50,7 +120,7 @@ function ArticleSection({ section }: { section: ProjectSection }) {
           key={idx}
           className="mt-4 text-[15.5px] leading-[1.78] text-ink-body"
         >
-          {text}
+          {formatScientificText(text)}
         </p>
       ))}
 
@@ -65,7 +135,7 @@ function ArticleSection({ section }: { section: ProjectSection }) {
                 className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-plasma-700"
                 aria-hidden="true"
               />
-              <span>{item}</span>
+              <span>{formatScientificText(item)}</span>
             </li>
           ))}
         </ul>
@@ -77,7 +147,7 @@ function ArticleSection({ section }: { section: ProjectSection }) {
             {section.callout.label}
           </div>
           <p className="mt-1.5 text-[14.5px] leading-[1.68] text-ink-primary/90">
-            {section.callout.text}
+            {formatScientificText(section.callout.text)}
           </p>
         </div>
       )}
@@ -232,11 +302,11 @@ export default function ProjectDetailPage() {
         {/* Top Back Link */}
         <div className="mb-8 flex items-center justify-between gap-4 border-b border-journal-rule pb-4">
           <Link
-            to="/"
+            to={`/#${getCategoryAnchor(project.category)}`}
             className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-ink-muted transition-colors hover:text-plasma-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Back to Research</span>
+            <span>Back to {project.category}</span>
           </Link>
           <span className="tabular-nums font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted">
             {studyLabel}

@@ -75,13 +75,13 @@ export function PublicationsSection({ publications, honors }: PublicationsSectio
     <section
       id="section-publications"
       aria-labelledby="publications-heading"
-      className="bg-journal-paper border-t border-journal-rule scroll-mt-16"
+      className="bg-white border-t border-journal-rule scroll-mt-16"
     >
       <div className="max-w-editorial mx-auto px-6 lg:px-8 py-16 lg:py-20">
         {/* Section Heading */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-journal-rule">
           <div>
-            <p className="journal-kicker mb-2">Publications &amp; Recognition</p>
+            <p className="journal-kicker mb-2">05 · Scholarly Output &amp; Recognition</p>
             <h2
               id="publications-heading"
               className="font-serif text-[2rem] sm:text-[2.35rem] font-medium leading-[1.15] tracking-[-0.015em] text-journal-ink"

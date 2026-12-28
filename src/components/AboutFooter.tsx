@@ -50,7 +50,7 @@ export function AboutFooter({ profile }: AboutFooterProps) {
     >
       <div className="max-w-editorial mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="pb-8 border-b border-journal-rule">
-          <p className="journal-kicker mb-2">About &amp; Technical Matrix</p>
+          <p className="journal-kicker mb-2">06 · Academic Profile</p>
           <h2
             id="about-heading"
             className="font-serif text-[2rem] sm:text-[2.35rem] font-medium leading-[1.15] tracking-[-0.015em] text-journal-ink"

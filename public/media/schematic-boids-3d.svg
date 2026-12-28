@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <pattern id="grid3" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ECEAF3" stroke-width="0.75"/>
+    </pattern>
+    <marker id="arr-b1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-b3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <rect width="800" height="500" fill="url(#grid3)"/>
+  <rect x="0" y="0" width="800" height="3" fill="#6D28D9"/>
+
+  <text x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6D28D9" letter-spacing="1.8">NUMERICAL DYNAMICS · 3D BOIDS &amp; LEADER-FOLLOWING</text>
+  <text x="764" y="38" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B687A" text-anchor="end">MATLAB · Chripsss/boids</text>
+  <line x1="36" y1="52" x2="764" y2="52" stroke="#E5E3EC" stroke-width="1"/>
+
+  <!-- Left: Circular Leader Orbit Schematic -->
+  <rect x="36" y="76" width="444" height="360" rx="4" fill="#FAF9FC" stroke="#E5E3EC" stroke-width="1.2"/>
+  <text x="56" y="102" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#475569" letter-spacing="1">3D TRAJECTORY PROJECTION (R = 180, ω = 0.05 rad/s)</text>
+
+  <!-- Elliptical tilted 3D circular orbit -->
+  <ellipse cx="258" cy="258" rx="164" ry="86" fill="none" stroke="#DDD6FE" stroke-width="1.8" stroke-dasharray="5 5" transform="rotate(-12 258 258)"/>
+  <!-- Axes -->
+  <line x1="88" y1="258" x2="428" y2="258" stroke="#E5E3EC" stroke-width="1"/>
+  <line x1="258" y1="128" x2="258" y2="394" stroke="#E5E3EC" stroke-width="1"/>
+
+  <!-- Active interaction radius around focal boid -->
+  <circle cx="292" cy="196" r="56" fill="#6D28D9" fill-opacity="0.06" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="292" cy="196" r="24" fill="#B45309" fill-opacity="0.08" stroke="#D97706" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- Leader agent -->
+  <circle cx="386" cy="186" r="9" fill="#6D28D9"/>
+  <circle cx="386" cy="186" r="15" fill="none" stroke="#6D28D9" stroke-width="1.2" opacity="0.45"/>
+  <text x="386" y="164" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#6D28D9" text-anchor="middle">Leader</text>
+
+  <!-- Neighbor agents (dots with direction chevrons) -->
+  <g fill="#475569">
+    <circle cx="292" cy="196" r="5" fill="#111118"/>
+    <circle cx="258" cy="176" r="4"/>
+    <circle cx="322" cy="212" r="4"/>
+    <circle cx="242" cy="214" r="4"/>
+    <circle cx="206" cy="238" r="3.5" opacity="0.8"/>
+    <circle cx="172" cy="264" r="3.5" opacity="0.7"/>
+    <circle cx="144" cy="284" r="3" opacity="0.55"/>
+    <circle cx="218" cy="282" r="3.5" opacity="0.6"/>
+    <circle cx="348" cy="222" r="3.5" opacity="0.85"/>
+    <circle cx="332" cy="176" r="3.5" opacity="0.75"/>
+    <circle cx="272" cy="232" r="3" opacity="0.65"/>
+    <circle cx="192" cy="212" r="3" opacity="0.55"/>
+    <circle cx="118" cy="296" r="3" opacity="0.4"/>
+  </g>
+
+  <!-- Steering force vectors on focal boid -->
+  <line x1="292" y1="196" x2="352" y2="188" stroke="#6D28D9" stroke-width="2" marker-end="url(#arr-b1)"/>
+  <line x1="292" y1="196" x2="262" y2="210" stroke="#0F766E" stroke-width="1.8" marker-end="url(#arr-b2)"/>
+  <line x1="292" y1="196" x2="282" y2="164" stroke="#B45309" stroke-width="1.8" marker-end="url(#arr-b3)"/>
+
+  <!-- Legend inside canvas -->
+  <g transform="translate(56, 392)" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#373545">
+    <line x1="0" y1="6" x2="18" y2="6" stroke="#6D28D9" stroke-width="2"/>
+    <text x="24" y="10">Alignment + Leader</text>
+    <line x1="150" y1="6" x2="168" y2="6" stroke="#0F766E" stroke-width="2"/>
+    <text x="174" y="10">Cohesion</text>
+    <line x1="246" y1="6" x2="264" y2="6" stroke="#B45309" stroke-width="2"/>
+    <text x="270" y="10">Separation (r_sep)</text>
+  </g>
+
+  <!-- Right: Verified Parameter Cards -->
+  <rect x="502" y="76" width="262" height="170" rx="4" fill="#FFFFFF" stroke="#E5E3EC" stroke-width="1.2"/>
+  <rect x="502" y="76" width="262" height="3" fill="#6D28D9"/>
+  <text x="522" y="104" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#111118">boids3d.m</text>
+  <text x="744" y="104" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A" text-anchor="end">141 lines</text>
+  <line x1="522" y1="114" x2="744" y2="114" stroke="#ECEAF3"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#373545">
+    <text x="522" y="138">Agents N</text><text x="744" y="138" text-anchor="end" font-weight="600" fill="#111118">50 (toroidal)</text>
+    <text x="522" y="160">Box / Δt</text><text x="744" y="160" text-anchor="end" font-weight="600" fill="#111118">[-50,50]³ · 0.05 s</text>
+    <text x="522" y="182">r_neigh / r_sep</text><text x="744" y="182" text-anchor="end" font-weight="600" fill="#111118">8.0 / 3.0</text>
+    <text x="522" y="204">wAlign / wCoh / wSep</text><text x="744" y="204" text-anchor="end" font-weight="600" fill="#6D28D9">0.8 / 0.7 / 1.5</text>
+    <text x="522" y="226">v_max / a_max</text><text x="744" y="226" text-anchor="end" font-weight="600" fill="#111118">6.0 / 0.35</text>
+  </g>
+
+  <rect x="502" y="266" width="262" height="170" rx="4" fill="#FFFFFF" stroke="#E5E3EC" stroke-width="1.2"/>
+  <rect x="502" y="266" width="262" height="3" fill="#0F766E"/>
+  <text x="522" y="294" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#111118">boids3d_leader.m</text>
+  <text x="744" y="294" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A" text-anchor="end">196 lines</text>
+  <line x1="522" y1="304" x2="744" y2="304" stroke="#ECEAF3"/>
+  <g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#373545">
+    <text x="522" y="328">Followers N</text><text x="744" y="328" text-anchor="end" font-weight="600" fill="#111118">20 agents</text>
+    <text x="522" y="350">Box / Δt</text><text x="744" y="350" text-anchor="end" font-weight="600" fill="#111118">[-500,500]³ · 0.005 s</text>
+    <text x="522" y="372">Leader Orbit</text><text x="744" y="372" text-anchor="end" font-weight="600" fill="#111118">R = 180 · z₀ = 0</text>
+    <text x="522" y="394">wLeadPos / wLeadVel</text><text x="744" y="394" text-anchor="end" font-weight="600" fill="#0F766E">400 / 320.2</text>
+    <text x="522" y="416">Spatial Query</text><text x="744" y="416" text-anchor="end" font-weight="600" fill="#111118">KDTreeSearcher</text>
+  </g>
+
+  <text x="36" y="476" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A">Emergent collective motion analogous to short-range pairwise particle potentials</text>
+  <text x="764" y="476" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A" text-anchor="end">Verified Source-Parameter Schematic</text>
+</svg>

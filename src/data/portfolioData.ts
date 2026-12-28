@@ -1,4 +1,6 @@
 import type {
+  CadAssemblyItem,
+  CadHighlightItem,
   FlagshipProject,
   HeroSlide,
   HonorItem,
@@ -30,6 +32,7 @@ export const PROFILE_INFO: ProfileInfo = {
         'Fall 2026 semester GPA: 4.00 / 4.00 (7/7 A grades across 19 credits; updated official transcript PDF pending posting; archived 17 Nov 2026 interim PDF reflects 3.75 / 4.00 pre-Fall).',
         'Special Group Scholarship recipient on entry; 97 total earned credits (94 SU graded + 3 transfer Pass).',
         'Coursework highlights: Fundamentals of Materials for Engineers (A), Mechanical Behavior of Engineering Materials (A), Instrumentation Lab (A), Engineering Analysis (A), Fluid Mechanics (A), Technical Writing (A).',
+        'Teaching & Leadership: Laboratory Assistant for General Chemistry I Lab (25 students) & General Physics II Lab (40 students), Sept 2026 – Ongoing; President, IMechE SU Student Chapter (2025–2026).',
       ],
     },
     {
@@ -171,7 +174,7 @@ export const HERO_SLIDES: HeroSlide[] = [
 export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   {
     slug: 'utrip-tto',
-    category: 'Materials & Thin Films',
+    category: 'Research',
     title:
       'Modulating Electrical Transport in Magnetron-Sputtered Ta-Doped Anatase TiO₂ Thin Films',
     shortTitle: 'Ta-Doped Anatase TiO₂ Thin Films',
@@ -332,7 +335,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
   {
     slug: 'rhac-supercapacitors',
-    category: 'Materials & Thin Films',
+    category: 'Research',
     title:
       'Interfacial Optimization of Fluorine-Free Rice-Husk Activated Carbon Supercapacitors',
     shortTitle: 'RHAC Supercapacitor Interfaces',
@@ -524,7 +527,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
   {
     slug: 'lammps-cnt-fracture',
-    category: 'Molecular Dynamics',
+    category: 'Simulations',
     title:
       'Atomistic Tensile Mechanics & Reactive Bond Rupture of Carbon Nanotubes',
     shortTitle: 'LAMMPS CNT Fracture MD',
@@ -682,7 +685,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
   {
     slug: 'diy-cv-potentiostat',
-    category: 'Instrumentation & Systems',
+    category: 'Coding & Embedded',
     title: 'Custom STM32 Cyclic Voltammetry Potentiostat for Supercapacitor Diagnostics',
     shortTitle: 'DIY STM32 CV Potentiostat',
     subtitle:
@@ -827,7 +830,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
   {
     slug: 'thermotalkers',
-    category: 'Instrumentation & Systems',
+    category: 'Coding & Embedded',
     title:
       'Thermotalkers: Affordable Text-to-Speech Assistive Thermometer for Visually Impaired STEM Learners',
     shortTitle: 'Thermotalkers (YSEALI Grant)',
@@ -835,9 +838,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Grant-funded assistive laboratory instrument pairing analog NTC thermistor conditioning with on-device Indonesian LPC speech synthesis — built and distributed to 90+ devices across Indonesia and Malaysia.',
     cardSummary:
       'YSEALI Seeds for the Future ($5,000 USD) project delivering talking chemistry thermometers with predictive EMA slope narration for 50+ visually impaired youth and educators.',
-    coverSrc: './media/christian-portrait.webp',
+    coverSrc: './media/schematic-thermotalkers.svg',
     coverAlt:
-      'Project lead portrait for Thermotalkers assistive STEM outreach initiative.',
+      'Hardware signal-chain schematic for Thermotalkers showing NTC thermistor op-amp conditioning, Arduino C++ firmware (v1–v5.4), and Talkie LPC Indonesian speech synthesis output.',
     kpis: [
       {
         value: '$5,000 USD',
@@ -924,16 +927,16 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 
   {
     slug: 'cps-rover-iot',
-    category: 'Instrumentation & Systems',
+    category: 'Coding & Embedded',
     title: 'ROS 2 Differential-Drive Localization & Wireless Sports-Science IoT Telemetry',
     shortTitle: 'ROS 2 Rover & IoT Telemetry',
     subtitle:
       'Embedded robotics and multi-station sensor architecture developed at the Sampoerna University Cyber Physical Systems Lab — spanning Gazebo/EKF rover localization (Chripsss/rover_ws) and ESP32 RFID/HTTP sports telemetry (Chripsss/SportHub).',
     cardSummary:
       'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, and 30 Hz EKF sensor fusion alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
-    coverSrc: './media/md-si-persp.webp',
+    coverSrc: './media/schematic-rover-iot.svg',
     coverAlt:
-      'Placeholder technical grid visualization representing CPS Lab simulation and systems work.',
+      'System architecture diagram of the ROS 2 Jazzy 30 Hz EKF rover localization stack (Chripsss/rover_ws) and SportHub ESP32/PHP/MySQL wireless telemetry suite.',
     kpis: [
       {
         value: '6 Packages',
@@ -1008,28 +1011,23 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
           'Backend stack: PHP GET endpoints (AGILITY32.php, REACTION_TRAINING32.php, SPRINT32_LEFT/RIGHT.php, SMART_WALL32.php, SHOOTING_ACCURACY32.php) plus test_send_data.py smoke test.',
         ],
       },
-      {
-        id: 'systems-note',
-        title: 'Note on Cover Media',
-        paragraphs: [
-          'The card thumbnail uses a real Stillinger–Weber molecular dynamics lattice perspective view as a clean systems placeholder pending future export of Gazebo rover screenshots and bench photos of the SportHub wireless nodes. All architectural details above are verified directly from the public GitHub repositories.',
-        ],
-      },
     ],
     acknowledgments:
       'Developed at the Cyber Physical Systems (CPS) Laboratory, Faculty of Engineering and Technology, Sampoerna University (June 2025 – April 2026).',
   },
 ];
 
-export const SECONDARY_PROJECTS: SecondaryProject[] = [
+export const SIMULATION_MODALS: SecondaryProject[] = [
   {
     id: 'sw-silicon-md',
-    category: 'Molecular Dynamics',
+    category: 'Simulations',
     title: 'Stillinger–Weber Silicon Condensed-Phase MD Trajectory',
     summary:
       'Three-body Stillinger–Weber interatomic potential simulation of crystalline silicon in LAMMPS, exported across perspective, orthographic, and x–y plane projections plus looping movie playback.',
-    thumbnailSrc: './media/md-si-persp.webp',
-    thumbnailAlt: 'Stillinger-Weber silicon LAMMPS simulation perspective view.',
+    thumbnailSrc: './media/md-silicon-sw.mp4',
+    thumbnailAlt: 'Stillinger-Weber silicon LAMMPS simulation animation.',
+    thumbnailType: 'video',
+    thumbnailPoster: './media/md-si-persp.webp',
     tags: ['LAMMPS', 'Stillinger–Weber', 'Silicon', 'OVITO'],
     paragraphs: [
       'A companion condensed-phase molecular dynamics study modeling tetrahedral diamond-cubic silicon using the three-body Stillinger–Weber potential, which penalizes bond-angle distortion away from the ideal 109.47° sp³ angle.',
@@ -1067,19 +1065,27 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
   },
   {
     id: 'boids-matlab',
-    category: 'Molecular Dynamics',
+    category: 'Simulations',
     title: '3D Boids Swarm & Leader-Following Simulation (MATLAB)',
     summary:
       'Self-contained 3D Craig Reynolds flocking models (alignment, cohesion, inverse-distance separation) with toroidal boundaries, circular leader guidance, and optional KDTreeSearcher acceleration.',
-    thumbnailSrc: './media/md-cnt-ovito.webp',
-    thumbnailAlt: 'Particle-interaction schematic thumbnail for 3D Boids MATLAB simulation.',
+    thumbnailSrc: './media/schematic-boids-3d.svg',
+    thumbnailAlt: '3D trajectory projection and verified parameter schematic for the MATLAB Boids simulation.',
     tags: ['MATLAB', 'Swarm Dynamics', 'KD-Tree', 'Simulation'],
     paragraphs: [
       'Two single-file 3D MATLAB scripts archived in Chripsss/boids explore emergent collective motion from local interaction rules analogous to short-range particle potentials.',
       'boids3d.m (141 lines) simulates N = 50 agents in a [-50, 50]³ periodic box (dt = 0.05 s, neighRad = 8.0, sepRad = 3.0, maxSpeed = 6.0, maxSteer = 0.35, weights wAlign = 0.8, wCoh = 0.7, wSep = 1.5).',
       'boids3d_leader.m (196 lines) tracks N = 20 followers in [-500, 500]³ (dt = 0.005 s) following a leader on a circular trajectory (R = 180, z₀ = 0, ω = 0.05 rad/s) with position/velocity guidance (wLeadPos = 400, wLeadVel = 320.2) and automatic fallback when KDTreeSearcher is unavailable.',
     ],
-    figures: [],
+    figures: [
+      {
+        src: './media/schematic-boids-3d.svg',
+        alt: '3D Boids steering vector schematic and source-verified MATLAB parameters.',
+        figLabel: 'Fig. 1',
+        caption:
+          '3D orbital leader projection and source-verified parameter table extracted from boids3d.m and boids3d_leader.m (Chripsss/boids).',
+      },
+    ],
     links: [
       {
         label: 'GitHub: Chripsss/boids',
@@ -1087,66 +1093,46 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
       },
     ],
   },
+];
+
+export const CAD_ASSEMBLIES: CadAssemblyItem[] = [
   {
-    id: 'imeche-cad-instruction',
-    category: 'Instrumentation & Systems',
-    title: 'IMechE National CAD Tournament (Hitachi Sunway) & STEM Lab Instruction',
+    id: 'rf-sputter-chuck',
+    title: 'RF Sputtering Substrate Holder (Procedural Slot)',
+    subtitle: 'Interactive CAD Reference & Drop-In .glb Assembly Viewer',
+    status: 'Interactive Slot · Ready for .glb',
+    software: ['SolidWorks', 'Siemens NX', 'Fusion 360', 'Three.js / GLTF'],
     summary:
-      'Presidency of IMechE Sampoerna University Student Chapter (100+ participant national CAD event with Hitachi Sunway, SOfE 2025) alongside ongoing Chemistry & Physics lab instruction for 65 undergraduates.',
-    thumbnailSrc: './media/rhac-exp-twisting.webp',
-    thumbnailAlt: 'Laboratory testing and engineering instruction highlight thumbnail.',
-    tags: ['Leadership', 'CAD / SolidWorks', 'Lab Teaching', 'IMechE'],
-    paragraphs: [
-      'As President of the IMechE Sampoerna University Student Chapter (March 2025 – June 2026), I directed team execution using Trello Kanban sprints, founded and supervised the IMechE 2026 National CAD Tournament & Workshop in partnership with Hitachi Sunway (100+ participants across Indonesia), and project-led Speak Out for Engineering (SOfE) 2025 institutional and national rounds involving ITB, UGM, UMJ, SU, and Akamigas.',
-      'Since September 2026, I have concurrently served as Laboratory Assistant for both General Chemistry I Lab (25 freshman engineering students across 10 modules including titration, stoichiometry, electrochemistry, and kinetics) and General Physics II Lab (40 sophomore engineering students across mechanics, electrical circuits, and magnetism).',
+      'Live Three.js WebGL viewport pre-wired with crisp CAD edge overlays, orbit controls, and Draco/GLTF loading. Currently displays a procedural RF magnetron sputtering substrate holder & clamp assembly modeled after the UHV deposition geometry used during UTRIP 2026.',
+    specs: [
+      { label: 'Viewport Engine', value: 'Three.js WebGL + EdgesGeometry' },
+      { label: 'Supported Formats', value: '.glb (Standard & Draco-Compressed)' },
+      { label: 'Reference Features', value: 'Flange base, bolt ring, insulator collar, wafer chuck, 4 clips' },
+      { label: 'Primary CAD Tools', value: 'SolidWorks · Siemens NX · Fusion 360' },
     ],
-    figures: [],
-  },
-  {
-    id: 'ace-accept-ii',
-    category: 'Materials & Thin Films',
-    title: 'ASEAN Centre of Energy (ACCEPT II): Circular Supercapacitors',
-    summary:
-      'Regional sustainability feature translating biomass rice-husk activated carbon EDLC research into policy-facing analysis for ASEAN’s circular clean-energy transition.',
-    thumbnailSrc: './media/rhac-fig4.webp',
-    thumbnailAlt: 'RHAC supercapacitor mass-loading curve featured alongside ASEAN Centre of Energy article.',
-    tags: ['Energy Policy', 'Circular Economy', 'ACCEPT II', 'Outreach'],
-    paragraphs: [
-      'Published through the ASEAN Centre of Energy (ACE) ACCEPT II platform, this overview article communicates how agricultural waste rice husks can be upcycled into sustainable, fluorine-free electric double-layer capacitors supporting grid-stability and hybrid energy storage goals across Southeast Asia.',
-    ],
-    figures: [
-      {
-        src: './media/rhac-fig4.webp',
-        alt: 'RHAC electrode mass loading versus specific capacitance graph.',
-        figLabel: 'Fig. 1',
-        caption:
-          'Experimental RHAC supercapacitor mass-loading curve underpinning the circular electrode manufacturing narrative.',
-      },
-    ],
-    links: [
-      {
-        label: 'Read Article on ACCEPT II',
-        href: 'https://accept.aseanenergy.org/from-rice-husks-to-renewable-power-circular-supercapacitors-driving-aseans-energy-transition',
-      },
-    ],
-  },
-  {
-    id: 'cad-sandbox',
-    category: 'Instrumentation & Systems',
-    title: 'Extensible 3D CAD Assembly Sandbox',
-    summary:
-      'Interactive Three.js WebGL CAD viewer displaying a procedural RF magnetron sputtering substrate holder with edge-overlay toggles — pre-wired to load future .glb assemblies dropped into public/models/.',
-    thumbnailSrc: './media/utrip-fig4.webp',
-    thumbnailAlt: 'Thin-film substrate holder context thumbnail for 3D CAD viewer sandbox.',
-    tags: ['Three.js', 'WebGL', 'GLTF / Draco', 'CAD Slot'],
-    paragraphs: [
-      'This reusable viewport demonstrates the portfolio’s CAD integration slot. By default, it renders a procedural RF magnetron sputtering substrate holder and clamp assembly (machined flange base, radial bolt ring, ceramic insulator collar, plasma-purple wafer chuck, and four corner clips) with crisp CAD edge-line toggles.',
-      'To display any future SolidWorks, Siemens NX, or Fusion 360 assembly, export it as a standard or Draco-compressed .glb file into Portfolio/public/models/ and pass modelUrl="./models/<assembly>.glb" to <CadModelViewer />.',
-    ],
-    figures: [],
-    widget: 'cad-sandbox',
+    dropInNote:
+      'Export any upcoming SolidWorks, Siemens NX, or Fusion 360 assembly as a .glb into Portfolio/public/models/ and append an entry to CAD_ASSEMBLIES in src/data/portfolioData.ts.',
   },
 ];
+
+export const CAD_HIGHLIGHT: CadHighlightItem = {
+  id: 'imeche-cad-tournament',
+  kicker: 'Mechanical Design Leadership · National Event',
+  title: 'IMechE 2026 National CAD Tournament & Workshop',
+  period: 'March 2025 – June 2026 · IMechE SU Chapter President',
+  summary:
+    'Founded and supervised a national-level CAD competition and technical workshop in partnership with Hitachi Sunway, alongside leading Speak Out for Engineering (SOfE) 2025 institutional and national rounds across Indonesian engineering universities.',
+  metrics: [
+    { value: '100+', label: 'Tournament Participants', sublabel: 'Across Indonesia' },
+    { value: 'Hitachi Sunway', label: 'Industry Partner', sublabel: 'CAD Workshop Co-Host' },
+    { value: '5 Universities', label: 'SOfE 2025 Rounds', sublabel: 'ITB, UGM, UMJ, SU, Akamigas' },
+  ],
+  details: [
+    'Directed chapter team execution using Trello Kanban and Sprint workflows during presidency.',
+    'Designed the end-to-end event structure, judging coordination, and industry partnership with Hitachi Sunway.',
+  ],
+  tags: ['CAD Tournament', 'SolidWorks / NX', 'Hitachi Sunway', 'IMechE Leadership'],
+};
 
 export const PUBLICATIONS: PublicationItem[] = [
   {

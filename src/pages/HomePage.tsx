@@ -1,69 +1,53 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, Box, FolderGit2, Play } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
 import { PublicationsSection } from '../components/PublicationsSection';
-import { MoreProjectsModal } from '../components/MoreProjectsModal';
 import { AboutFooter } from '../components/AboutFooter';
+import { SimulationModal } from '../components/SimulationModal';
 import { CadModelViewer } from '../components/interactive';
 import {
+  CAD_ASSEMBLIES,
+  CAD_HIGHLIGHT,
   FLAGSHIP_PROJECTS,
   HERO_SLIDES,
   HONORS,
   PROFILE_INFO,
   PUBLICATIONS,
-  SECONDARY_PROJECTS,
+  SIMULATION_MODALS,
 } from '../data/portfolioData';
-import type {
-  FlagshipProject,
-  InteractiveWidgetId,
-  ProjectCategory,
-} from '../types/portfolio';
-
-type FilterOption = 'All' | ProjectCategory;
-
-const FILTER_OPTIONS: FilterOption[] = [
-  'All',
-  'Materials & Thin Films',
-  'Molecular Dynamics',
-  'Instrumentation & Systems',
-];
+import type { FlagshipProject, SecondaryProject } from '../types/portfolio';
 
 function isVideoAsset(src: string, explicitType?: 'image' | 'video'): boolean {
   return explicitType === 'video' || src.toLowerCase().endsWith('.mp4');
 }
 
-function renderSecondaryWidget(id: InteractiveWidgetId): React.ReactNode {
-  if (id === 'cad-sandbox') {
-    return (
-      <CadModelViewer
-        title="Extensible CAD Assembly Slot — RF Sputtering Substrate Holder"
-      />
-    );
-  }
-  return null;
-}
-
-interface ProjectCardProps {
+interface FlagshipCardProps {
   project: FlagshipProject;
-  index: number;
+  badgeText?: string;
   featured?: boolean;
+  containMedia?: boolean;
+  ctaLabel?: string;
 }
 
-function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
+function FlagshipCard({
+  project,
+  badgeText,
+  featured = false,
+  containMedia = true,
+  ctaLabel = 'Read Case Study',
+}: FlagshipCardProps) {
   const showVideo = isVideoAsset(project.coverSrc, project.coverType);
-  const studyNum = String(index + 1).padStart(2, '0');
 
   return (
     <Link
       to={`/${project.slug}`}
       className="journal-card group flex flex-col overflow-hidden focus-visible:outline-plasma-700"
     >
-      {/* Cover Frame */}
       <div
-        className={`relative w-full overflow-hidden border-b border-journal-rule bg-journal-paper ${
-          featured ? 'aspect-[16/10]' : 'aspect-[16/9]'
+        className={`relative w-full overflow-hidden border-b border-journal-rule bg-white ${
+          featured ? 'aspect-[16/10]' : 'aspect-[16/10]'
         }`}
       >
         {showVideo ? (
@@ -75,31 +59,34 @@ function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
             muted
             playsInline
             aria-label={project.coverAlt}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="h-full w-full bg-white object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
         ) : (
           <img
             src={project.coverSrc}
             alt={project.coverAlt}
             loading={featured ? 'eager' : 'lazy'}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+              containMedia ? 'bg-white object-contain p-2' : 'object-cover'
+            }`}
           />
         )}
 
         <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
-          <span className="rounded-sm border border-white/60 bg-ink-primary/80 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
-            Study {studyNum}
-          </span>
+          {badgeText && (
+            <span className="rounded-sm border border-white/60 bg-journal-obsidian/85 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+              {badgeText}
+            </span>
+          )}
           {showVideo && (
-            <span className="inline-flex items-center gap-1 rounded-sm border border-white/50 bg-plasma-700/90 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 rounded-sm border border-white/40 bg-plasma-700/90 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white backdrop-blur-sm">
               <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
-              MD Loop
+              Loop
             </span>
           )}
         </div>
       </div>
 
-      {/* Editorial Body */}
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="mb-2 flex items-center justify-between gap-3">
           <span className="journal-kicker">{project.category}</span>
@@ -112,17 +99,16 @@ function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
 
         <h3
           className={`font-serif font-medium leading-[1.24] text-ink-primary transition-colors group-hover:text-plasma-700 ${
-            featured ? 'text-[1.45rem] sm:text-[1.6rem]' : 'text-[1.28rem] sm:text-[1.38rem]'
+            featured ? 'text-[1.42rem] sm:text-[1.55rem]' : 'text-[1.22rem] sm:text-[1.3rem]'
           }`}
         >
           {project.title}
         </h3>
 
-        <p className="mt-2.5 flex-1 text-[14px] leading-[1.65] text-ink-body">
+        <p className="mt-2.5 flex-1 text-[14px] leading-[1.64] text-ink-body">
           {project.cardSummary}
         </p>
 
-        {/* Compact KPI Strip */}
         {project.kpis.length > 0 && (
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-journal-rule pt-3.5">
             {project.kpis.slice(0, 2).map((kpi) => (
@@ -139,11 +125,11 @@ function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
         )}
 
         <div className="mt-4 flex items-center justify-between border-t border-journal-rule/80 pt-3">
-          <span className="font-mono text-[11px] text-ink-muted">
+          <span className="truncate pr-3 font-mono text-[11px] text-ink-muted">
             {project.metadata[0]?.value ?? ''}
           </span>
-          <span className="inline-flex items-center gap-1.5 font-sans text-[12.5px] font-semibold text-plasma-700 transition-transform duration-200 group-hover:translate-x-0.5">
-            Read Case Study
+          <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[12.5px] font-semibold text-plasma-700 transition-transform duration-200 group-hover:translate-x-0.5">
+            {ctaLabel}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
         </div>
@@ -152,9 +138,94 @@ function ProjectCard({ project, index, featured = false }: ProjectCardProps) {
   );
 }
 
+interface SimulationModalCardProps {
+  project: SecondaryProject;
+  badgeText: string;
+  onSelect: (project: SecondaryProject) => void;
+}
+
+function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCardProps) {
+  const showVideo = isVideoAsset(project.thumbnailSrc, project.thumbnailType);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(project)}
+      className="journal-card group flex flex-col overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700"
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-journal-rule bg-white">
+        {showVideo ? (
+          <video
+            src={project.thumbnailSrc}
+            poster={project.thumbnailPoster}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full bg-white object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        ) : (
+          <img
+            src={project.thumbnailSrc}
+            alt={project.thumbnailAlt}
+            loading="lazy"
+            className="h-full w-full bg-white object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        )}
+
+        <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
+          <span className="rounded-sm border border-white/60 bg-journal-obsidian/85 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+            {badgeText}
+          </span>
+          {showVideo && (
+            <span className="inline-flex items-center gap-1 rounded-sm border border-white/40 bg-plasma-700/90 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white backdrop-blur-sm">
+              <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+              Loop
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <span className="journal-kicker mb-2">{project.category}</span>
+
+        <h3 className="font-serif text-[1.22rem] sm:text-[1.3rem] font-medium leading-[1.24] text-ink-primary transition-colors group-hover:text-plasma-700">
+          {project.title}
+        </h3>
+
+        <p className="mt-2.5 flex-1 text-[14px] leading-[1.64] text-ink-body">
+          {project.summary}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-journal-rule pt-3.5">
+          {project.tags.slice(0, 3).map((tag) => (
+            <span
+              key={tag}
+              className="rounded-sm border border-journal-rule bg-journal-paper px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-journal-rule/80 pt-3">
+          <span className="font-mono text-[11px] text-ink-muted">
+            {showVideo ? 'Trajectory + Projections' : 'Source Parameters'}
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 font-sans text-[12.5px] font-semibold text-plasma-700 transition-transform duration-200 group-hover:translate-x-0.5">
+            Inspect Simulation
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
 export default function HomePage() {
-  const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
   const location = useLocation();
+  const [activeSimModal, setActiveSimModal] = useState<SecondaryProject | null>(null);
+  const [activeCadIdx, setActiveCadIdx] = useState(0);
 
   useEffect(() => {
     const state = location.state as { scrollTo?: string } | null;
@@ -171,27 +242,10 @@ export default function HomePage() {
     return () => window.clearTimeout(timer);
   }, [location]);
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === 'All') return FLAGSHIP_PROJECTS;
-    return FLAGSHIP_PROJECTS.filter((p) => p.category === activeFilter);
-  }, [activeFilter]);
-
-  const categoryCounts = useMemo(() => {
-    const counts: Record<FilterOption, number> = {
-      All: FLAGSHIP_PROJECTS.length,
-      'Materials & Thin Films': 0,
-      'Molecular Dynamics': 0,
-      'Instrumentation & Systems': 0,
-    };
-    for (const p of FLAGSHIP_PROJECTS) {
-      counts[p.category] += 1;
-    }
-    return counts;
-  }, []);
-
-  const showSplitFeaturedGrid = activeFilter === 'All' && filteredProjects.length >= 2;
-  const featuredLead = showSplitFeaturedGrid ? filteredProjects.slice(0, 2) : [];
-  const remainingGrid = showSplitFeaturedGrid ? filteredProjects.slice(2) : filteredProjects;
+  const researchProjects = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Research');
+  const simulationFlagships = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Simulations');
+  const codingProjects = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Coding & Embedded');
+  const activeCad = CAD_ASSEMBLIES[activeCadIdx] ?? CAD_ASSEMBLIES[0];
 
   return (
     <div className="min-h-screen bg-white text-ink-body">
@@ -204,114 +258,310 @@ export default function HomePage() {
       <main>
         <Hero profile={PROFILE_INFO} slides={HERO_SLIDES} />
 
-        {/* Selected Research Band */}
+        {/* 01 · RESEARCH (bg-white) */}
         <section
           id="section-research"
+          aria-labelledby="research-heading"
           className="scroll-mt-16 border-b border-journal-rule bg-white"
         >
           <div className="mx-auto max-w-editorial px-6 py-16 md:px-8 md:py-20">
-            <div className="flex flex-col gap-6 border-b border-journal-rule pb-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-4 border-b border-journal-rule pb-8 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="journal-kicker">Selected Research &amp; Case Studies</p>
-                <h2 className="mt-2 font-serif text-[2rem] font-medium leading-[1.18] tracking-[-0.015em] text-ink-primary sm:text-[2.35rem]">
-                  Experimental studies, atomistic simulations &amp; instrumentation
+                <p className="journal-kicker">01 · Experimental Research</p>
+                <h2
+                  id="research-heading"
+                  className="mt-2 font-serif text-[2rem] font-medium leading-[1.16] tracking-[-0.015em] text-ink-primary sm:text-[2.35rem]"
+                >
+                  Thin-Film Physics &amp; Electrochemical Interfaces
                 </h2>
-                <p className="mt-3 text-[15px] leading-[1.68] text-ink-body">
-                  Full technical dossiers featuring verified experimental figures, interactive
-                  datasets, crystal and molecular viewers, and engineering trade-off audits.
-                </p>
               </div>
-
-              {/* Filter Pills */}
-              <div
-                className="flex flex-wrap gap-2"
-                role="tablist"
-                aria-label="Filter research case studies by category"
-              >
-                {FILTER_OPTIONS.map((option) => {
-                  const isActive = activeFilter === option;
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => setActiveFilter(option)}
-                      className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-sans text-[12px] font-medium transition-colors ${
-                        isActive
-                          ? 'border-plasma-700 bg-plasma-700 text-white'
-                          : 'border-journal-rule bg-white text-ink-body hover:border-plasma-300 hover:text-plasma-700'
-                      }`}
-                    >
-                      <span>{option}</span>
-                      <span
-                        className={`tabular-nums font-mono text-[10.5px] ${
-                          isActive ? 'text-plasma-100' : 'text-ink-muted'
-                        }`}
-                      >
-                        {categoryCounts[option]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="max-w-[40ch] text-[13.5px] leading-relaxed text-ink-muted">
+                Laboratory investigations backed by verified GI-XRD, XRR, Raman, EIS, and Van der
+                Pauw datasets with interactive analysis tools.
+              </p>
             </div>
 
-            {/* Editorial Grid */}
-            {showSplitFeaturedGrid ? (
-              <div className="mt-9 animate-editorial-in space-y-6">
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
-                  {featuredLead.map((project) => (
-                    <ProjectCard
-                      key={project.slug}
-                      project={project}
-                      index={FLAGSHIP_PROJECTS.findIndex((p) => p.slug === project.slug)}
-                      featured
-                    />
-                  ))}
-                </div>
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {remainingGrid.map((project) => (
-                    <ProjectCard
-                      key={project.slug}
-                      project={project}
-                      index={FLAGSHIP_PROJECTS.findIndex((p) => p.slug === project.slug)}
-                    />
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <div
-                className={`mt-9 grid animate-editorial-in gap-6 ${
-                  remainingGrid.length === 1
-                    ? 'max-w-2xl grid-cols-1'
-                    : remainingGrid.length === 3
-                    ? 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-                    : 'grid-cols-1 md:grid-cols-2'
-                }`}
-              >
-                {remainingGrid.map((project) => (
-                  <ProjectCard
-                    key={project.slug}
-                    project={project}
-                    index={FLAGSHIP_PROJECTS.findIndex((p) => p.slug === project.slug)}
-                    featured={remainingGrid.length <= 2}
-                  />
-                ))}
-              </div>
-            )}
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+              {researchProjects.map((project, idx) => (
+                <FlagshipCard
+                  key={project.slug}
+                  project={project}
+                  badgeText={`Research ${String(idx + 1).padStart(2, '0')}`}
+                  featured
+                />
+              ))}
+            </div>
           </div>
         </section>
 
-        <PublicationsSection publications={PUBLICATIONS} honors={HONORS} />
+        {/* 02 · SIMULATIONS (bg-journal-paper) */}
+        <section
+          id="section-simulations"
+          aria-labelledby="simulations-heading"
+          className="scroll-mt-16 border-b border-journal-rule bg-journal-paper"
+        >
+          <div className="mx-auto max-w-editorial px-6 py-16 md:px-8 md:py-20">
+            <div className="flex flex-col gap-4 border-b border-journal-rule pb-8 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="journal-kicker">02 · Computational &amp; Atomistic Modeling</p>
+                <h2
+                  id="simulations-heading"
+                  className="mt-2 font-serif text-[2rem] font-medium leading-[1.16] tracking-[-0.015em] text-ink-primary sm:text-[2.35rem]"
+                >
+                  Simulations
+                </h2>
+              </div>
+              <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
+                LAMMPS molecular dynamics trajectories (AIREBO, OPLS-AA, Stillinger–Weber) and 3D
+                collective-dynamics models in MATLAB.
+              </p>
+            </div>
 
-        <MoreProjectsModal
-          projects={SECONDARY_PROJECTS}
-          renderWidget={renderSecondaryWidget}
-        />
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {simulationFlagships.map((project, idx) => (
+                <FlagshipCard
+                  key={project.slug}
+                  project={project}
+                  badgeText={`Sim ${String(idx + 1).padStart(2, '0')}`}
+                  ctaLabel="Read Case Study"
+                />
+              ))}
+              {SIMULATION_MODALS.map((sim, idx) => (
+                <SimulationModalCard
+                  key={sim.id}
+                  project={sim}
+                  badgeText={`Sim ${String(simulationFlagships.length + idx + 1).padStart(2, '0')}`}
+                  onSelect={setActiveSimModal}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 03 · CODING & EMBEDDED SYSTEMS (bg-white) */}
+        <section
+          id="section-coding"
+          aria-labelledby="coding-heading"
+          className="scroll-mt-16 border-b border-journal-rule bg-white"
+        >
+          <div className="mx-auto max-w-editorial px-6 py-16 md:px-8 md:py-20">
+            <div className="flex flex-col gap-4 border-b border-journal-rule pb-8 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="journal-kicker">03 · Firmware, Robotics &amp; Scientific Software</p>
+                <h2
+                  id="coding-heading"
+                  className="mt-2 font-serif text-[2rem] font-medium leading-[1.16] tracking-[-0.015em] text-ink-primary sm:text-[2.35rem]"
+                >
+                  Coding &amp; Embedded Systems
+                </h2>
+              </div>
+              <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
+                STM32 instrumentation firmware, ROS 2 Jazzy state estimation, ESP32 wireless
+                telemetry, and accessible Arduino C++ hardware.
+              </p>
+            </div>
+
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {codingProjects.map((project, idx) => (
+                <FlagshipCard
+                  key={project.slug}
+                  project={project}
+                  badgeText={`Code ${String(idx + 1).padStart(2, '0')}`}
+                  ctaLabel="Read Build Dossier"
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 04 · CAD PROJECTS (bg-journal-paper) */}
+        <section
+          id="section-cad"
+          aria-labelledby="cad-heading"
+          className="scroll-mt-16 bg-journal-paper"
+        >
+          <div className="mx-auto max-w-editorial px-6 py-16 md:px-8 md:py-20">
+            <div className="flex flex-col gap-4 border-b border-journal-rule pb-8 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="journal-kicker">04 · Mechanical Design &amp; 3D Assemblies</p>
+                <h2
+                  id="cad-heading"
+                  className="mt-2 font-serif text-[2rem] font-medium leading-[1.16] tracking-[-0.015em] text-ink-primary sm:text-[2.35rem]"
+                >
+                  CAD Projects
+                </h2>
+              </div>
+              <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
+                Interactive WebGL CAD assembly bay pre-wired for upcoming SolidWorks, Siemens NX,
+                and Fusion 360 `.glb` exports.
+              </p>
+            </div>
+
+            {/* Inline Interactive 3D CAD Viewport Card */}
+            {activeCad && (
+              <div className="mt-9 overflow-hidden rounded-sm border border-journal-rule bg-white shadow-card">
+                {CAD_ASSEMBLIES.length > 1 && (
+                  <div
+                    role="tablist"
+                    aria-label="CAD assembly selector"
+                    className="flex flex-wrap gap-2 border-b border-journal-rule bg-journal-paper px-5 py-3"
+                  >
+                    {CAD_ASSEMBLIES.map((item, idx) => {
+                      const active = idx === activeCadIdx;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActiveCadIdx(idx)}
+                          className={`inline-flex items-center gap-1.5 rounded-sm border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                            active
+                              ? 'border-plasma-700 bg-plasma-700 text-white'
+                              : 'border-journal-rule bg-white text-ink-body hover:border-plasma-300 hover:text-plasma-700'
+                          }`}
+                        >
+                          <Box className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{item.title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  {/* Left: Live Inline 3D CAD Viewer */}
+                  <div className="border-b border-journal-rule bg-journal-paper/40 p-4 lg:col-span-7 lg:border-b-0 lg:border-r">
+                    <CadModelViewer
+                      modelUrl={activeCad.modelUrl}
+                      title={activeCad.title}
+                    />
+                  </div>
+
+                  {/* Right: Assembly Spec Sheet */}
+                  <div className="flex flex-col justify-between p-6 lg:col-span-5">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center rounded-sm border border-plasma-200 bg-plasma-50 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-plasma-800">
+                          {activeCad.status}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-3 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                        {activeCad.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                        {activeCad.subtitle}
+                      </p>
+
+                      <p className="mt-4 text-[14px] leading-[1.68] text-ink-body">
+                        {activeCad.summary}
+                      </p>
+
+                      {/* Software Badges */}
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {activeCad.software.map((sw) => (
+                          <span
+                            key={sw}
+                            className="rounded-sm border border-journal-rule bg-journal-paper px-2.5 py-1 font-mono text-[10.5px] font-medium text-ink-primary"
+                          >
+                            {sw}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Metadata Spec Rows */}
+                      <dl className="mt-5 divide-y divide-journal-rule/80 border-y border-journal-rule">
+                        {activeCad.specs.map((spec) => (
+                          <div
+                            key={spec.label}
+                            className="grid grid-cols-[120px_minmax(0,1fr)] gap-3 py-2.5 text-[12.5px]"
+                          >
+                            <dt className="font-mono text-[10.5px] uppercase tracking-[0.05em] text-ink-muted">
+                              {spec.label}
+                            </dt>
+                            <dd className="font-medium text-ink-primary">{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+
+                    {activeCad.dropInNote && (
+                      <div className="mt-5 flex items-start gap-2.5 rounded-sm border border-plasma-200/80 bg-plasma-50/70 px-3.5 py-3 text-[12px] leading-relaxed text-ink-body">
+                        <FolderGit2
+                          className="mt-0.5 h-4 w-4 shrink-0 text-plasma-700"
+                          aria-hidden="true"
+                        />
+                        <span>{activeCad.dropInNote}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Companion CAD Leadership Card */}
+            <div className="mt-6 rounded-sm border border-journal-rule bg-white p-6 shadow-card sm:p-7">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div className="max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-plasma-700">
+                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
+                      {CAD_HIGHLIGHT.kicker}
+                    </span>
+                  </div>
+                  <h3 className="mt-2 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                    {CAD_HIGHLIGHT.title}
+                  </h3>
+                  <p className="mt-1 font-mono text-[11px] text-ink-muted">
+                    {CAD_HIGHLIGHT.period}
+                  </p>
+                  <p className="mt-3 text-[14px] leading-[1.68] text-ink-body">
+                    {CAD_HIGHLIGHT.summary}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {CAD_HIGHLIGHT.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-sm border border-journal-rule bg-journal-paper px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid shrink-0 grid-cols-3 gap-4 border-t border-journal-rule pt-5 lg:w-[360px] lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+                  {CAD_HIGHLIGHT.metrics.map((m) => (
+                    <div key={m.label}>
+                      <div className="tabular-nums font-mono text-[15px] font-semibold leading-tight text-ink-primary">
+                        {m.value}
+                      </div>
+                      <div className="mt-1 text-[11px] font-medium leading-snug text-ink-body">
+                        {m.label}
+                      </div>
+                      {m.sublabel && (
+                        <div className="mt-0.5 text-[10px] text-ink-muted">{m.sublabel}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 05 · PUBLICATIONS & HONORS (bg-white) */}
+        <PublicationsSection publications={PUBLICATIONS} honors={HONORS} />
       </main>
 
+      {/* 06 · ABOUT & TECHNICAL PROFILE (bg-journal-paper + obsidian footer) */}
       <AboutFooter profile={PROFILE_INFO} />
+
+      <SimulationModal
+        project={activeSimModal}
+        onClose={() => setActiveSimModal(null)}
+      />
     </div>
   );
 }

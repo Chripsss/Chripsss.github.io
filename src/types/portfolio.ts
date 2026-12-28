@@ -1,7 +1,8 @@
 export type ProjectCategory =
-  | 'Materials & Thin Films'
-  | 'Molecular Dynamics'
-  | 'Instrumentation & Systems';
+  | 'Research'
+  | 'Simulations'
+  | 'Coding & Embedded'
+  | 'CAD Projects';
 
 export type InteractiveWidgetId =
   | 'tto-transport'
@@ -142,6 +143,29 @@ export interface EducationItem {
   period: string;
   gpa: string;
   highlights: string[];
+}
+
+export interface CadAssemblyItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  status: string;
+  software: string[];
+  summary: string;
+  modelUrl?: string;
+  specs: MetadataItem[];
+  dropInNote?: string;
+}
+
+export interface CadHighlightItem {
+  id: string;
+  kicker: string;
+  title: string;
+  period: string;
+  summary: string;
+  metrics: KpiMetric[];
+  details: string[];
+  tags: string[];
 }
 
 export interface ProfileInfo {

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ECEAF3" stroke-width="0.75"/>
+    </pattern>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6D28D9"/>
+    </marker>
+    <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+  </defs>
+  <rect width="800" height="500" fill="#FFFFFF"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+  <!-- Top editorial bar -->
+  <rect x="0" y="0" width="800" height="3" fill="#6D28D9"/>
+  <text x="36" y="38" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6D28D9" letter-spacing="1.8">SYSTEM ARCHITECTURE · ROS 2 JAZZY + IOT TELEMETRY</text>
+  <text x="764" y="38" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#6B687A" text-anchor="end">Chripsss/rover_ws · SportHub</text>
+  <line x1="36" y1="52" x2="764" y2="52" stroke="#E5E3EC" stroke-width="1"/>
+
+  <!-- Subsystem A: ROS 2 Rover Localization -->
+  <rect x="36" y="72" width="728" height="196" rx="4" fill="#FAF9FC" stroke="#DDD6FE" stroke-width="1.2"/>
+  <rect x="36" y="72" width="4" height="196" rx="1" fill="#6D28D9"/>
+  <text x="58" y="98" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#5B21B6" letter-spacing="1.2">A · DIFFERENTIAL-DRIVE LOCALIZATION (6 PACKAGES UNDER src/)</text>
+
+  <!-- Node 1: Sensors -->
+  <rect x="58" y="122" width="148" height="54" rx="3" fill="#FFFFFF" stroke="#D1CDE0" stroke-width="1.2"/>
+  <text x="132" y="145" font-size="12" font-weight="600" fill="#111118" text-anchor="middle">Hall RPM Encoders</text>
+  <text x="132" y="163" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B687A" text-anchor="middle">halleffect_controller</text>
+
+  <rect x="58" y="190" width="148" height="54" rx="3" fill="#FFFFFF" stroke="#D1CDE0" stroke-width="1.2"/>
+  <text x="132" y="213" font-size="12" font-weight="600" fill="#111118" text-anchor="middle">IMU Orientation</text>
+  <text x="132" y="231" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B687A" text-anchor="middle">imu_republisher.cpp</text>
+
+  <!-- Arrows Sensors -> EKF -->
+  <path d="M 206 149 L 252 149 L 252 172 L 266 172" fill="none" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <path d="M 206 217 L 252 217 L 252 194 L 266 194" fill="none" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Node 2: EKF Fusion -->
+  <rect x="272" y="132" width="196" height="102" rx="3" fill="#F5F3FF" stroke="#6D28D9" stroke-width="1.6"/>
+  <text x="370" y="160" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#6D28D9" text-anchor="middle" letter-spacing="0.8">30 HZ · 2D MODE</text>
+  <text x="370" y="182" font-size="13.5" font-weight="600" fill="#111118" text-anchor="middle">Extended Kalman Filter</text>
+  <text x="370" y="201" font-family="JetBrains Mono, monospace" font-size="10" fill="#373545" text-anchor="middle">robot_localization · ekf.yaml</text>
+  <text x="370" y="218" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A" text-anchor="middle">+ custom kalman_filter.cpp</text>
+
+  <!-- Arrows EKF -> Outputs -->
+  <path d="M 468 172 L 516 172 L 516 149 L 534 149" fill="none" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <path d="M 468 194 L 516 194 L 516 217 L 534 217" fill="none" stroke="#6D28D9" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Node 3: Outputs -->
+  <rect x="540" y="122" width="202" height="54" rx="3" fill="#FFFFFF" stroke="#D1CDE0" stroke-width="1.2"/>
+  <text x="641" y="145" font-size="12" font-weight="600" fill="#111118" text-anchor="middle">Gazebo &amp; /tf Visualization</text>
+  <text x="641" y="163" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B687A" text-anchor="middle">ros_gz_bridge · trajectory_drawer</text>
+
+  <rect x="540" y="190" width="202" height="54" rx="3" fill="#FFFFFF" stroke="#D1CDE0" stroke-width="1.2"/>
+  <text x="641" y="213" font-size="12" font-weight="600" fill="#111118" text-anchor="middle">Serial Motor Hardware Bridge</text>
+  <text x="641" y="231" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B687A" text-anchor="middle">libserial-dev · rover_firmware</text>
+
+  <!-- Subsystem B: SportHub Wireless IoT -->
+  <rect x="36" y="290" width="728" height="162" rx="4" fill="#FAF9FC" stroke="#CCFBF1" stroke-width="1.2"/>
+  <rect x="36" y="290" width="4" height="162" rx="1" fill="#0F766E"/>
+  <text x="58" y="316" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#0F766E" letter-spacing="1.2">B · SPORTHUB WIRELESS IOT TELEMETRY (5 DRILL DOMAINS · 98 TRACKED FILES)</text>
+
+  <!-- Station blocks -->
+  <rect x="58" y="338" width="150" height="86" rx="3" fill="#FFFFFF" stroke="#B7E4DF" stroke-width="1.2"/>
+  <text x="133" y="362" font-size="12" font-weight="600" fill="#111118" text-anchor="middle">ESP32 / Arduino Nodes</text>
+  <text x="133" y="381" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Sprint · Agility · Reaction</text>
+  <text x="133" y="397" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#475569" text-anchor="middle">Smart Wall · Shooting</text>
+  <text x="133" y="413" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F766E" text-anchor="middle">RFID · LED Rings · Pairing</text>
+
+  <path d="M 208 381 L 266 381" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-t)"/>
+  <text x="237" y="373" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F766E" text-anchor="middle">HTTP/UDP</text>
+
+  <rect x="272" y="346" width="196" height="70" rx="3" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.4"/>
+  <text x="370" y="374" font-size="12.5" font-weight="600" fill="#111118" text-anchor="middle">Ingestion &amp; Pairing Layer</text>
+  <text x="370" y="393" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#373545" text-anchor="middle">PHP GET Endpoints · Python</text>
+  <text x="370" y="407" font-family="JetBrains Mono, monospace" font-size="9" fill="#6B687A" text-anchor="middle">Tkinter UID Client + pymysql</text>
+
+  <path d="M 468 381 L 534 381" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arr-t)"/>
+  <text x="501" y="373" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F766E" text-anchor="middle">SQL</text>
+
+  <rect x="540" y="346" width="202" height="70" rx="3" fill="#FFFFFF" stroke="#B7E4DF" stroke-width="1.2"/>
+  <text x="641" y="374" font-size="12.5" font-weight="600" fill="#111118" text-anchor="middle">Athlete Telemetry Store</text>
+  <text x="641" y="393" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#373545" text-anchor="middle">MySQL · display.sql</text>
+  <text x="641" y="407" font-family="JetBrains Mono, monospace" font-size="9" fill="#6B687A" text-anchor="middle">Live timing &amp; drill logs</text>
+
+  <!-- Footer -->
+  <text x="36" y="478" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A">Sampoerna University Cyber Physical Systems (CPS) Lab · June 2025 – April 2026</text>
+  <text x="764" y="478" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B687A" text-anchor="end">Verified GitHub Architecture Diagram</text>
+</svg>

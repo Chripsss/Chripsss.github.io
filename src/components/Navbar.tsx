@@ -10,8 +10,10 @@ export interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: 'Research', targetId: 'section-research' },
+  { label: 'Simulations', targetId: 'section-simulations' },
+  { label: 'Coding', targetId: 'section-coding' },
+  { label: 'CAD', targetId: 'section-cad' },
   { label: 'Publications', targetId: 'section-publications' },
-  { label: 'More Work', targetId: 'section-more-projects' },
   { label: 'About', targetId: 'section-about' },
 ];
 
@@ -123,7 +125,7 @@ export function Navbar({
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.targetId}
@@ -174,7 +176,7 @@ export function Navbar({
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center p-2 text-white/80 hover:text-white border border-white/15 rounded-sm transition-colors"
+            className="lg:hidden inline-flex items-center justify-center p-2 text-white/80 hover:text-white border border-white/15 rounded-sm transition-colors"
           >
             {menuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -188,7 +190,7 @@ export function Navbar({
         {menuOpen && (
           <div
             id="mobile-nav-drawer"
-            className="md:hidden border-t border-white/[0.08] bg-journal-obsidian px-6 py-4 space-y-1 animate-editorial-in"
+            className="lg:hidden border-t border-white/[0.08] bg-journal-obsidian px-6 py-4 space-y-1 animate-editorial-in"
           >
             {NAV_ITEMS.map((item) => (
               <button
