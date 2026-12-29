@@ -5,6 +5,7 @@ import { RhacEisChart } from './RhacEisChart';
 import { CntStressStrainChart } from './CntStressStrainChart';
 import { AnataseCrystalViewer } from './AnataseCrystalViewer';
 import { MagnetronSputterViewer } from './MagnetronSputterViewer';
+import { HotPressAbstractViewer } from './HotPressAbstractViewer';
 import { CntAtomisticViewer } from './CntAtomisticViewer';
 import { CadModelViewer } from './CadModelViewer';
 
@@ -14,6 +15,7 @@ export {
   CntStressStrainChart,
   AnataseCrystalViewer,
   MagnetronSputterViewer,
+  HotPressAbstractViewer,
   CntAtomisticViewer,
   CadModelViewer,
 };
@@ -31,6 +33,8 @@ export const WidgetRenderer: React.FC<WidgetRendererProps> = ({ widgetId, classN
       return React.createElement(AnataseCrystalViewer, { className });
     case 'magnetron-sputterer':
       return React.createElement(MagnetronSputterViewer);
+    case 'hot-press-abstract':
+      return React.createElement(HotPressAbstractViewer);
     case 'rhac-eis':
       return React.createElement(RhacEisChart, { className });
     case 'cnt-stress-strain':

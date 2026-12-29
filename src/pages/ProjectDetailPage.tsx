@@ -8,6 +8,7 @@ import {
   CadModelViewer,
   CntAtomisticViewer,
   CntStressStrainChart,
+  HotPressAbstractViewer,
   MagnetronSputterViewer,
   RhacEisChart,
   TtoTransportChart,
@@ -93,6 +94,8 @@ function renderWidget(widgetId: InteractiveWidgetId): React.ReactNode {
       return <AnataseCrystalViewer />;
     case 'magnetron-sputterer':
       return <MagnetronSputterViewer />;
+    case 'hot-press-abstract':
+      return <HotPressAbstractViewer />;
     case 'rhac-eis':
       return <RhacEisChart />;
     case 'cnt-stress-strain':

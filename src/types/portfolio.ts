@@ -8,6 +8,7 @@ export type InteractiveWidgetId =
   | 'tto-transport'
   | 'anatase-crystal'
   | 'magnetron-sputterer'
+  | 'hot-press-abstract'
   | 'rhac-eis'
   | 'cnt-stress-strain'
   | 'cnt-atomistic'

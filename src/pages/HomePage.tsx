@@ -6,7 +6,11 @@ import { Hero } from '../components/Hero';
 import { PublicationsSection } from '../components/PublicationsSection';
 import { AboutFooter } from '../components/AboutFooter';
 import { SimulationModal } from '../components/SimulationModal';
-import { CadModelViewer, MagnetronSputterViewer } from '../components/interactive';
+import {
+  CadModelViewer,
+  HotPressAbstractViewer,
+  MagnetronSputterViewer,
+} from '../components/interactive';
 import {
   CAD_ASSEMBLIES,
   CAD_HIGHLIGHT,
@@ -39,7 +43,9 @@ function FlagshipCard({
   ctaLabel = 'Read Case Study',
 }: FlagshipCardProps) {
   const show3d =
-    project.coverType === '3d' && project.coverWidget === 'magnetron-sputterer';
+    project.coverType === '3d' &&
+    (project.coverWidget === 'magnetron-sputterer' ||
+      project.coverWidget === 'hot-press-abstract');
   const showVideo = !show3d && isVideoAsset(project.coverSrc, project.coverType);
 
   return (
@@ -52,8 +58,10 @@ function FlagshipCard({
           show3d ? 'bg-[#0F0D18]' : 'bg-white'
         } ${featured ? 'aspect-[16/10]' : 'aspect-[16/10]'}`}
       >
-        {show3d ? (
+        {show3d && project.coverWidget === 'magnetron-sputterer' ? (
           <MagnetronSputterViewer compact interactive={false} />
+        ) : show3d && project.coverWidget === 'hot-press-abstract' ? (
+          <HotPressAbstractViewer compact interactive={false} />
         ) : showVideo ? (
           <video
             src={project.coverSrc}

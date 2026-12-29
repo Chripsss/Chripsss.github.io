@@ -151,8 +151,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     summary:
       'Hot-pressing etched stainless-steel collectors cuts 100 kHz series resistance by 94.3% vs. cold-pressed shims and boosts 1.0 Hz capacitance 10.6× without toxic solvents or nanofillers.',
     metric: 'R_s = 0.607 Ω · 83.0° Phase @ 7 MPa',
-    mediaType: 'image',
-    mediaSrc: './media/rhac-fig7.webp',
+    mediaType: '3d',
+    widgetId: 'hot-press-abstract',
+    mediaSrc: './media/rhac-graphical-abstract.webp',
     routeSlug: 'rhac-supercapacitors',
     ctaLabel: 'Read EIS Case Study',
   },
@@ -361,9 +362,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Engineering electrode–collector contact resistance, pore compaction, and mechanical adhesion in aqueous 1 M Na₂SO₄ electric double-layer capacitors using rice-husk activated carbon and water-soluble CMC binder without conductive additives or fluorinated solvents.',
     cardSummary:
       'First- and corresponding-author manuscript submitted to Journal of Applied Electrochemistry (15 Dec 2026). Broadband EIS, optical microscopy, and torsional durability tests linking hot-pressing protocols to interfacial impedance.',
-    coverSrc: './media/rhac-fig7.webp',
+    coverType: '3d',
+    coverWidget: 'hot-press-abstract',
+    coverSrc: './media/rhac-graphical-abstract.webp',
     coverAlt:
-      'Corrected Nyquist EIS screening spectra for SMNP, SSCP, and SSHP RHAC supercapacitor electrodes at 10 mV AC amplitude.',
+      'Interactive 3D graphical abstract of hydraulic hot-pressing consolidation and real-data broadband Nyquist EIS comparison for RHAC supercapacitors.',
     kpis: [
       {
         value: '0.607 Ω',
@@ -411,6 +414,16 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         paragraphs: [
           'Commercial electric double-layer capacitors (EDLCs) rely heavily on fluorinated binders (PVDF) and toxic organic solvents (NMP) paired with conductive carbon black additives. To investigate a fully benign alternative, we fabricated symmetric two-electrode pouch cells using rice-husk-derived activated carbon (RHAC, Oryza sativa precursor) bound exclusively with water-soluble sodium carboxymethyl cellulose (CMC, 2–6 wt%) in neutral aqueous 1 M Na₂SO₄ electrolyte — zero conductive nanofillers and zero fluorinated polymers.',
           'Type 316 stainless-steel current collectors — both 20 μm planar shims and 60-mesh (60M) woven wire grids — were acid-etched in 1 M HCl at 80 °C for 10 min to generate micro-pitted anchoring sites. Slurries were doctor-blade cast (500 μm wet gap, 10.29–40.00 mg cm⁻² areal mass loading) and consolidated via non-pressed (SMNP), cold-pressed (SSCP), or hydraulic hot-pressed (SSHP at 10 MPa; SMHP across 5–10 MPa, 200 °C heating element / 100 °C platen) protocols.',
+        ],
+        widget: 'hot-press-abstract',
+        figures: [
+          {
+            src: './media/rhac-graphical-abstract.webp',
+            alt: 'Graphical abstract showing 1 M HCl acid etching, hydraulic hot-pressing at 200 °C heating element, and broadband Nyquist comparison across 5–10 MPa.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Original manuscript graphical abstract summarizing 1 M HCl etching, RHAC/CMC hydraulic hot-pressing (200 °C element / 100 °C platen), and 5–10 MPa broadband Nyquist EIS response.',
+          },
         ],
       },
       {
