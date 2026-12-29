@@ -8,6 +8,7 @@ import { HotPressAbstractViewer } from './interactive/HotPressAbstractViewer';
 export interface HeroProps {
   profile: ProfileInfo;
   slides: HeroSlide[];
+  onOpenSimulationModal?: (modalId: string) => void;
 }
 
 async function copyEmailSafe(text: string): Promise<boolean> {
@@ -35,7 +36,7 @@ async function copyEmailSafe(text: string): Promise<boolean> {
   }
 }
 
-export function Hero({ profile, slides }: HeroProps) {
+export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
@@ -150,16 +151,21 @@ export function Hero({ profile, slides }: HeroProps) {
           {activeSlide && (
             <div className="lg:col-span-7">
               <div className="bg-white rounded-sm shadow-highlight overflow-hidden border border-white/15">
-                {/* Card Header + 3-Tab Switcher */}
-                <div className="px-4 sm:px-5 pt-3.5 bg-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-journal-muted">
-                    Featured Research &amp; Simulations
-                  </span>
+                {/* Card Header + 5-Tab Switcher */}
+                <div className="px-4 sm:px-5 pt-3.5 bg-white">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-journal-muted">
+                      Featured Research &amp; Simulations
+                    </span>
+                    <span className="font-mono text-[10.5px] text-journal-muted tabular-nums">
+                      {String(activeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
+                    </span>
+                  </div>
 
                   <div
                     role="tablist"
                     aria-label="Featured research highlights"
-                    className="flex items-center gap-4 border-b border-transparent sm:border-b-0 -mb-[1px]"
+                    className="mt-2.5 flex items-center gap-4 overflow-x-auto border-t border-journal-rule/60 pt-1 -mb-[1px]"
                   >
                     {slides.map((slide, idx) => {
                       const selected = idx === activeIndex;
@@ -171,7 +177,7 @@ export function Hero({ profile, slides }: HeroProps) {
                           aria-selected={selected}
                           aria-controls={`hero-slide-panel-${slide.id}`}
                           onClick={() => setActiveIndex(idx)}
-                          className={`pb-2.5 pt-1 text-[12px] font-medium border-b-2 transition-colors whitespace-nowrap ${
+                          className={`shrink-0 pb-2.5 pt-1.5 text-[11.5px] sm:text-[12px] font-medium border-b-2 transition-colors whitespace-nowrap ${
                             selected
                               ? 'border-plasma-700 text-journal-ink'
                               : 'border-transparent text-journal-muted hover:text-journal-ink'
@@ -244,16 +250,30 @@ export function Hero({ profile, slides }: HeroProps) {
                       </p>
                     </div>
 
-                    <Link
-                      to={`/${activeSlide.routeSlug}`}
-                      className="shrink-0 inline-flex items-center gap-1.5 text-[13px] font-semibold text-plasma-700 hover:text-plasma-800 group transition-colors pb-0.5"
-                    >
-                      <span>{activeSlide.ctaLabel}</span>
-                      <ArrowRight
-                        className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                    {activeSlide.modalId && onOpenSimulationModal ? (
+                      <button
+                        type="button"
+                        onClick={() => onOpenSimulationModal(activeSlide.modalId!)}
+                        className="shrink-0 inline-flex items-center gap-1.5 text-[13px] font-semibold text-plasma-700 hover:text-plasma-800 group transition-colors pb-0.5"
+                      >
+                        <span>{activeSlide.ctaLabel}</span>
+                        <ArrowRight
+                          className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        to={`/${activeSlide.routeSlug ?? ''}`}
+                        className="shrink-0 inline-flex items-center gap-1.5 text-[13px] font-semibold text-plasma-700 hover:text-plasma-800 group transition-colors pb-0.5"
+                      >
+                        <span>{activeSlide.ctaLabel}</span>
+                        <ArrowRight
+                          className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>

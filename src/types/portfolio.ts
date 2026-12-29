@@ -26,7 +26,8 @@ export interface HeroSlide {
   mediaSrc: string;
   posterSrc?: string;
   widgetId?: InteractiveWidgetId;
-  routeSlug: string;
+  routeSlug?: string;
+  modalId?: string;
   ctaLabel: string;
 }
 

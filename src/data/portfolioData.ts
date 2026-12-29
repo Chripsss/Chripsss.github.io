@@ -145,7 +145,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-rhac',
-    tabLabel: 'RHAC Supercapacitors',
+    tabLabel: 'RHAC Electrodes',
     kicker: 'Submitted · J. Appl. Electrochem.',
     title: 'Fluorine-Free Rice-Husk Activated Carbon Electrodes',
     summary:
@@ -159,7 +159,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-cnt',
-    tabLabel: 'LAMMPS CNT Fracture',
+    tabLabel: 'CNT Fracture',
     kicker: 'Atomistic Molecular Dynamics',
     title: 'Reactive Bond Rupture in Single-Walled Carbon Nanotubes',
     summary:
@@ -167,9 +167,36 @@ export const HERO_SLIDES: HeroSlide[] = [
     metric: 'UTS = 330.0 GPa @ 31.2% · Rupture 33.8%',
     mediaType: 'video',
     mediaSrc: './media/md-cnt-fracture.mp4',
-    posterSrc: './media/md-cnt-comparison.webp',
+    posterSrc: './media/md-cnt-ovito.webp',
     routeSlug: 'lammps-cnt-fracture',
     ctaLabel: 'Explore MD Case Study',
+  },
+  {
+    id: 'slide-fcc-cu',
+    tabLabel: 'FCC Copper',
+    kicker: 'LAMMPS EAM · OVITO Visualization',
+    title: 'Elastic Tensor & Uniaxial Mechanics of Bulk FCC Copper',
+    summary:
+      '4,000-atom Cu_u3.eam crystal benchmarked for 0 K cohesive energy, Born-stable Voigt elastic moduli, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
+    metric: 'C₁₁ = 167.3 GPa · UTS = 15.75 GPa',
+    mediaType: 'image',
+    mediaSrc: './media/md-cu-ovito-compression.webp',
+    routeSlug: 'lammps-fcc-copper',
+    ctaLabel: 'Explore Cu Case Study',
+  },
+  {
+    id: 'slide-silicon-sw',
+    tabLabel: 'Silicon MD',
+    kicker: 'LAMMPS Stillinger–Weber · OVITO',
+    title: 'Diamond-Cubic Silicon Trajectory & Voigt Elastic Scan',
+    summary:
+      'Three-body Stillinger–Weber condensed-phase MD of tetrahedral silicon combining 48-frame OVITO trajectory views with a ±0.8% six-direction small-strain elastic tensor scan.',
+    metric: 'C₁₁ = 151 · C₁₂ = 76 · C₄₄ = 56 GPa',
+    mediaType: 'video',
+    mediaSrc: './media/md-silicon-sw.mp4',
+    posterSrc: './media/md-si-persp.webp',
+    modalId: 'sw-silicon-md',
+    ctaLabel: 'Inspect Si Simulation',
   },
 ];
 
@@ -570,7 +597,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     coverAlt:
       'Looping LAMMPS molecular dynamics trajectory of a reactive AIREBO carbon nanotube undergoing axial tension and covalent fracture.',
     coverType: 'video',
-    coverPoster: './media/md-cnt-comparison.webp',
+    coverPoster: './media/md-cnt-ovito.webp',
     kpis: [
       {
         value: '1728 GPa',
@@ -723,9 +750,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Embedded-atom-method (Cu_u3.eam) molecular dynamics characterization of defect-free 10×10×10 FCC copper (4,000 atoms): 0 K cohesive energy, six-direction Voigt elastic constants with Born stability checks, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
     cardSummary:
       'Full LAMMPS mechanical benchmark (with Raphael Antonio) yielding E_coh = −3.54 eV/atom, C₁₁/C₁₂/C₄₄ = 167.3 / 124.2 / 76.5 GPa (Zener A = 3.55), and 15.75 GPa ideal tensile peak vs. anharmonic compression stiffening.',
-    coverSrc: './media/md-cu-combined.webp',
+    coverSrc: './media/md-cu-ovito-compression.webp',
     coverAlt:
-      'Combined uniaxial-strain tensile and compressive stress-strain curve of bulk FCC copper simulated in LAMMPS.',
+      'OVITO visualization of 4,000-atom bulk FCC copper unloaded versus compressed to −50% uniaxial strain in LAMMPS.',
     kpis: [
       {
         value: '−3.54 eV/atom',

@@ -273,7 +273,14 @@ export default function HomePage() {
       />
 
       <main>
-        <Hero profile={PROFILE_INFO} slides={HERO_SLIDES} />
+        <Hero
+          profile={PROFILE_INFO}
+          slides={HERO_SLIDES}
+          onOpenSimulationModal={(modalId) => {
+            const target = SIMULATION_MODALS.find((m) => m.id === modalId);
+            if (target) setActiveSimModal(target);
+          }}
+        />
 
         {/* 01 · RESEARCH (bg-white) */}
         <section
