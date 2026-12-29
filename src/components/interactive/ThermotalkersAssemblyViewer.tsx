@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { ExternalLink, Pause, Play, RotateCcw } from 'lucide-react';
+import { ExternalLink, Layers, Pause, Play, RotateCcw } from 'lucide-react';
 
 export interface ThermotalkersAssemblyViewerProps {
   compact?: boolean;
@@ -13,7 +13,30 @@ export interface ThermotalkersAssemblyViewerProps {
 const ONSHAPE_URL =
   'https://cad.onshape.com/documents/8980ee64fae7dcde96c3e1ee/w/b0fc9457772dae52b31b9e12/e/db6b0db92af0a8c1e0c79672';
 
-const MODEL_PATH = './models/thermotalkers-assembly-v4.glb';
+const MODEL_PATH = './models/thermotalkers-assembly-v4.glb?v=2';
+
+// Exploded-view offset vectors (in normalized Three.js Y-up units; 1 unit ≈ 42 mm)
+const EXPLODE_OFFSETS: Record<string, THREE.Vector3> = {
+  casing: new THREE.Vector3(0, -0.78, 0),
+  breadboard: new THREE.Vector3(0, 0.08, 0),
+  arduino_nano: new THREE.Vector3(0, 0.62, 0),
+  lid: new THREE.Vector3(0, 0.88, 0),
+  battery_holder: new THREE.Vector3(0, 1.38, 0),
+  battery_9v: new THREE.Vector3(0, 2.02, 0),
+  probe_sensor: new THREE.Vector3(-0.92, -0.78, 0),
+  audio_jack: new THREE.Vector3(0.88, -0.78, 0),
+  led: new THREE.Vector3(0.82, -0.68, 0),
+  toggle_switch: new THREE.Vector3(0, -0.78, 0.88),
+};
+
+const DEFAULT_CAM_POS = new THREE.Vector3(4.95, 3.15, 5.85);
+const DEFAULT_TARGET = new THREE.Vector3(-0.25, 0.55, 0.05);
+
+interface AnimatedNodeEntry {
+  node: THREE.Object3D;
+  basePos: THREE.Vector3;
+  explodeOffset: THREE.Vector3;
+}
 
 export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerProps> = ({
   compact = false,
@@ -24,8 +47,10 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
   const controlsRef = useRef<OrbitControls | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
   const autoRotateRef = useRef(true);
+  const isExplodedRef = useRef(true);
 
   const [isRotating, setIsRotating] = useState(true);
+  const [isExploded, setIsExploded] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,6 +62,10 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
   }, [isRotating]);
 
   useEffect(() => {
+    isExplodedRef.current = isExploded;
+  }, [isExploded]);
+
+  useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
@@ -46,8 +75,8 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#F8F7FC');
 
-    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
-    camera.position.set(4.1, 2.85, 4.9);
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+    camera.position.copy(DEFAULT_CAM_POS);
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({
@@ -68,41 +97,67 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
     controls.enableRotate = interactive;
     controls.enableZoom = interactive;
     controls.enablePan = false;
-    controls.minDistance = 2.4;
-    controls.maxDistance = 12;
+    controls.minDistance = 2.8;
+    controls.maxDistance = 14;
     controls.autoRotate = autoRotateRef.current;
     controls.autoRotateSpeed = 0.85;
-    controls.target.set(0, 0.05, 0);
+    controls.target.copy(DEFAULT_TARGET);
     controls.update();
     controlsRef.current = controls;
 
     // 3-point editorial studio lighting
-    const hemi = new THREE.HemisphereLight('#FFFFFF', '#CBD5E1', 0.95);
+    const hemi = new THREE.HemisphereLight('#FFFFFF', '#CBD5E1', 0.98);
     scene.add(hemi);
 
-    const key = new THREE.DirectionalLight('#FFFFFF', 1.45);
-    key.position.set(6, 9, 7);
+    const key = new THREE.DirectionalLight('#FFFFFF', 1.48);
+    key.position.set(7, 10, 7);
     scene.add(key);
 
-    const fill = new THREE.DirectionalLight('#DDD6FE', 0.65);
+    const fill = new THREE.DirectionalLight('#DDD6FE', 0.68);
     fill.position.set(-7, 4, 3);
     scene.add(fill);
 
-    const rim = new THREE.DirectionalLight('#93C5FD', 0.55);
-    rim.position.set(-2, 5, -7);
+    const rim = new THREE.DirectionalLight('#93C5FD', 0.58);
+    rim.position.set(-2, 6, -7);
     scene.add(rim);
 
-    // Subtle ground drafting grid
-    const grid = new THREE.GridHelper(9, 18, '#CBD5E1', '#E5E7EB');
-    grid.position.y = -1.35;
+    // Subtle ground drafting grid below the exploded casing
+    const grid = new THREE.GridHelper(11, 22, '#CBD5E1', '#E5E7EB');
+    grid.position.y = -1.42;
     scene.add(grid);
 
     const loadedRoot = new THREE.Group();
     scene.add(loadedRoot);
 
-    const disposables: { geometries: Set<THREE.BufferGeometry>; materials: Set<THREE.Material> } = {
+    const guideLinesGroup = new THREE.Group();
+    scene.add(guideLinesGroup);
+
+    const disposables: {
+      geometries: Set<THREE.BufferGeometry>;
+      materials: Set<THREE.Material>;
+    } = {
       geometries: new Set(),
       materials: new Set(),
+    };
+
+    const guideMaterial = new THREE.LineDashedMaterial({
+      color: '#7C3AED',
+      dashSize: 0.08,
+      gapSize: 0.06,
+      transparent: true,
+      opacity: 0.52,
+    });
+    disposables.materials.add(guideMaterial);
+
+    const animatedNodes: AnimatedNodeEntry[] = [];
+    let currentExplodeT = isExplodedRef.current ? 1.0 : 0.0;
+
+    const addGuideLine = (a: THREE.Vector3, b: THREE.Vector3) => {
+      const geo = new THREE.BufferGeometry().setFromPoints([a, b]);
+      disposables.geometries.add(geo);
+      const line = new THREE.Line(geo, guideMaterial);
+      line.computeLineDistances();
+      guideLinesGroup.add(line);
     };
 
     let cancelled = false;
@@ -112,7 +167,12 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
       (gltf) => {
         if (cancelled) return;
         const obj = gltf.scene;
+        const nodeMap: Record<string, THREE.Object3D> = {};
+
         obj.traverse((child) => {
+          if (child.name && EXPLODE_OFFSETS[child.name]) {
+            nodeMap[child.name] = child;
+          }
           if (child instanceof THREE.Mesh) {
             disposables.geometries.add(child.geometry);
             const mats = Array.isArray(child.material) ? child.material : [child.material];
@@ -120,21 +180,77 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
           }
         });
 
-        // Re-center vertically onto drafting grid
-        const box = new THREE.Box3().setFromObject(obj);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        obj.position.sub(center);
-        const maxExtent = Math.max(size.x, size.y, size.z, 0.001);
-        const scale = 3.85 / maxExtent;
-        obj.scale.setScalar(scale);
-
-        const scaledBox = new THREE.Box3().setFromObject(obj);
-        grid.position.y = scaledBox.min.y - 0.14;
-        controls.target.set(0, scaledBox.getCenter(new THREE.Vector3()).y, 0);
-        controls.update();
-
         loadedRoot.add(obj);
+
+        // Register all animated component nodes & apply initial exploded positions
+        Object.keys(EXPLODE_OFFSETS).forEach((name) => {
+          const n = nodeMap[name];
+          if (!n) return;
+          const basePos = n.position.clone();
+          const explodeOffset = EXPLODE_OFFSETS[name].clone();
+          animatedNodes.push({ node: n, basePos, explodeOffset });
+          n.position.copy(basePos).addScaledVector(explodeOffset, currentExplodeT);
+        });
+
+        // Compute exploded guide lines strictly from actual aligned node positions
+        const explodedCenterOf = (name: string): THREE.Vector3 | null => {
+          const n = nodeMap[name];
+          if (!n) return null;
+          n.updateMatrixWorld(true);
+          const b = new THREE.Box3().setFromObject(n);
+          return b.getCenter(new THREE.Vector3());
+        };
+
+        // Temporarily ensure nodes are at exploded pose to capture guide endpoints
+        animatedNodes.forEach(({ node, basePos, explodeOffset }) => {
+          node.position.copy(basePos).addScaledVector(explodeOffset, 1.0);
+        });
+
+        const cCasing = explodedCenterOf('casing');
+        const cBat = explodedCenterOf('battery_9v');
+        const cProbe = explodedCenterOf('probe_sensor');
+        const cJack = explodedCenterOf('audio_jack');
+        const cLed = explodedCenterOf('led');
+        const cSwitch = explodedCenterOf('toggle_switch');
+
+        // Vertical stack centerline (x = 0, z = 0)
+        if (cCasing && cBat) {
+          addGuideLine(new THREE.Vector3(0, cCasing.y + 0.1, 0), new THREE.Vector3(0, cBat.y - 0.15, 0));
+        }
+        // Axial -X probe guide
+        if (cProbe) {
+          addGuideLine(
+            new THREE.Vector3(-2.34, cProbe.y, cProbe.z),
+            new THREE.Vector3(cProbe.x + 0.56, cProbe.y, cProbe.z)
+          );
+        }
+        // Axial +X audio jack guide
+        if (cJack) {
+          addGuideLine(
+            new THREE.Vector3(1.16, cJack.y, cJack.z),
+            new THREE.Vector3(cJack.x - 0.21, cJack.y, cJack.z)
+          );
+        }
+        // Axial +X LED guide
+        if (cLed) {
+          addGuideLine(
+            new THREE.Vector3(1.16, cLed.y, cLed.z),
+            new THREE.Vector3(cLed.x - 0.13, cLed.y, cLed.z)
+          );
+        }
+        // Axial +Z toggle switch guide
+        if (cSwitch) {
+          addGuideLine(
+            new THREE.Vector3(cSwitch.x, cSwitch.y, 0.77),
+            new THREE.Vector3(cSwitch.x, cSwitch.y, cSwitch.z - 0.42)
+          );
+        }
+
+        // Restore current state pose
+        animatedNodes.forEach(({ node, basePos, explodeOffset }) => {
+          node.position.copy(basePos).addScaledVector(explodeOffset, currentExplodeT);
+        });
+
         setLoading(false);
       },
       undefined,
@@ -158,6 +274,21 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
     let rafId = 0;
     const animate = () => {
       rafId = window.requestAnimationFrame(animate);
+      const targetT = isExplodedRef.current ? 1.0 : 0.0;
+      if (Math.abs(targetT - currentExplodeT) > 0.001) {
+        currentExplodeT += (targetT - currentExplodeT) * 0.12;
+        animatedNodes.forEach(({ node, basePos, explodeOffset }) => {
+          node.position.copy(basePos).addScaledVector(explodeOffset, currentExplodeT);
+        });
+      } else if (currentExplodeT !== targetT) {
+        currentExplodeT = targetT;
+        animatedNodes.forEach(({ node, basePos, explodeOffset }) => {
+          node.position.copy(basePos).addScaledVector(explodeOffset, currentExplodeT);
+        });
+      }
+      guideMaterial.opacity = 0.52 * currentExplodeT;
+      guideLinesGroup.visible = currentExplodeT > 0.02;
+
       controls.update();
       renderer.render(scene, camera);
     };
@@ -185,8 +316,8 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
 
   const handleReset = () => {
     if (cameraRef.current && controlsRef.current) {
-      cameraRef.current.position.set(4.1, 2.85, 4.9);
-      controlsRef.current.target.set(0, 0.05, 0);
+      cameraRef.current.position.copy(DEFAULT_CAM_POS);
+      controlsRef.current.target.copy(DEFAULT_TARGET);
       controlsRef.current.update();
     }
   };
@@ -204,16 +335,29 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
         className={`h-full w-full ${interactive ? 'cursor-grab active:cursor-grabbing' : ''}`}
       />
 
-      {/* Top-left subtle CAD label */}
+      {/* Top-left CAD mode label */}
       <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5">
         <span className="rounded-sm border border-plasma-200/80 bg-white/90 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-plasma-800 backdrop-blur-sm shadow-sm">
-          3D CAD · Assembly V4
+          {isExploded ? '3D CAD · Exploded Assembly V4' : '3D CAD · Assembled V4'}
         </span>
       </div>
 
-      {/* Top-right compact interactive controls */}
+      {/* Top-right interactive controls */}
       {interactive && (
         <div className="absolute right-3 top-3 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setIsExploded((v) => !v)}
+            aria-label={isExploded ? 'Switch to assembled view' : 'Switch to exploded view'}
+            className={`inline-flex items-center gap-1 rounded-sm border px-2 py-1 font-mono text-[10px] font-semibold shadow-sm backdrop-blur-sm transition-colors ${
+              isExploded
+                ? 'border-plasma-700 bg-plasma-700 text-white hover:bg-plasma-800'
+                : 'border-journal-rule bg-white/90 text-journal-ink hover:border-plasma-300 hover:text-plasma-700'
+            }`}
+          >
+            <Layers className="h-3 w-3" aria-hidden="true" />
+            <span>{isExploded ? 'Exploded' : 'Assembled'}</span>
+          </button>
           <button
             type="button"
             onClick={() => setIsRotating((v) => !v)}

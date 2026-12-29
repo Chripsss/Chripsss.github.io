@@ -162,7 +162,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-thermotalkers',
     tabLabel: 'Thermotalkers',
-    kicker: 'YSEALI Seeds for the Future · Onshape 3D CAD',
+    kicker: 'YSEALI Seeds for the Future · Exploded 3D CAD',
     title: 'Thermotalkers: Offline Indonesian Talking Lab Thermometer',
     summary:
       'Open-hardware Arduino Nano & Talkie LPC speech thermometer enabling blind and low-vision students to conduct chemistry labs independently — 90+ devices donated across Indonesia & Malaysia.',
