@@ -21,6 +21,7 @@ import {
   HONORS,
   PROFILE_INFO,
   PUBLICATIONS,
+  RESEARCH_LAB_NOTE,
   SIMULATION_MODALS,
 } from '../data/portfolioData';
 import type { FlagshipProject, SecondaryProject } from '../types/portfolio';
@@ -317,6 +318,51 @@ export default function HomePage() {
                 />
               ))}
             </div>
+            {/* Companion Lab Research Note (Cross-linked to CAD Gallery) */}
+            <button
+              type="button"
+              onClick={() => setActiveSimModal(RESEARCH_LAB_NOTE)}
+              className="journal-card group mt-6 flex w-full flex-col overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700 md:flex-row"
+            >
+              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden border-b border-journal-rule bg-journal-obsidian md:aspect-auto md:w-[320px] md:border-b-0 md:border-r">
+                <img
+                  src={RESEARCH_LAB_NOTE.thumbnailSrc}
+                  alt={RESEARCH_LAB_NOTE.thumbnailAlt}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <span className="pointer-events-none absolute left-3 top-3 rounded-sm border border-white/60 bg-journal-obsidian/85 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
+                  Lab Note
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
+                <span className="journal-kicker">
+                  General Chemistry II · Group 4 · 2026
+                </span>
+                <h3 className="mt-1.5 font-serif text-[1.28rem] font-medium leading-[1.24] text-ink-primary transition-colors group-hover:text-plasma-700">
+                  {RESEARCH_LAB_NOTE.title}
+                </h3>
+                <p className="mt-2 max-w-[68ch] text-[13.5px] leading-[1.64] text-ink-body">
+                  {RESEARCH_LAB_NOTE.summary}
+                </p>
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {RESEARCH_LAB_NOTE.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-sm border border-journal-rule bg-journal-paper px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-1 font-sans text-[12.5px] font-semibold text-plasma-700 transition-transform duration-200 group-hover:translate-x-0.5">
+                    Inspect Lab Note
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </div>
+            </button>
           </div>
         </section>
 

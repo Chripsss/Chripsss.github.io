@@ -1436,6 +1436,46 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 ];
 
+export const RESEARCH_LAB_NOTE: SecondaryProject = {
+  id: 'electroplating-genchem2',
+  category: 'Research',
+  title: 'Copper Electroplating of FDM (PLA) 3D-Printed Models',
+  summary:
+    'General Chemistry II lab study (Group 4) coating insulating hexagonal PLA coupons with conductive graphite spray and electroplating them in acidic CuSO₄/H₂SO₄ using a custom 3D-printed tank bridge (electroplatingassembly.prt).',
+  thumbnailSrc: './media/ep-setup.webp',
+  thumbnailAlt:
+    'Benchtop copper electroplating apparatus operating at 0.7 V and 0.25 A with Corning magnetic stirrer and custom blue 3D-printed electrode bridge.',
+  tags: ['Electrochemistry', 'CuSO₄ / H₂SO₄', 'FDM PLA', 'Custom CAD Rig'],
+  paragraphs: [
+    'Because FDM-printed PLA is electrically insulating, hexagonal coupons were first coated with conductive graphite spray (CRC Graphit 33) and resistance-checked via multimeter prior to immersion in an acidic copper sulfate / sulfuric acid (CuSO₄ + H₂SO₄) electrolyte with a 4 × 10 cm copper plate anode.',
+    'The cell ran on a benchtop DC supply (0.7 V, 0.25 A) over a Corning magnetic stirrer using the custom blue 3D-printed electrode suspension bridge modeled in Siemens NX (electroplatingassembly.prt in the CAD gallery below).',
+    'Over a 1.5-hour run (vs. 4 hours planned), 2 of 4 coupons plated successfully — exclusively the polished graphite-coated surfaces, confirming that lower surface resistance enables effective charge transfer. Deposition concentrated along edges and corners due to higher local current density, and exposed copper developed blue-green oxidation after 5 days.',
+  ],
+  figures: [
+    {
+      src: './media/ep-setup.webp',
+      alt: 'Benchtop copper electroplating rig at 0.7 V and 0.25 A with custom 3D-printed gantry.',
+      figLabel: 'Fig. 1',
+      caption:
+        'Live experimental rig: DC supply (0.7 V, 0.25 A), Corning magnetic stirrer, CuSO₄/H₂SO₄ bath, and custom 3D-printed bridge (electroplatingassembly.prt).',
+    },
+    {
+      src: './media/ep-methodology.webp',
+      alt: 'Hexagonal PLA coupons before and after conductive graphite coating with multimeter check.',
+      figLabel: 'Fig. 2',
+      caption:
+        'FDM hexagonal PLA coupons, graphite conductive coating, and multimeter continuity check prior to plating.',
+    },
+    {
+      src: './media/ep-results.webp',
+      alt: 'Electroplating results slide showing preferential edge deposition and 5-day oxidation patina.',
+      figLabel: 'Fig. 3',
+      caption:
+        'Observed outcomes (1.5 h run, 2/4 polished coupons plated), edge current-density effect, and 5-day surface oxidation.',
+    },
+  ],
+};
+
 export const SIMULATION_MODALS: SecondaryProject[] = [
   {
     id: 'lammps-cunw-zn5',

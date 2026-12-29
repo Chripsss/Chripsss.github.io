@@ -1,6 +1,6 @@
 {
   "generated_by": "media-curator",
-  "total_files": 67,
+  "total_files": 70,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
@@ -613,6 +613,33 @@
       "bytes": 96184,
       "source": "Personal Research/FME Paper/INTI _Propeller_Design_Draft_Working_2026 .docx (Fig. 3)",
       "caption": "Interpolated material performance landscape across M1, M2, and M3 Ashby indices."
+    },
+    {
+      "filename": "ep-setup.webp",
+      "type": "image",
+      "width": 921,
+      "height": 544,
+      "bytes": 44314,
+      "source": "Personal Research/Electroplating/GenChem2FinalProject.mp4 (t=255s)",
+      "caption": "Live benchtop copper electroplating rig (0.7 V, 0.25 A DC supply, Corning stirrer, custom blue 3D-printed bridge from electroplatingassembly.prt)."
+    },
+    {
+      "filename": "ep-methodology.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 716,
+      "bytes": 43768,
+      "source": "Personal Research/Electroplating/GenChem2FinalProject.mp4 (t=200s)",
+      "caption": "FDM hexagonal PLA coupons coated with graphite spray and resistance-checked prior to electroplating."
+    },
+    {
+      "filename": "ep-results.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 716,
+      "bytes": 68690,
+      "source": "Personal Research/Electroplating/GenChem2FinalProject.mp4 (t=470s)",
+      "caption": "Copper electroplating results and 5-day oxidation comparison on polished vs. unpolished PLA coupons."
     }
   ]
 }
