@@ -1,6 +1,6 @@
 {
   "generated_by": "media-curator",
-  "total_files": 58,
+  "total_files": 63,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
@@ -532,6 +532,51 @@
       "bytes": 62132,
       "source": "Generated from Personal Research/[Extra] Molecular dynamics/lammps_final/06_CuNW_Tensile/CuNW_Zn5_tensile_stress_strain.dat",
       "caption": "Uniaxial tensile stress-strain response of Cu-5.20 at.% Zn nanowire at 300 K (E = 73.0 GPa, UTS = 7.20 GPa at 9.07% strain)."
+    },
+    {
+      "filename": "cad-nx-clawbase.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 3294,
+      "source": "Personal Research/3D CAD Dump/clawbase.prt",
+      "caption": "Siemens NX preview of articulated dual-jaw gripper claw base."
+    },
+    {
+      "filename": "cad-nx-electroplating.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 4200,
+      "source": "Personal Research/3D CAD Dump/electroplatingassembly.prt",
+      "caption": "Siemens NX preview of tapered electroplating tank with overhead electrode bridge."
+    },
+    {
+      "filename": "cad-nx-casting.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 1328,
+      "source": "Personal Research/3D CAD Dump/Casting_MachineShop.prt",
+      "caption": "Siemens NX preview of helical tapered cone mounted on C-profile collar base."
+    },
+    {
+      "filename": "cad-nx-dragonslayer.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 1798,
+      "source": "Personal Research/3D CAD Dump/Dragonslayer CLIOD Final.prt",
+      "caption": "Siemens NX 3D solid model preview of Dragonslayer greatsword blade."
+    },
+    {
+      "filename": "cad-nx-dragonslayer-dwg.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 6256,
+      "source": "Personal Research/3D CAD Dump/dragonslayer_dwg1.prt",
+      "caption": "Siemens NX multi-view orthographic engineering drawing sheet."
     }
   ]
 }

@@ -6,6 +6,7 @@ import { Hero } from '../components/Hero';
 import { PublicationsSection } from '../components/PublicationsSection';
 import { AboutFooter } from '../components/AboutFooter';
 import { SimulationModal } from '../components/SimulationModal';
+import { FigureLightbox } from '../components/FigureLightbox';
 import {
   CadModelViewer,
   HotPressAbstractViewer,
@@ -13,6 +14,7 @@ import {
 } from '../components/interactive';
 import {
   CAD_ASSEMBLIES,
+  CAD_GALLERY,
   CAD_HIGHLIGHT,
   FLAGSHIP_PROJECTS,
   HERO_SLIDES,
@@ -526,6 +528,56 @@ export default function HomePage() {
                 </div>
               </div>
             )}
+
+            {/* Siemens NX CAD Dump Gallery */}
+            <div className="mt-8">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="journal-kicker">Siemens NX Archive · Native .prt Parts</p>
+                  <h3 className="mt-1 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                    Part, Assembly &amp; Drafting Gallery
+                  </h3>
+                </div>
+                <p className="font-mono text-[11px] text-ink-muted">
+                  5 embedded previews extracted directly from Siemens NX .prt files
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {CAD_GALLERY.map((item, idx) => (
+                  <div
+                    key={item.id}
+                    className="flex flex-col overflow-hidden rounded-sm border border-journal-rule bg-white shadow-card"
+                  >
+                    <FigureLightbox
+                      compact
+                      figure={{
+                        src: item.previewSrc,
+                        alt: item.previewAlt,
+                        figLabel: `CAD ${String(idx + 1).padStart(2, '0')}`,
+                        caption: `${item.filename} (${item.fileSizeKb})`,
+                      }}
+                    />
+                    <div className="flex flex-1 flex-col border-t border-journal-rule/80 p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-plasma-700">
+                          {item.category}
+                        </span>
+                        <span className="rounded-sm border border-journal-rule bg-journal-paper px-1.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                          {item.software}
+                        </span>
+                      </div>
+                      <h4 className="mt-2 font-serif text-[1.08rem] font-medium leading-snug text-ink-primary">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1.5 flex-1 text-[12.5px] leading-[1.58] text-ink-body">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
             {/* Companion CAD Leadership Card */}
             <div className="mt-6 rounded-sm border border-journal-rule bg-white p-6 shadow-card sm:p-7">

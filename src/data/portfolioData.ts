@@ -1,5 +1,6 @@
 import type {
   CadAssemblyItem,
+  CadGalleryItem,
   CadHighlightItem,
   FlagshipProject,
   HeroSlide,
@@ -1436,6 +1437,69 @@ export const CAD_HIGHLIGHT: CadHighlightItem = {
   ],
   tags: ['CAD Tournament', 'SolidWorks / NX', 'Hitachi Sunway', 'IMechE Leadership'],
 };
+
+export const CAD_GALLERY: CadGalleryItem[] = [
+  {
+    id: 'nx-clawbase',
+    title: 'Articulated Gripper & Claw Base',
+    filename: 'clawbase.prt',
+    software: 'Siemens NX',
+    category: 'Mechanism Assembly',
+    summary:
+      'Parallel-linkage dual-jaw mechanical gripper base with cylindrical pivot shaft and slotted mounting frame modeled in Siemens NX.',
+    previewSrc: './media/cad-nx-clawbase.webp',
+    previewAlt: 'Siemens NX preview of articulated dual-jaw gripper claw base mechanism.',
+    fileSizeKb: '177 KB',
+  },
+  {
+    id: 'nx-electroplating',
+    title: 'Electroplating Tank & Electrode Bridge',
+    filename: 'electroplatingassembly.prt',
+    software: 'Siemens NX',
+    category: 'Lab Apparatus',
+    summary:
+      'Tapered immersion bath vessel featuring stepped side handles and an overhead gantry bridge with centered electrode suspension bore.',
+    previewSrc: './media/cad-nx-electroplating.webp',
+    previewAlt: 'Siemens NX preview of tapered electroplating tank with overhead electrode bridge.',
+    fileSizeKb: '92 KB',
+  },
+  {
+    id: 'nx-casting',
+    title: 'Casting & Machine-Shop Helical Cone',
+    filename: 'Casting_MachineShop.prt',
+    software: 'Siemens NX',
+    category: 'Manufacturing Part',
+    summary:
+      'Tapered helical-flute conical tool/pattern joined to a C-profile collar base created for casting and machine-shop CAD coursework.',
+    previewSrc: './media/cad-nx-casting.webp',
+    previewAlt: 'Siemens NX preview of helical tapered cone mounted on C-profile collar base.',
+    fileSizeKb: '642 KB',
+  },
+  {
+    id: 'nx-dragonslayer',
+    title: 'Dragonslayer Greatsword Solid Model',
+    filename: 'Dragonslayer CLIOD Final.prt',
+    software: 'Siemens NX',
+    category: 'Surface & Solid CAD',
+    summary:
+      'Multi-bevel tapered blade geometry with faceted spine, arched guard transition, and cylindrical tang modeled in Siemens NX.',
+    previewSrc: './media/cad-nx-dragonslayer.webp',
+    previewAlt: 'Siemens NX 3D solid model preview of beveled Dragonslayer greatsword blade.',
+    fileSizeKb: '652 KB',
+  },
+  {
+    id: 'nx-dragonslayer-dwg',
+    title: 'Dragonslayer Engineering Drawing Sheet',
+    filename: 'dragonslayer_dwg1.prt',
+    software: 'Siemens NX Drafting',
+    category: '2D Technical Drawing',
+    summary:
+      'Dimensioned multi-view orthographic drafting sheet with magnified tip/guard detail views, sectional profiles, and title block.',
+    previewSrc: './media/cad-nx-dragonslayer-dwg.webp',
+    previewAlt: 'Siemens NX multi-view orthographic engineering drawing of the Dragonslayer blade.',
+    fileSizeKb: '515 KB',
+  },
+];
 
 export const PUBLICATIONS: PublicationItem[] = [
   {

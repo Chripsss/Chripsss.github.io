@@ -163,6 +163,18 @@ export interface CadAssemblyItem {
   dropInNote?: string;
 }
 
+export interface CadGalleryItem {
+  id: string;
+  title: string;
+  filename: string;
+  software: string;
+  category: string;
+  summary: string;
+  previewSrc: string;
+  previewAlt: string;
+  fileSizeKb: string;
+}
+
 export interface CadHighlightItem {
   id: string;
   kicker: string;
