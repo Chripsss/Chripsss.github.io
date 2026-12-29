@@ -194,19 +194,22 @@ function buildNyquistSlice(
   // Sort high-freq -> low-freq so pulse bead sweeps naturally from 100 kHz -> 1.0 Hz
   const ordered = [...series.points].sort((a, b) => b.freqHz - a.freqHz);
 
-  // Deduplicate closely spaced points to keep CatmullRomCurve3 silky smooth
+  // Deduplicate closely spaced points to keep CatmullRomCurve3 & TubeGeometry non-degenerate
   const pts: THREE.Vector3[] = [];
   for (let i = 0; i < ordered.length; i++) {
     const p = ordered[i];
     const x = originX + (Math.max(0, Math.min(p.zRealOhm, maxZReal)) / maxZReal) * plotW;
     const y = (Math.max(0, Math.min(p.negZImagOhm, maxNegZImag)) / maxNegZImag) * plotH;
     const v = new THREE.Vector3(x, y, zOffset);
-    if (pts.length === 0 || pts[pts.length - 1].distanceTo(v) > 0.045 || i === ordered.length - 1) {
+    if (pts.length === 0 || pts[pts.length - 1].distanceTo(v) > 0.045) {
+      pts.push(v);
+    } else if (i === ordered.length - 1 && pts[pts.length - 1].distanceTo(v) > 0.005) {
       pts.push(v);
     }
   }
   if (pts.length < 2) {
-    pts.push(new THREE.Vector3(originX + 0.05, 0.02, zOffset));
+    const p0 = pts[0] ?? new THREE.Vector3(originX + 0.02, 0.01, zOffset);
+    pts.push(new THREE.Vector3(p0.x + 0.09, p0.y + 0.03, zOffset));
   }
 
   const curve = new THREE.CatmullRomCurve3(pts);
@@ -746,11 +749,13 @@ export const HotPressAbstractViewer: React.FC<HotPressAbstractViewerProps> = ({
 
       // Sweep bead travels along active Nyquist curve from 100 kHz -> 1.0 Hz
       const activeSlice = activeSlices[sel.id];
-      if (activeSlice) {
-        const t = (elapsed * 0.32) % 1;
+      if (activeSlice && activeSlice.curve.points.length >= 2) {
+        const t = Math.min(0.995, Math.max(0.005, (elapsed * 0.32) % 1));
         const pt = activeSlice.curve.getPointAt(t);
-        sweepBead.position.copy(pt);
-        sweepHalo.position.copy(pt);
+        if (pt && Number.isFinite(pt.x) && Number.isFinite(pt.y) && Number.isFinite(pt.z)) {
+          sweepBead.position.copy(pt);
+          sweepHalo.position.copy(pt);
+        }
         sweepHaloMat.color.set(sel.color);
         nyquistLight.color.set(sel.color);
         const pulse = 0.88 + 0.24 * Math.sin(elapsed * 8.0);
