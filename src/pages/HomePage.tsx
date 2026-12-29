@@ -307,7 +307,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {researchProjects.map((project, idx) => (
                 <FlagshipCard
                   key={project.slug}

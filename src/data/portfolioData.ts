@@ -600,6 +600,165 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 
   {
+    slug: 'uav-propeller-fea',
+    category: 'Research',
+    title:
+      'Optimizing Lightweight UAV Propeller Design via Ashby Selection & Siemens NX FEA',
+    shortTitle: 'UAV Propeller FEA & Ashby',
+    subtitle:
+      'Function–Geometry–Material (FGM) cantilever-blade screening, multi-index Ashby ranking, Siemens NX finite element deflection validation across 8 materials, and lifecycle sustainability evaluation for localized drone manufacturing.',
+    cardSummary:
+      'First-author ICETSD 2026 / INTI Journal study coupling Ashby indices (M₁, M₂, M₃) with Siemens NX FEA on an 80 × 14.8 × 0.5 mm blade — validating BFRP (3.40 mm) and BEL as sustainable, lower-cost alternatives to CFRP (2.35 mm).',
+    coverSrc: './media/fme-prop-fea.webp',
+    coverAlt:
+      'Eight-panel Siemens NX finite element deflection contour maps comparing Polyester, CFRP, Bamboo, Wood, Polyamide, GFRP, BEL, and BFRP UAV propeller blades.',
+    kpis: [
+      {
+        value: '2.348 mm',
+        label: 'CFRP Max Deflection',
+        sublabel: 'Lowest tip deflection (limit 10 mm)',
+      },
+      {
+        value: '3.403 mm',
+        label: 'BFRP Max Deflection',
+        sublabel: 'Passes 10 mm limit · biodegradable',
+      },
+      {
+        value: '9.329 mm',
+        label: 'GFRP Max Deflection',
+        sublabel: 'Low-cost glass composite baseline',
+      },
+      {
+        value: '5 g / $0.20',
+        label: 'Blade Mass / Cost Target',
+        sublabel: '80 mm span · 15 mm chord · 0.5 mm h',
+      },
+    ],
+    metadata: [
+      { label: 'Venue / Status', value: 'ICETSD 2026 · INTI Journal Manuscript' },
+      { label: 'Funding', value: 'CRCS Internal Grant · Sampoerna Univ.' },
+      { label: 'Co-Authors', value: 'C. A. Keintjem*, C. K. Surya, K. Saptaji et al.' },
+      { label: 'Simulation Tool', value: 'Siemens NX CAD & Linear Static FEA' },
+    ],
+    sections: [
+      {
+        id: 'prop-motivation',
+        title: 'Problem Formulation & Cantilever Blade Parameters',
+        paragraphs: [
+          'Commercial UAV manufacturing relies heavily on imported carbon-fiber composites that are costly and difficult to recycle. Modeling each propeller blade as a rectangular cantilever beam (second moment of area I = bh³/12, mass m = ρhbL) subjected to a distributed triangular aerodynamic thrust load yields δ_max = 11FL⁴ / (120EI).',
+          'Isolating material terms under the Ashby Function–Geometry–Material (FGM) methodology defines three competing performance indices: mass efficiency M₁ = E^(1/3)/ρ, absolute bending stiffness M₂ = E^(1/3), and cost-normalized stiffness efficiency M₃ = E^(1/3)/(C_v,R·ρ) (slide table reported as E^(1/3)/C_v,R × 10⁻³).',
+        ],
+        table: {
+          title: 'Table 1 · Blade Design Constraints & Target Metrics (ICETSD 2026)',
+          columns: ['Quantity', 'Design Value', 'Modeling Role'],
+          rows: [
+            ['Blade span (L)', '0.08 m (80 mm)', 'Cantilever beam length'],
+            ['Chord width (b)', '0.015 m (15 mm)', 'CAD profile 14.8 mm nominal'],
+            ['Target blade height (h)', '0.0005 m (0.5 mm)', 'Minimum airfoil root thickness'],
+            ['Max tip deflection (δ_max)', '0.01 m (10 mm)', 'Bending stiffness constraint'],
+            ['Target blade mass (m)', '0.005 kg (5 g / blade)', 'Lightweight rotor budget'],
+            ['Target price per blade', '$0.20 USD', 'Localized manufacturing target'],
+            ['Distributed load (F_stiff)', '15 × 0.08 × ½ N', 'Triangular thrust approximation'],
+          ],
+          caption:
+            'Source: INTI _Propeller_Design_Draft_Working_2026 .docx (Table 1) and CONFERENCE PPT (Slide 7).',
+        },
+        figures: [
+          {
+            src: './media/fme-prop-cad.webp',
+            alt: 'Dimensioned CAD drawing of mass-optimized propeller blade measuring 80 mm span, 14.8 mm chord, and 0.5 mm thickness.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Dimensioned CAD profile of the proposed mass-optimized propeller blade (span 80 mm, chord 14.8 mm, thickness 0.5 mm, leading/trailing radii R70, R55.2, R36.3).',
+          },
+          {
+            src: './media/fme-prop-ashby.webp',
+            alt: 'Ashby charts comparing Youngs modulus vs density and Youngs modulus vs relative cost per unit volume.',
+            figLabel: 'Fig. 2',
+            caption:
+              'Ashby material screening plots of Young’s modulus E against (a) density ρ and (b) relative cost per unit volume C_v,R.',
+          },
+        ],
+      },
+      {
+        id: 'prop-ashby',
+        title: 'Multi-Index Ashby Ranking & Performance Landscape',
+        paragraphs: [
+          'Eight candidate materials spanning synthetic fiber composites, engineering polymers, and bio-based laminates were screened above the derived index bounds and mapped onto an interpolated performance landscape balancing M₁, M₂, and M₃.',
+        ],
+        table: {
+          title: 'Table 2 · Verified Ashby Material Index Ranges (CONFERENCE PPT, Slide 11)',
+          columns: ['Material', 'M₁ Range (×10⁻³)', 'M₂ Range', 'M₃ Range (×10⁻³)'],
+          rows: [
+            ['Wood', '3.21 – 4.59', '2.08 – 2.38', '1.3 – 2.1'],
+            ['Bamboo', '2.71 – 4.04', '2.15 – 2.71', '1.5 – 2.5'],
+            ['CFRP', '2.37 – 3.15', '4.12 – 5.24', '0.03 – 0.05'],
+            ['GFRP', '1.77 – 2.22', '3.33 – 3.68', '0.3 – 0.7'],
+            ['Polyester', '1.08 – 1.39', '1.26 – 1.59', '0.5 – 0.7'],
+            ['Polyamide (PA)', '0.94 – 1.34', '1.00 – 1.44', '0.38 – 0.45'],
+            ['BFRP', '1.75 – 2.12', '4.53 – 4.79', '0.20 – 0.23'],
+            ['BEL (Bamboo/Epoxy)', '1.15 – 2.12', '2.26 – 2.36', '0.92 – 1.02'],
+          ],
+          caption:
+            'Verbatim values from Slide 11 of CONFERENCE PPT_Optimization for Lightweight UAV Propeller Design to Mitigate.pptx.',
+        },
+        figures: [
+          {
+            src: './media/fme-prop-surface.webp',
+            alt: 'Interpolated material performance landscape plotting M1 ratio vs M2 ratio with M3 heatmap.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Interpolated material performance landscape showing M₁ ratio (y-axis), M₂ ratio (x-axis), and M₃ cost-efficiency heatmap (blue = higher efficiency).',
+          },
+        ],
+      },
+      {
+        id: 'prop-fea',
+        title: 'Siemens NX Finite Element Bending Validation',
+        paragraphs: [
+          'The 80 mm propeller geometry was imported into Siemens NX for linear static finite element analysis under thrust bending load across all eight screened candidates. Only three fiber-reinforced composites satisfied the 10 mm maximum tip deflection limit: CFRP (2.348 mm), BFRP (3.403 mm), and GFRP (9.329 mm).',
+          'Bio-based Bamboo (14.52 mm) and Bamboo/Epoxy Laminated BEL (24.82 mm) approached the deflection envelope with substantially lower cost and environmental footprint, whereas unreinforced polymers (PA: 409.27 mm; Polyester: 1.641 × 10⁵ mm linear estimate) and raw Wood (2.836 × 10⁴ mm linear estimate) exceeded small-deflection stiffness limits.',
+        ],
+        table: {
+          title: 'Table 3 · Siemens NX FEA Max Tip Deflection Results (Fig. 4 Color Bars)',
+          columns: ['Candidate Material', 'Max Tip Deflection (mm)', '10 mm Constraint'],
+          rows: [
+            ['CFRP', '2.348 mm', 'Pass (benchmark)'],
+            ['BFRP (Basalt Fiber)', '3.403 mm', 'Pass (+1.06 mm vs. CFRP)'],
+            ['GFRP (Glass Fiber)', '9.329 mm', 'Pass (marginal)'],
+            ['Bamboo', '14.52 mm', 'Near limit (requires thickening)'],
+            ['BEL (Bamboo/Epoxy)', '24.82 mm', 'Requires layup/thickness tuning'],
+            ['Polyamide (PA)', '409.27 mm', 'Fail (excessive compliance)'],
+            ['Wood (linear estimate)', '2.836 × 10⁴ mm', 'Fail (exceeds linear regime)'],
+            ['Polyester (linear estimate)', '1.641 × 10⁵ mm', 'Fail (exceeds linear regime)'],
+          ],
+          caption:
+            'Maximum displacements read directly from the 8-panel Siemens NX contour legends (Fig. 4).',
+        },
+        figures: [
+          {
+            src: './media/fme-prop-fea.webp',
+            alt: 'Siemens NX finite element deflection contours for all eight candidate UAV propeller materials.',
+            figLabel: 'Fig. 4',
+            caption:
+              'Siemens NX linear static FEA tip deflection contours (mm) across (a) Polyester, (b) CFRP, (c) Bamboo, (d) Wood, (e) Polyamide, (f) GFRP, (g) BEL, and (h) BFRP.',
+          },
+        ],
+      },
+      {
+        id: 'prop-sustainability',
+        title: 'Sustainability Trade-Offs & Recommended Materials',
+        paragraphs: [
+          'Combining mechanical ranking with literature-based lifecycle considerations identifies a clear hierarchy: CFRP delivers the highest stiffness and lowest deflection (2.348 mm) but carries high cost, brittle impact failure, and limited recyclability.',
+          'Basalt Fiber Reinforced Polymer (BFRP) provides nearly comparable stiffness (3.403 mm) with non-toxic, non-combustible, moisture-resistant, and biodegradable properties at lower cost. For ultra-low-cost localized production, treated Bamboo/Epoxy Laminated (BEL) composites offer strong availability and workability provided moisture barriers are applied.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Christian Abhipraya Keintjem, Catherine Kusuma Surya*, Vanya Evangeline Serene Panggabean, Kushendarsyah Saptaji, Yuli Panca Asamara (INTI International University), and Tedi Kurniawan (Community College Qatar). Funded by the Internal Grant, Center for Research and Community Services (CRCS), Sampoerna University.',
+  },
+
+  {
     slug: 'lammps-cnt-fracture',
     category: 'Simulations',
     title:
@@ -1522,6 +1681,26 @@ export const PUBLICATIONS: PublicationItem[] = [
   note    = {Submitted 15 December 2026; under review}
 }`,
     apa: 'Keintjem, C. A., Saptaji, K., Irsan, M. J. A., Wu, Y., & Darma, P. N. (2026). Interfacial optimization of sustainable aqueous rice husk activated carbon supercapacitors [Manuscript submitted for publication, December 15, 2026]. Journal of Applied Electrochemistry.',
+  },
+  {
+    id: 'pub-uav-propeller-2026',
+    type: 'Conference / Journal Manuscript',
+    status: 'Working Submission · 2026',
+    title:
+      'Optimizing Lightweight Propeller Design to Mitigate Thrust Bending Force Based on Ashby Selection Method, Finite Element Analysis, and Sustainability Considerations',
+    authors:
+      'C. A. Keintjem, C. K. Surya*, V. E. S. Panggabean, K. Saptaji, Y. P. Asamara, and T. Kurniawan',
+    venue: 'ICETSD 2026 / INTI Journal Manuscript (CRCS Internal Grant)',
+    year: '2026',
+    summary:
+      'Couples Ashby multi-index material screening (M₁, M₂, M₃) with Siemens NX linear static FEA on an 80 mm UAV blade, validating BFRP (3.40 mm) and BEL alongside CFRP (2.35 mm) for sustainable localized drone manufacturing.',
+    bibtex: `@misc{keintjem2026propeller,
+  author = {Keintjem, Christian Abhipraya and Surya, Catherine Kusuma and Panggabean, Vanya Evangeline Serene and Saptaji, Kushendarsyah and Asamara, Yuli Panca and Kurniawan, Tedi},
+  title  = {Optimizing Lightweight Propeller Design to Mitigate Thrust Bending Force Based on Ashby Selection Method, Finite Element Analysis, and Sustainability Considerations},
+  year   = {2026},
+  note   = {ICETSD 2026 / INTI Journal working manuscript; Sampoerna University CRCS Internal Grant}
+}`,
+    apa: 'Keintjem, C. A., Surya, C. K., Panggabean, V. E. S., Saptaji, K., Asamara, Y. P., & Kurniawan, T. (2026). Optimizing lightweight propeller design to mitigate thrust bending force based on Ashby selection method, finite element analysis, and sustainability considerations [Conference/journal manuscript]. ICETSD 2026 / INTI Journal.',
   },
   {
     id: 'iceast-2025',

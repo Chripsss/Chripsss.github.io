@@ -1,6 +1,6 @@
 {
   "generated_by": "media-curator",
-  "total_files": 63,
+  "total_files": 67,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
@@ -577,6 +577,42 @@
       "bytes": 6256,
       "source": "Personal Research/3D CAD Dump/dragonslayer_dwg1.prt",
       "caption": "Siemens NX multi-view orthographic engineering drawing sheet."
+    },
+    {
+      "filename": "fme-prop-fea.webp",
+      "type": "image",
+      "width": 1506,
+      "height": 1134,
+      "bytes": 165724,
+      "source": "Personal Research/FME Paper/INTI _Propeller_Design_Draft_Working_2026 .docx (Fig. 4)",
+      "caption": "Siemens NX FEA deflection contours for 8 candidate UAV propeller materials."
+    },
+    {
+      "filename": "fme-prop-ashby.webp",
+      "type": "image",
+      "width": 1282,
+      "height": 515,
+      "bytes": 109706,
+      "source": "Personal Research/FME Paper/INTI _Propeller_Design_Draft_Working_2026 .docx (Fig. 1)",
+      "caption": "Ashby selection charts: Young's modulus vs. density and relative cost per unit volume."
+    },
+    {
+      "filename": "fme-prop-cad.webp",
+      "type": "image",
+      "width": 442,
+      "height": 364,
+      "bytes": 4258,
+      "source": "Personal Research/FME Paper/INTI _Propeller_Design_Draft_Working_2026 .docx (Fig. 2)",
+      "caption": "Dimensioned CAD profile of mass-optimized propeller blade (80 x 14.8 x 0.5 mm)."
+    },
+    {
+      "filename": "fme-prop-surface.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1031,
+      "bytes": 96184,
+      "source": "Personal Research/FME Paper/INTI _Propeller_Design_Draft_Working_2026 .docx (Fig. 3)",
+      "caption": "Interpolated material performance landscape across M1, M2, and M3 Ashby indices."
     }
   ]
 }
