@@ -12,6 +12,7 @@ import {
   HotPressAbstractViewer,
   MagnetronSputterViewer,
   RhacEisChart,
+  ThermotalkersAssemblyViewer,
   TtoTransportChart,
 } from '../components/interactive';
 import { FLAGSHIP_PROJECTS, PROFILE_INFO } from '../data/portfolioData';
@@ -97,6 +98,8 @@ function renderWidget(widgetId: InteractiveWidgetId): React.ReactNode {
       return <MagnetronSputterViewer />;
     case 'hot-press-abstract':
       return <HotPressAbstractViewer />;
+    case 'thermotalkers-assembly':
+      return <ThermotalkersAssemblyViewer />;
     case 'rhac-eis':
       return <RhacEisChart />;
     case 'cnt-stress-strain':

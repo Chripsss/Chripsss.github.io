@@ -162,14 +162,14 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-thermotalkers',
     tabLabel: 'Thermotalkers',
-    kicker: 'YSEALI Seeds for the Future · Assistive Hardware',
+    kicker: 'YSEALI Seeds for the Future · Onshape 3D CAD',
     title: 'Thermotalkers: Offline Indonesian Talking Lab Thermometer',
     summary:
       'Open-hardware Arduino Nano & Talkie LPC speech thermometer enabling blind and low-vision students to conduct chemistry labs independently — 90+ devices donated across Indonesia & Malaysia.',
-    metric: '90+ Units · $5,000 YSEALI · Offline LPC',
-    mediaType: 'video',
-    mediaSrc: './media/thermotalkers-demo.mp4',
-    posterSrc: './media/thermotalkers-demo-poster.webp',
+    metric: 'Assembly V4 · 90+ Units · $5,000 YSEALI',
+    mediaType: '3d',
+    widgetId: 'thermotalkers-assembly',
+    mediaSrc: './media/thermotalkers-demo-poster.webp',
     routeSlug: 'thermotalkers',
     ctaLabel: 'Explore Thermotalkers',
   },
@@ -1427,6 +1427,10 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         label: 'GitHub: Chripsss/Thermotalkers',
         href: 'https://github.com/Chripsss/Thermotalkers',
       },
+      {
+        label: 'Live Onshape Assembly V4',
+        href: 'https://cad.onshape.com/documents/8980ee64fae7dcde96c3e1ee/w/b0fc9457772dae52b31b9e12/e/db6b0db92af0a8c1e0c79672',
+      },
     ],
     sections: [
       {
@@ -1436,6 +1440,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
           'Standard glass and LCD laboratory thermometers exclude blind and low-vision students from tracking exothermic and endothermic reactions independently. Thermotalkers replaces expensive imported talking instruments with a reproducible, offline, battery-powered Indonesian audio thermometer built from commodity components and open-source firmware.',
           'The hardware chain pairs an NTC 10 kΩ (β = 3950) thermistor probe and 10 kΩ fixed-resistor voltage divider on an Arduino Nano V3.0 analog input (A0) with on-device Talkie Linear Predictive Coding (LPC) speech output routed through an SJ1-355 3.5 mm TRS audio jack — zero internet connection or cloud TTS dependencies required. An SPDT toggle switch controls 9V battery power across a half-size solderless breadboard prototype layout before enclosure assembly.',
         ],
+        widget: 'thermotalkers-assembly',
         figures: [
           {
             src: './media/thermotalkers-demo.mp4',
@@ -1570,7 +1575,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     subtitle:
       'Embedded robotics and multi-station sensor architecture developed at the Sampoerna University Cyber Physical Systems Lab — spanning Gazebo/EKF rover localization (Chripsss/rover_ws) and ESP32 RFID/HTTP sports telemetry (Chripsss/SportHub).',
     cardSummary:
-      'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, and 30 Hz EKF sensor fusion alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
+      'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, 30 Hz EKF fusion, and RPLIDAR A1M8 / SLAM Toolbox mapping alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
     coverSrc: './media/schematic-rover-iot.svg',
     coverAlt:
       'System architecture diagram of the ROS 2 Jazzy 30 Hz EKF rover localization stack (Chripsss/rover_ws) and SportHub ESP32/PHP/MySQL wireless telemetry suite.',
@@ -1599,7 +1604,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     metadata: [
       { label: 'Laboratory', value: 'Sampoerna University CPS Lab' },
       { label: 'Timeline', value: 'June 2025 – April 2026' },
-      { label: 'Stack', value: 'ROS 2 Jazzy · Linux · C++ · ESP32 · PHP/SQL' },
+      { label: 'Stack', value: 'ROS 2 Jazzy · RPLIDAR A1M8 · SLAM Toolbox · RViz2 · ESP32' },
       { label: 'Repositories', value: 'Chripsss/rover_ws & Chripsss/SportHub' },
     ],
     links: [
@@ -1634,6 +1639,30 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
           caption:
             'Note: the rover_ws GitHub repo also commits colcon build/install/log artifacts; authored source lives in these six src/ packages.',
         },
+      },
+      {
+        id: 'ros2-lidar-slam',
+        title: '2D LiDAR Perception, TF Chain & SLAM Toolbox (RPLIDAR A1M8)',
+        paragraphs: [
+          'Documented hardware bring-up integrated a SLAMTEC RPLIDAR A1M8 360° laser scanner over /dev/ttyUSB0 (115200 baud) on Ubuntu 24.04 / ROS 2 Jazzy. Initial USB-serial diagnostics resolved Linux brltty driver contention and verified live streaming (theta, Dist, Q) samples via rplidar_sdk (ultra_simple) prior to ROS 2 driver handoff.',
+          'Launching rplidar_ros (rplidar_a1_launch.py, use_scan_mode:=false) or sllidar_ros2 (view_sllidar_a3_launch.py) aggregates sequential angular rays into 360° sensor_msgs/LaserScan frames on /scan, visualized in RViz2 at 30 Hz. Establishing the canonical map → odom → base_link → laser transform chain enables Iterative Closest Point (ICP) scan matching and real-time occupancy-grid mapping with ros-jazzy-slam-toolbox (async_slam_toolbox_node), exported as my_map.yaml / my_map.pgm via nav2_map_server map_saver_cli.',
+        ],
+        figures: [
+          {
+            src: './media/ros2-rviz-lidar-scan.webp',
+            alt: 'Live RViz2 window showing 360-degree RPLIDAR A1M8 /scan point cloud outlining room walls at 30 Hz.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Live RViz2 visualization of /scan (sensor_msgs/LaserScan, intensity-colored points at 30 fps) capturing indoor wall geometry with the RPLIDAR A1M8 on ROS 2 Jazzy.',
+          },
+          {
+            src: './media/ros2-rplidar-a1m8.webp',
+            alt: 'SLAMTEC RPLIDAR A1M8-R6 360-degree laser scanner development kit with USB serial adapter.',
+            figLabel: 'Fig. 2',
+            caption:
+              'SLAMTEC RPLIDAR A1M8-R6 360° laser scanner development kit and USB-to-serial interface board used for 2D LiDAR perception and SLAM mapping.',
+          },
+        ],
       },
       {
         id: 'sporthub-telemetry',
@@ -1946,8 +1975,6 @@ export const CAD_ASSEMBLIES: CadAssemblyItem[] = [
       { label: 'Magnetic Pack', value: 'Balanced NdFeB N-core + S-ring + soft-iron yoke' },
       { label: 'Primary CAD Tools', value: 'SolidWorks · Siemens NX · Fusion 360' },
     ],
-    dropInNote:
-      'Interactive cutaway WebGL preview of the ongoing cathode architecture; native .glb exports can be mounted directly via modelUrl inside Portfolio/public/models/.',
   },
 ];
 

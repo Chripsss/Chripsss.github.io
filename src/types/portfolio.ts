@@ -9,6 +9,7 @@ export type InteractiveWidgetId =
   | 'anatase-crystal'
   | 'magnetron-sputterer'
   | 'hot-press-abstract'
+  | 'thermotalkers-assembly'
   | 'rhac-eis'
   | 'cnt-stress-strain'
   | 'cnt-atomistic'

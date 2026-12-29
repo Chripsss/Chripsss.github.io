@@ -4,6 +4,7 @@ import { ArrowDownRight, ArrowRight, Check, Copy, Github, Linkedin } from 'lucid
 import type { HeroSlide, ProfileInfo } from '../types/portfolio';
 import { MagnetronSputterViewer } from './interactive/MagnetronSputterViewer';
 import { HotPressAbstractViewer } from './interactive/HotPressAbstractViewer';
+import { ThermotalkersAssemblyViewer } from './interactive/ThermotalkersAssemblyViewer';
 
 export interface HeroProps {
   profile: ProfileInfo;
@@ -231,6 +232,9 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                     ) : activeSlide.mediaType === '3d' &&
                       activeSlide.widgetId === 'hot-press-abstract' ? (
                       <HotPressAbstractViewer compact interactive />
+                    ) : activeSlide.mediaType === '3d' &&
+                      activeSlide.widgetId === 'thermotalkers-assembly' ? (
+                      <ThermotalkersAssemblyViewer compact interactive />
                     ) : activeSlide.mediaType === 'video' ? (
                       isDarkHeroVideo(activeSlide.mediaSrc) ? (
                         <div

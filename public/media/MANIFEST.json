@@ -1,6 +1,6 @@
 {
   "generated_by": "media-curator + media-processor",
-  "total_files": 93,
+  "total_files": 95,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
@@ -849,6 +849,24 @@
       "bytes": 10146,
       "source": "Personal Research/Thermotalkers/YSEALI Completion Certificate.pdf (top-right seal & flag)",
       "caption": "U.S. Mission to ASEAN flag and seal badge."
+    },
+    {
+      "filename": "ros2-rviz-lidar-scan.webp",
+      "type": "image",
+      "width": 1377,
+      "height": 961,
+      "bytes": 90666,
+      "source": "Personal Research/ROS2/ROS2 Odometry & Localization Documentation.docx",
+      "caption": "Live RViz2 360-degree RPLIDAR A1M8 /scan point cloud map of room geometry on ROS 2 Jazzy."
+    },
+    {
+      "filename": "ros2-rplidar-a1m8.webp",
+      "type": "image",
+      "width": 851,
+      "height": 767,
+      "bytes": 29752,
+      "source": "Personal Research/ROS2/ROS2 Odometry & Localization Documentation.docx",
+      "caption": "SLAMTEC RPLIDAR A1M8-R6 360-degree laser scanner development kit (USB serial interface)."
     }
   ]
 }

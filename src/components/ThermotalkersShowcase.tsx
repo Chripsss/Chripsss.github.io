@@ -246,10 +246,10 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
             ))}
           </ul>
 
-          {/* Compact Vertical Demo Video Preview */}
-          <div className="mt-auto pt-5">
-            <div className="flex flex-col sm:flex-row items-stretch overflow-hidden rounded-sm border border-journal-rule bg-journal-obsidian">
-              <div className="relative flex w-full shrink-0 items-center justify-center bg-journal-obsidian sm:w-[155px] aspect-[9/12] sm:aspect-[9/14]">
+          {/* Balanced Visual Stack: Demo Loop + Workshop Certificate Strip */}
+          <div className="mt-5 flex flex-1 flex-col gap-3">
+            <div className="flex flex-1 flex-col sm:flex-row items-stretch overflow-hidden rounded-sm border border-journal-rule bg-journal-obsidian">
+              <div className="relative flex w-full shrink-0 items-center justify-center bg-journal-obsidian sm:w-[190px] aspect-[9/12] sm:aspect-auto">
                 <video
                   src={data.demoVideoSrc}
                   poster={data.demoPosterSrc}
@@ -265,15 +265,15 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
                   Demo
                 </span>
               </div>
-              <div className="flex flex-1 flex-col justify-between bg-journal-paper/95 p-4 text-left border-t sm:border-l sm:border-t-0 border-journal-rule">
+              <div className="flex flex-1 flex-col justify-between bg-journal-paper/95 p-4 sm:p-5 text-left border-t sm:border-l sm:border-t-0 border-journal-rule">
                 <div>
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-plasma-700">
                     Field Demonstration Loop
                   </span>
-                  <p className="mt-1.5 font-serif text-[1.02rem] font-medium leading-snug text-journal-ink">
+                  <p className="mt-1.5 font-serif text-[1.08rem] font-medium leading-snug text-journal-ink">
                     Offline Indonesian Speech Readout in Action
                   </p>
-                  <p className="mt-1.5 text-[12px] leading-[1.55] text-journal-body">
+                  <p className="mt-2 text-[12.5px] leading-[1.6] text-journal-body">
                     Compact clip showing real-time thermistor temperature readout via Talkie LPC
                     synthesis through standard 3.5 mm headphones — zero internet required.
                   </p>
@@ -288,6 +288,26 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
                     aria-hidden="true"
                   />
                 </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-3.5 overflow-hidden rounded-sm border border-journal-rule bg-journal-paper/75 p-2.5">
+              <img
+                src="./media/thermotalkers-yseali-cert.webp"
+                alt="YSEALI Seeds for the Future 2025 Completion Certificate"
+                loading="lazy"
+                className="h-16 w-24 shrink-0 rounded-sm border border-journal-rule object-cover bg-white"
+              />
+              <div className="min-w-0">
+                <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-plasma-700">
+                  SLB-A Pembina Jakarta · 3 Oct 2025
+                </span>
+                <p className="mt-0.5 text-[12px] font-medium leading-snug text-journal-ink">
+                  YSEALI Seeds for the Future 2025 Completion Certificate
+                </p>
+                <p className="mt-0.5 text-[11px] text-journal-muted leading-snug">
+                  Signed by U.S. Mission to ASEAN &amp; Biji-biji Initiative · Exothermic KOH &amp; Endothermic HNO₃ Labs
+                </p>
               </div>
             </div>
           </div>
