@@ -18,19 +18,19 @@ const MODEL_PATH = './models/thermotalkers-assembly-v4.glb?v=2';
 // Exploded-view offset vectors (in normalized Three.js Y-up units; 1 unit ≈ 42 mm)
 const EXPLODE_OFFSETS: Record<string, THREE.Vector3> = {
   casing: new THREE.Vector3(0, -0.78, 0),
-  breadboard: new THREE.Vector3(0, 0.08, 0),
-  arduino_nano: new THREE.Vector3(0, 0.62, 0),
-  lid: new THREE.Vector3(0, 0.88, 0),
-  battery_holder: new THREE.Vector3(0, 1.38, 0),
-  battery_9v: new THREE.Vector3(0, 2.02, 0),
-  probe_sensor: new THREE.Vector3(-0.92, -0.78, 0),
-  audio_jack: new THREE.Vector3(0.88, -0.78, 0),
-  led: new THREE.Vector3(0.82, -0.68, 0),
-  toggle_switch: new THREE.Vector3(0, -0.78, 0.88),
+  breadboard: new THREE.Vector3(0, 0.02, 0),
+  arduino_nano: new THREE.Vector3(0, 0.50, 0),
+  lid: new THREE.Vector3(0, 0.78, 0),
+  battery_holder: new THREE.Vector3(0, 1.20, 0),
+  battery_9v: new THREE.Vector3(0, 1.72, 0),
+  probe_sensor: new THREE.Vector3(-0.62, -0.78, 0),
+  audio_jack: new THREE.Vector3(0.76, -0.78, 0),
+  led: new THREE.Vector3(0.72, -0.68, 0),
+  toggle_switch: new THREE.Vector3(0, -0.78, 0.74),
 };
 
-const DEFAULT_CAM_POS = new THREE.Vector3(4.95, 3.15, 5.85);
-const DEFAULT_TARGET = new THREE.Vector3(-0.25, 0.55, 0.05);
+const DEFAULT_CAM_POS = new THREE.Vector3(6.1, 3.65, 7.35);
+const DEFAULT_TARGET = new THREE.Vector3(-0.55, 0.62, 0.05);
 
 interface AnimatedNodeEntry {
   node: THREE.Object3D;
@@ -213,9 +213,10 @@ export const ThermotalkersAssemblyViewer: React.FC<ThermotalkersAssemblyViewerPr
         const cLed = explodedCenterOf('led');
         const cSwitch = explodedCenterOf('toggle_switch');
 
+        // Also update vertical guide height from actual battery_9v
         // Vertical stack centerline (x = 0, z = 0)
         if (cCasing && cBat) {
-          addGuideLine(new THREE.Vector3(0, cCasing.y + 0.1, 0), new THREE.Vector3(0, cBat.y - 0.15, 0));
+          addGuideLine(new THREE.Vector3(0, cCasing.y + 0.1, 0), new THREE.Vector3(0, cBat.y - 0.12, 0));
         }
         // Axial -X probe guide
         if (cProbe) {
