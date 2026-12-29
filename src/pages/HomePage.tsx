@@ -328,13 +328,13 @@ export default function HomePage() {
                   Simulations
                 </h2>
               </div>
-              <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
-                LAMMPS molecular dynamics trajectories (AIREBO, OPLS-AA, Stillinger–Weber) and 3D
+              <p className="max-w-[44ch] text-[13.5px] leading-relaxed text-ink-muted">
+                LAMMPS molecular dynamics (AIREBO, OPLS-AA, EAM Cu, Stillinger–Weber Si) and 3D
                 collective-dynamics models in MATLAB.
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
               {simulationFlagships.map((project, idx) => (
                 <FlagshipCard
                   key={project.slug}

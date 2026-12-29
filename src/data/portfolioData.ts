@@ -80,7 +80,7 @@ export const PROFILE_INFO: ProfileInfo = {
     {
       category: 'Simulation & Analysis',
       items: [
-        'LAMMPS Atomistic MD (AIREBO / OPLS-AA / SW)',
+        'LAMMPS Atomistic MD (AIREBO / OPLS-AA / EAM / SW)',
         'OVITO Visualization',
         'Kröger–Vink Defect Modeling',
         'SPICE / Monte Carlo Stability',
@@ -715,6 +715,172 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 
   {
+    slug: 'lammps-fcc-copper',
+    category: 'Simulations',
+    title: 'Cohesive Energy, Elastic Tensor & Uniaxial Mechanics of Bulk FCC Copper',
+    shortTitle: 'Bulk FCC Copper (EAM MD)',
+    subtitle:
+      'Embedded-atom-method (Cu_u3.eam) molecular dynamics characterization of defect-free 10×10×10 FCC copper (4,000 atoms): 0 K cohesive energy, six-direction Voigt elastic constants with Born stability checks, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
+    cardSummary:
+      'Full LAMMPS mechanical benchmark (with Raphael Antonio) yielding E_coh = −3.54 eV/atom, C₁₁/C₁₂/C₄₄ = 167.3 / 124.2 / 76.5 GPa (Zener A = 3.55), and 15.75 GPa ideal tensile peak vs. anharmonic compression stiffening.',
+    coverSrc: './media/md-cu-combined.webp',
+    coverAlt:
+      'Combined uniaxial-strain tensile and compressive stress-strain curve of bulk FCC copper simulated in LAMMPS.',
+    kpis: [
+      {
+        value: '−3.54 eV/atom',
+        label: 'Cohesive Energy (0 K)',
+        sublabel: 'E_total = −14,160.0 eV · 4,000 atoms',
+      },
+      {
+        value: '167.3 GPa',
+        label: 'Elastic C₁₁ (Born Stable)',
+        sublabel: 'C₁₂ = 124.2 · C₄₄ = 76.5 GPa',
+      },
+      {
+        value: '15.75 GPa',
+        label: 'Ideal Tensile Peak',
+        sublabel: 'At ε = 19.1% (300 K, [001])',
+      },
+      {
+        value: '3.55',
+        label: 'Zener Anisotropy A',
+        sublabel: 'E_H = 124.7 · E_[100] = 61.4 GPa',
+      },
+    ],
+    metadata: [
+      { label: 'Potential & Solver', value: 'LAMMPS · Cu_u3.eam (Foiles–Baskes–Daw)' },
+      { label: 'Supercell', value: '10×10×10 FCC (4,000 atoms · a₀ = 3.615 Å)' },
+      { label: 'Co-Author', value: 'Christian A. Keintjem & Raphael Antonio' },
+      { label: 'Institution', value: 'Sampoerna University (FME Final Project)' },
+    ],
+    sections: [
+      {
+        id: 'cu-cohesive',
+        title: 'System Construction & Cohesive Energy Verification',
+        paragraphs: [
+          'A defect-free 10×10×10 single-crystal FCC copper supercell (4,000 atoms, initial box 36.15 × 36.15 × 36.15 Å³, full periodic boundary conditions) was constructed in LAMMPS using the Foiles–Baskes–Daw embedded-atom-method (EAM) potential (Cu_u3.eam).',
+          'Conjugate-gradient energy minimization at 0 K converged in a single iteration owing to cubic lattice symmetry, producing a total potential energy of −14,160.00 eV (cohesive energy −3.540 eV/atom, close to the ~3.5 eV/atom experimental value) and residual hydrostatic pressure of −0.028 bar.',
+        ],
+        table: {
+          title: 'Verified Simulation Parameters & Cohesive Output',
+          columns: ['Property', 'Simulated Value', 'Reference / Context'],
+          rows: [
+            ['Lattice Parameter a₀ (0 K / 300 K)', '3.615 Å / 3.631 Å', '+0.45% thermal expansion at 300 K'],
+            ['Atom Count / Box', '4,000 atoms · 36.15³ Å³', 'Periodic boundaries (p p p)'],
+            ['Cohesive Energy E_coh', '−3.540 eV/atom', 'Experimental Cu ≈ −3.5 eV/atom'],
+            ['Minimization Pressure', '−0.028 bar', '1 CG iteration (force-balanced)'],
+            ['Loading Protocol', 'NVT 300 K · Δt = 5 fs', 'ε̇ = ±2.0 × 10⁸ s⁻¹ (uniaxial strain)'],
+          ],
+        },
+      },
+      {
+        id: 'cu-stress-strain',
+        title: 'Tension–Compression Asymmetry & Interactive Explorer',
+        paragraphs: [
+          'After NPT equilibration at 300 K and 0 bar (150,000 steps total), the crystal was loaded in uniaxial strain along [001] with transverse x and y box edges held fixed. In the small-strain regime both tension and compression probe the same harmonic lattice curvature (~146–162 GPa apparent longitudinal stiffness, close to C₁₁ = 167.3 GPa).',
+          'At large strain, interatomic anharmonicity drives dramatic asymmetry: tensile loading peaks at 15.75 GPa (19.1% strain) before collapsing to ~2.4 GPa alongside a +292 eV permanent potential-energy increase (~1.8 J/m² estimated surface energy), whereas short-range repulsion under compression stiffens stress to 1.6× tension at 10% strain, 2.2× at 15%, and −387.16 GPa at −50% strain (with a lateral stress symmetry break near −32% and a second structural rearrangement at −45.2%).',
+        ],
+        widget: 'fcc-copper-mechanics',
+        callout: {
+          label: 'Data Provenance Note',
+          text: 'The interactive curve plots verified LAMMPS .dat outputs bounded to [−50%, +50%] strain matching FCC_Cu_tension_compression.png. At −50.0% compression, the final point is −383.3 GPa in the deduplicated .dat sweep, −387.16 GPa in the written report prose, and −389.77 GPa in FCC_Cu_mechanical_summary.csv due to minor step-averaging/extension differences.',
+        },
+        figures: [
+          {
+            src: './media/md-cu-combined.webp',
+            alt: 'Combined uniaxial-strain tensile and compressive stress-strain plot of bulk FCC copper.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Combined uniaxial-strain tensile and compressive stress–strain response of bulk FCC copper (300 K, Cu_u3.eam).',
+          },
+          {
+            src: './media/md-cu-tensile.webp',
+            alt: 'Tensile stress-strain response of bulk FCC copper showing peak at 19.1% strain.',
+            figLabel: 'Fig. 2',
+            caption:
+              'Uniaxial-strain tensile response along [001] at 300 K showing nonlinear softening to 15.75 GPa peak stress and abrupt collapse.',
+          },
+        ],
+      },
+      {
+        id: 'cu-elastic',
+        title: 'Six-Direction Elastic Stiffness Constants & Born Stability',
+        paragraphs: [
+          'Anisotropic zero-pressure box relaxation reduced residual stress to the 10⁻⁹–10⁻¹⁰ bar level before applying eight small strains (±0.2%, ±0.4%, ±0.6%, ±0.8%) independently across all six Voigt components (xx, yy, zz, yz, xz, xy). Linear regression recovered exact cubic symmetry with off-axis stresses at ~10⁻¹¹ bar.',
+          'The computed constants — C₁₁ = 167.28 GPa, C₁₂ = 124.19 GPa, and C₄₄ = 76.45 GPa — agree closely with room-temperature experimental copper (168 / 121 / 75 GPa) and satisfy all three Born mechanical stability criteria (C₁₁ − C₁₂ = 43.09 GPa > 0, C₁₁ + 2C₁₂ = 415.65 GPa > 0, C₄₄ > 0). Positive Cauchy pressure (+47.73 GPa) confirms many-body metallic bonding, while Zener anisotropy A = 3.55 highlights why E_[100] = 61.4 GPa is less than half the isotropic Hill average (124.7 GPa).',
+        ],
+        table: {
+          title: 'Derived Voigt–Reuss–Hill & Directional Elastic Moduli',
+          columns: ['Elastic Property', 'Value', 'Physical Significance'],
+          rows: [
+            ['C₁₁ / C₁₂ / C₄₄', '167.3 / 124.2 / 76.5 GPa', 'Exp. Cu ≈ 168 / 121 / 75 GPa'],
+            ['Bulk Modulus B', '138.55 GPa', '(C₁₁ + 2C₁₂) / 3'],
+            ['Shear Modulus (V / R / H)', '54.49 / 37.86 / 46.17 GPa', 'Voigt / Reuss / Hill averages'],
+            ['Young’s Modulus E_H / E_[100]', '124.67 / 61.4 GPa', 'Strong directional anisotropy'],
+            ['Poisson Ratio ν_H / ν_[100]', '0.350 / 0.426', 'Ductile metallic response'],
+            ['Zener Anisotropy A', '3.55', '2C₄₄ / (C₁₁ − C₁₂)'],
+            ['Cauchy Pressure', '+47.73 GPa', 'C₁₂ − C₄₄ > 0 (EAM metallic bonding)'],
+          ],
+        },
+        figures: [
+          {
+            src: './media/md-cu-elastic.webp',
+            alt: 'Small-strain Voigt elastic stress-strain linear fits for bulk FCC copper.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Linear small-strain (±0.2% to ±0.8%) elastic stress–strain fits across all six Voigt directions yielding C₁₁, C₁₂, and C₄₄.',
+          },
+          {
+            src: './media/md-cu-compression.webp',
+            alt: 'Uniaxial-strain compressive stress-strain response of bulk FCC copper to -50% strain.',
+            figLabel: 'Fig. 4',
+            caption:
+              'Uniaxial-strain compressive stress–strain response to −50% engineering strain highlighting steep repulsive stiffening.',
+          },
+        ],
+      },
+      {
+        id: 'cu-ovito',
+        title: 'OVITO Atomic-Scale Deformation Snapshots',
+        paragraphs: [
+          'Saved LAMMPS trajectories were inspected in OVITO to visualize the lattice before and after extreme deformation. Under [001] tension, cohesive rupture opens a clean cleavage void across the periodic cross-section consistent with the abrupt energy release above 19.1% strain; under −50% compression, severe planar packing collapse reflects the extreme hydrostatic pressure (~365 GPa mean pressure).',
+        ],
+        figures: [
+          {
+            src: './media/md-cu-ovito-tensile.webp',
+            alt: 'OVITO atomic snapshots of FCC copper before and after tensile loading.',
+            figLabel: 'Fig. 5',
+            caption:
+              'OVITO atomic snapshots of bulk FCC copper (a, b) prior to loading and (c, d) following [001] tensile rupture.',
+          },
+          {
+            src: './media/md-cu-ovito-compression.webp',
+            alt: 'OVITO atomic snapshots of FCC copper before and after compression loading.',
+            figLabel: 'Fig. 6',
+            caption:
+              'OVITO atomic snapshots of bulk FCC copper (a) unloaded and (b) after −50% uniaxial-strain compression.',
+          },
+        ],
+      },
+      {
+        id: 'cu-limits',
+        title: 'Methodological Boundaries & Model Caveats',
+        paragraphs: [
+          'As documented in the final report, three constraints govern quantitative interpretation of high-strain MD outputs relative to macroscopic copper experiments:',
+        ],
+        bullets: [
+          'High strain rate (2 × 10⁸ s⁻¹): ~11 orders of magnitude faster than quasistatic lab testing (~10⁻³ s⁻¹), suppressing slow thermally activated dislocation relaxation.',
+          'Ideal defect-free periodic cell: No pre-existing dislocations, grain boundaries, or free surfaces are present, so 15.75 GPa represents an ideal cohesive peak rather than experimental yield strength.',
+          'Uniaxial-strain constraint & EAM range: Fixed lateral edges induce triaxial stress (σ_xx ≈ σ_yy ≈ 0.7σ_zz at 10% tension); beyond 20–30% compression, interatomic spacings fall outside the Cu_u3.eam equilibrium fitting domain, making extreme compressive stresses qualitative.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Completed as the Final Project for Fundamentals of Materials Engineering / Molecular Dynamics at Sampoerna University by Christian Abhipraya Keintjem and Raphael Antonio.',
+  },
+
+  {
     slug: 'diy-cv-potentiostat',
     category: 'Coding & Embedded',
     title: 'Custom STM32 Cyclic Voltammetry Potentiostat for Supercapacitor Diagnostics',
@@ -1052,19 +1218,27 @@ export const SIMULATION_MODALS: SecondaryProject[] = [
   {
     id: 'sw-silicon-md',
     category: 'Simulations',
-    title: 'Stillinger–Weber Silicon Condensed-Phase MD Trajectory',
+    title: 'Stillinger–Weber Silicon: Condensed-Phase MD & Elastic Constants',
     summary:
-      'Three-body Stillinger–Weber interatomic potential simulation of crystalline silicon in LAMMPS, exported across perspective, orthographic, and x–y plane projections plus looping movie playback.',
+      'Three-body Stillinger–Weber simulation of diamond-cubic silicon in LAMMPS — combining a 48-frame trajectory animation with a ±0.8% Voigt elastic scan yielding C₁₁ = 151 GPa, C₁₂ = 76 GPa, and C₄₄ = 56 GPa.',
     thumbnailSrc: './media/md-silicon-sw.mp4',
     thumbnailAlt: 'Stillinger-Weber silicon LAMMPS simulation animation.',
     thumbnailType: 'video',
     thumbnailPoster: './media/md-si-persp.webp',
-    tags: ['LAMMPS', 'Stillinger–Weber', 'Silicon', 'OVITO'],
+    tags: ['LAMMPS', 'Stillinger–Weber', 'Silicon', 'Elastic Constants'],
     paragraphs: [
-      'A companion condensed-phase molecular dynamics study modeling tetrahedral diamond-cubic silicon using the three-body Stillinger–Weber potential, which penalizes bond-angle distortion away from the ideal 109.47° sp³ angle.',
+      'A companion condensed-phase molecular dynamics study modeling tetrahedral diamond-cubic silicon using the three-body Stillinger–Weber potential (Si.sw), which penalizes bond-angle distortion away from the ideal 109.47° sp³ angle.',
       'Frames were exported across 48 steps in perspective, orthographic, and x–y plane views alongside a looping 960×540 H.264 trajectory video.',
+      'Extended with the six-direction small-strain elastic constants scan (matsci-tutorial9/elastic.lmp, ±0.2% to ±0.8% Voigt strains), recovering C₁₁ = 151 GPa (σ_xx vs ε_xx), C₁₂ = 76 GPa (σ_yy vs ε_xx), and C₄₄ = 56 GPa (σ_yz vs ε_yz).',
     ],
     figures: [
+      {
+        src: './media/md-si-elastic.webp',
+        alt: 'Stillinger-Weber silicon small-strain elastic stress-strain response yielding C11=151, C12=76, C44=56 GPa.',
+        figLabel: 'Fig. 1',
+        caption:
+          'Small-strain (±0.8%) elastic stress–strain scan for Stillinger–Weber silicon (elastic.lmp / scan.yaml): C₁₁ = 151 GPa, C₁₂ = 76 GPa, and C₄₄ = 56 GPa.',
+      },
       {
         src: './media/md-silicon-sw.mp4',
         alt: 'Stillinger-Weber silicon LAMMPS molecular dynamics trajectory animation.',
@@ -1077,19 +1251,19 @@ export const SIMULATION_MODALS: SecondaryProject[] = [
       {
         src: './media/md-si-persp.webp',
         alt: 'Perspective projection of Stillinger-Weber silicon simulation frame 24.',
-        figLabel: 'Fig. 1',
+        figLabel: 'Fig. 2',
         caption: 'Stillinger–Weber silicon simulation — perspective view (frame 24 of 48).',
       },
       {
         src: './media/md-si-ortho.webp',
         alt: 'Orthographic projection of Stillinger-Weber silicon simulation frame 24.',
-        figLabel: 'Fig. 2',
+        figLabel: 'Fig. 3',
         caption: 'Stillinger–Weber silicon simulation — orthographic view (frame 24 of 48).',
       },
       {
         src: './media/md-si-xy.webp',
         alt: 'x-y plane projection of Stillinger-Weber silicon simulation frame 24.',
-        figLabel: 'Fig. 3',
+        figLabel: 'Fig. 4',
         caption: 'Stillinger–Weber silicon simulation — x–y plane projection (frame 24 of 48).',
       },
     ],

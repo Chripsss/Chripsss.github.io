@@ -8,6 +8,7 @@ import {
   CadModelViewer,
   CntAtomisticViewer,
   CntStressStrainChart,
+  FccCopperChart,
   HotPressAbstractViewer,
   MagnetronSputterViewer,
   RhacEisChart,
@@ -102,6 +103,8 @@ function renderWidget(widgetId: InteractiveWidgetId): React.ReactNode {
       return <CntStressStrainChart />;
     case 'cnt-atomistic':
       return <CntAtomisticViewer />;
+    case 'fcc-copper-mechanics':
+      return <FccCopperChart />;
     case 'cad-sandbox':
       return <CadModelViewer />;
     default:

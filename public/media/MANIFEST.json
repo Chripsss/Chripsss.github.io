@@ -403,6 +403,69 @@
       "bytes": 38140,
       "source": "Personal Research/Technical Writing/Graphical_Abstract_920x300.jpg",
       "caption": "Manuscript graphical abstract summarizing 1 M HCl etching, RHAC/CMC hydraulic hot-pressing (200 \u00b0C heating element), and broadband Nyquist comparison."
+    },
+    {
+      "filename": "md-cu-combined.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1193,
+      "bytes": 50152,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/FCC_Cu_tension_compression.png",
+      "caption": "Combined uniaxial-strain tensile and compressive stress-strain response of bulk FCC copper (4,000 atoms, Cu_u3.eam, 300 K)."
+    },
+    {
+      "filename": "md-cu-tensile.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1058,
+      "bytes": 35206,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/02_Tensile_Test/copper_tensile_stress_strain_1.png",
+      "caption": "Uniaxial-strain tensile stress-strain curve of bulk FCC copper along [001] at 300 K (peak 15.75 GPa at 19.1% strain)."
+    },
+    {
+      "filename": "md-cu-elastic.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 990,
+      "bytes": 56884,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/03_Elastic_Constants/copper_elastic_stress_strain.png",
+      "caption": "Small-strain (\u00b10.2% to \u00b10.8%) elastic stress-strain fits across six Voigt directions yielding C11 = 167.3, C12 = 124.2, and C44 = 76.5 GPa."
+    },
+    {
+      "filename": "md-cu-compression.webp",
+      "type": "image",
+      "width": 800,
+      "height": 600,
+      "bytes": 21492,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/Figure_1.png",
+      "caption": "Uniaxial-strain compressive stress-strain response of bulk FCC copper to -50% engineering strain at 300 K."
+    },
+    {
+      "filename": "md-si-elastic.webp",
+      "type": "image",
+      "width": 1200,
+      "height": 600,
+      "bytes": 31726,
+      "source": "Personal Research/[Extra] Molecular dynamics/matsci-tutorial9/elastic-stress-strain.png",
+      "caption": "Stillinger-Weber silicon small-strain elastic constants scan (C11 = 151 GPa, C12 = 76 GPa, C44 = 56 GPa)."
+    },
+    {
+      "filename": "md-cu-ovito-tensile.webp",
+      "type": "image",
+      "width": 784,
+      "height": 898,
+      "bytes": 109060,
+      "source": "Final Project FME_Christian_Raphael.docx (Figure 2)",
+      "caption": "OVITO atomic snapshots of bulk FCC copper before and after [001] tensile loading (300 K, Cu_u3.eam)."
+    },
+    {
+      "filename": "md-cu-ovito-compression.webp",
+      "type": "image",
+      "width": 1158,
+      "height": 564,
+      "bytes": 85622,
+      "source": "Final Project FME_Christian_Raphael.docx (Figure 4)",
+      "caption": "OVITO atomic snapshots of bulk FCC copper before and after [001] compressive loading to -50% strain."
     }
   ]
 }

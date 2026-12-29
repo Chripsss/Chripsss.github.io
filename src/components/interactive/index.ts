@@ -7,6 +7,7 @@ import { AnataseCrystalViewer } from './AnataseCrystalViewer';
 import { MagnetronSputterViewer } from './MagnetronSputterViewer';
 import { HotPressAbstractViewer } from './HotPressAbstractViewer';
 import { CntAtomisticViewer } from './CntAtomisticViewer';
+import { FccCopperChart } from './FccCopperChart';
 import { CadModelViewer } from './CadModelViewer';
 
 export {
@@ -17,6 +18,7 @@ export {
   MagnetronSputterViewer,
   HotPressAbstractViewer,
   CntAtomisticViewer,
+  FccCopperChart,
   CadModelViewer,
 };
 
@@ -41,6 +43,8 @@ export const WidgetRenderer: React.FC<WidgetRendererProps> = ({ widgetId, classN
       return React.createElement(CntStressStrainChart, { className });
     case 'cnt-atomistic':
       return React.createElement(CntAtomisticViewer, { className });
+    case 'fcc-copper-mechanics':
+      return React.createElement(FccCopperChart);
     case 'cad-sandbox':
       return React.createElement(CadModelViewer, { className });
     default:

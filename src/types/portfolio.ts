@@ -12,6 +12,7 @@ export type InteractiveWidgetId =
   | 'rhac-eis'
   | 'cnt-stress-strain'
   | 'cnt-atomistic'
+  | 'fcc-copper-mechanics'
   | 'cad-sandbox';
 
 export interface HeroSlide {
