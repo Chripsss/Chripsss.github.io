@@ -133,9 +133,41 @@ export interface PublicationItem {
 
 export interface HonorItem {
   date: string;
+  badge?: string;
   title: string;
   org: string;
+  url?: string;
   detail: string;
+}
+
+export interface PartnerLogoItem {
+  name: string;
+  role: string;
+  logoSrc?: string;
+  monogram?: string;
+  url?: string;
+}
+
+export interface ThermotalkersShowcaseData {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  heroImageSrc: string;
+  heroImageAlt: string;
+  demoVideoSrc: string;
+  demoPosterSrc: string;
+  wiringImageSrc: string;
+  wiringImageAlt: string;
+  metrics: KpiMetric[];
+  sponsors: PartnerLogoItem[];
+  deviceTitle: string;
+  deviceSubtitle: string;
+  devicePoints: string[];
+  projectTitle: string;
+  projectSubtitle: string;
+  projectPoints: string[];
+  routeSlug: string;
+  ctaLabel: string;
 }
 
 export interface SkillGroup {
@@ -173,6 +205,7 @@ export interface CadGalleryItem {
   previewSrc: string;
   previewAlt: string;
   fileSizeKb: string;
+  detailModal?: SecondaryProject;
 }
 
 export interface CadHighlightItem {

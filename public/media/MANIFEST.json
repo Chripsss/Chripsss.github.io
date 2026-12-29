@@ -1,12 +1,14 @@
 {
-  "generated_by": "media-curator",
-  "total_files": 70,
+  "generated_by": "media-curator + media-processor",
+  "total_files": 93,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
     "md-cu-tensile.mp4": true,
     "md-cu-compression.mp4": true,
-    "md-cunw-zn5-tensile.mp4": true
+    "md-cunw-zn5-tensile.mp4": true,
+    "md-impeller-fea.mp4": true,
+    "thermotalkers-demo.mp4": true
   },
   "assets": [
     {
@@ -354,11 +356,11 @@
     {
       "filename": "christian-portrait.webp",
       "type": "image",
-      "width": 454,
-      "height": 584,
-      "bytes": 26790,
-      "source": "Identity Docs/Christian Keintjem Photo2.jpg",
-      "caption": "Portrait of Christian Abhipraya Keintjem."
+      "width": 1200,
+      "height": 1500,
+      "bytes": 65226,
+      "source": "Identity Docs/Christian Keitnejm Photo1.png (4:5 HD crop)",
+      "caption": "HD studio portrait of Christian Abhipraya Keintjem."
     },
     {
       "filename": "md-cnt-fracture.mp4",
@@ -475,36 +477,36 @@
       "type": "video",
       "width": 1280,
       "height": 720,
-      "bytes": 1036904,
-      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/FCC_Cu_tension_test.mov",
-      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper undergoing [001] uniaxial tensile cleavage at 300 K (51 frames, 5.1 s loop)."
+      "bytes": 1069875,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/02_Tensile_Test/FCC_Cu_tension_test.mov",
+      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper undergoing [001] uniaxial tensile cleavage at 300 K (white background, 5.1 s loop)."
     },
     {
       "filename": "md-cu-tensile-poster.webp",
       "type": "image",
       "width": 1280,
       "height": 720,
-      "bytes": 58454,
+      "bytes": 67114,
       "source": "Extracted frame (t=3.5s) from FCC_Cu_tension_test.mov",
-      "caption": "Poster frame of bulk FCC copper [001] tensile cleavage trajectory."
+      "caption": "Poster frame for md-cu-tensile.mp4."
     },
     {
       "filename": "md-cu-compression.mp4",
       "type": "video",
       "width": 1280,
       "height": 720,
-      "bytes": 949488,
+      "bytes": 970959,
       "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/FCC_Cu_compression_test.mov",
-      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper under uniaxial-strain compression to -50% at 300 K (76 frames, 7.6 s loop)."
+      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper under uniaxial-strain compression to -50% at 300 K (white background, 7.6 s loop)."
     },
     {
       "filename": "md-cu-compression-poster.webp",
       "type": "image",
       "width": 1280,
       "height": 720,
-      "bytes": 32962,
+      "bytes": 36342,
       "source": "Extracted frame (t=5.0s) from FCC_Cu_compression_test.mov",
-      "caption": "Poster frame of bulk FCC copper uniaxial-strain compression trajectory."
+      "caption": "Poster frame for md-cu-compression.mp4."
     },
     {
       "filename": "md-cunw-zn5-tensile.mp4",
@@ -513,16 +515,16 @@
       "height": 720,
       "bytes": 1318595,
       "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/06_CuNW_Tensile/CuNW_Zn5_tensile_test.mov",
-      "caption": "OVITO trajectory of 10,752-atom Cu-5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (101 frames, 10.1 s loop)."
+      "caption": "OVITO trajectory of 10,752-atom Cu-5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (black background, 10.1 s loop)."
     },
     {
       "filename": "md-cunw-zn5-poster.webp",
       "type": "image",
       "width": 1280,
       "height": 720,
-      "bytes": 43182,
+      "bytes": 47810,
       "source": "Extracted frame (t=4.5s) from CuNW_Zn5_tensile_test.mov",
-      "caption": "Poster frame of Cu-5.20 at.% Zn alloy nanowire tensile trajectory."
+      "caption": "Poster frame for md-cunw-zn5-tensile.mp4."
     },
     {
       "filename": "md-cunw-zn5-stress-strain.webp",
@@ -640,6 +642,213 @@
       "bytes": 68690,
       "source": "Personal Research/Electroplating/GenChem2FinalProject.mp4 (t=470s)",
       "caption": "Copper electroplating results and 5-day oxidation comparison on polished vs. unpolished PLA coupons."
+    },
+    {
+      "filename": "md-impeller-fea.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 778,
+      "bytes": 635124,
+      "source": "Personal Research/3D CAD Dump/FEM/impeller_FEA.gif",
+      "caption": "Simcenter Nastran SOL 101 linear static FEM animation of centrifugal impeller under 100 psi blade pressure (von Mises stress 0.16\u20132452.32 psi)."
+    },
+    {
+      "filename": "md-impeller-fea-poster.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 779,
+      "bytes": 81128,
+      "source": "Personal Research/3D CAD Dump/FEM/impeller_FEA.gif (Frame 20/20 max deflection)",
+      "caption": "Centrifugal impeller von Mises stress contour at peak deflection (Min 0.16 psi, Max 2452.32 psi)."
+    },
+    {
+      "filename": "cad-nx-impeller.webp",
+      "type": "image",
+      "width": 247,
+      "height": 185,
+      "bytes": 3412,
+      "source": "Personal Research/3D CAD Dump/FEM/Impeller_Impeller_Chris.prt",
+      "caption": "Siemens NX native preview of centrifugal impeller solid model."
+    },
+    {
+      "filename": "btms-cycle.webp",
+      "type": "image",
+      "width": 574,
+      "height": 606,
+      "bytes": 11236,
+      "source": "Personal Research/Thermodynamics/Thermodynamics Final Project Group 5.pdf (Page 2, Fig. 1)",
+      "caption": "Four-component indirect liquid cooling loop model (electric pump, trap, dynamic heat exchanger, cooling plate)."
+    },
+    {
+      "filename": "btms-nedc.webp",
+      "type": "image",
+      "width": 618,
+      "height": 770,
+      "bytes": 25416,
+      "source": "Personal Research/Thermodynamics/Thermodynamics Final Project Group 5.pdf (Page 4, Figs. 4.1 & 4.2)",
+      "caption": "NEDC vehicle speed profile (1180 s, 120 kph peak) and resulting EV battery heat generation rate."
+    },
+    {
+      "filename": "btms-cop-surface.webp",
+      "type": "image",
+      "width": 640,
+      "height": 414,
+      "bytes": 41780,
+      "source": "Personal Research/Thermodynamics/Thermodynamics Final Project Group 5.pdf (Page 5, Fig. 5.1)",
+      "caption": "3D COP performance surface plotted against outlet pressure P2 (bar) and battery heat load Qin (kW)."
+    },
+    {
+      "filename": "thermotalkers-demo.mp4",
+      "type": "video",
+      "width": 406,
+      "height": 720,
+      "bytes": 806505,
+      "source": "Personal Research/Thermotalkers/Thermo_ENG_1.mp4 (00:46.0\u201301:00.0, 14.0 s)",
+      "caption": "Live hardware demonstration of the Thermotalkers unit showing audio-jack connection and offline Indonesian speech readout."
+    },
+    {
+      "filename": "thermotalkers-demo-poster.webp",
+      "type": "image",
+      "width": 406,
+      "height": 720,
+      "bytes": 22464,
+      "source": "Extracted frame (t=50.0s source / t=4.0s clip) from Thermo_ENG_1.mp4",
+      "caption": "Poster frame of the Thermotalkers live product demonstration."
+    },
+    {
+      "filename": "thermotalkers-cirkit-wiring.webp",
+      "type": "image",
+      "width": 1242,
+      "height": 786,
+      "bytes": 60000,
+      "source": "Cirkit Designer schematic (uploaded)",
+      "caption": "Reproducible Cirkit Designer breadboard wiring schematic: Arduino Nano V3.0, NTC 10 kOhm thermistor, SJ1-355 audio jack, toggle switch, 10 kOhm resistors, and 9 V battery."
+    },
+    {
+      "filename": "thermotalkers-hero-3128.webp",
+      "type": "image",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 161580,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/IMG_3128.JPG",
+      "caption": "Thermotalkers Collaboration Workshop 2025 group showcase with participants and assembled talking thermometers."
+    },
+    {
+      "filename": "thermotalkers-workshop-1.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 933,
+      "bytes": 89824,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/IMG_2954.JPG",
+      "caption": "Christian leading the Thermotalkers STEM workshop briefing for visually impaired students and volunteers."
+    },
+    {
+      "filename": "thermotalkers-workshop-2.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 933,
+      "bytes": 82814,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/IMG_3046.JPG",
+      "caption": "Hands-on chemical reaction temperature measurement using the Thermotalkers probe and audio readout."
+    },
+    {
+      "filename": "thermotalkers-workshop-3.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 933,
+      "bytes": 90568,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/IMG_2939.JPG",
+      "caption": "Batch of freshly assembled blue 3D-printed Thermotalkers units prepared for donation."
+    },
+    {
+      "filename": "thermotalkers-workshop-4.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 2100,
+      "bytes": 169170,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/IMG_2859.JPG",
+      "caption": "Close-up of assembled Thermotalkers unit with thermistor probe, glassware, and printed manual."
+    },
+    {
+      "filename": "thermotalkers-rd-1.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 788,
+      "bytes": 153656,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/Thermotalkers R&D .jpg",
+      "caption": "Thermotalkers R&D batch assembly and quality check prior to community distribution."
+    },
+    {
+      "filename": "thermotalkers-rd-mfg.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 788,
+      "bytes": 96318,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/Thermotalkers R&D manufacturing.jpg",
+      "caption": "In-house 3D printing, soldering, and enclosure assembly bench for Thermotalkers units."
+    },
+    {
+      "filename": "thermotalkers-yseali-cert.webp",
+      "type": "image",
+      "width": 1400,
+      "height": 991,
+      "bytes": 167100,
+      "source": "Personal Research/Thermotalkers/YSEALI Completion Certificate.pdf",
+      "caption": "Official YSEALI Seeds for the Future 2025 Certificate of Completion signed by Joy M. Sakurai (U.S. Mission to ASEAN) and Nalindra Pelekai (Biji-biji Initiative)."
+    },
+    {
+      "filename": "logo-thermotalkers.webp",
+      "type": "image",
+      "width": 640,
+      "height": 331,
+      "bytes": 21890,
+      "source": "Personal Research/Thermotalkers/Thermotalkers/ThermotalkerPrimaryIcon.jpg",
+      "caption": "Official Thermotalkers waveform emblem and wordmark."
+    },
+    {
+      "filename": "logo-su.webp",
+      "type": "image",
+      "width": 640,
+      "height": 279,
+      "bytes": 19400,
+      "source": "Personal Research/Thermotalkers/Thermotalkers_Report_2025_EN.docx#word/media/image1.png",
+      "caption": "Official Sampoerna University logo."
+    },
+    {
+      "filename": "logo-yseali.webp",
+      "type": "image",
+      "width": 250,
+      "height": 99,
+      "bytes": 6346,
+      "source": "Personal Research/Thermotalkers/Thermo_ENG_1.mp4 (t=1.0s sponsor bar)",
+      "caption": "YSEALI Seeds for the Future logo."
+    },
+    {
+      "filename": "logo-bijibiji.webp",
+      "type": "image",
+      "width": 78,
+      "height": 94,
+      "bytes": 1594,
+      "source": "Personal Research/Thermotalkers/Thermo_ENG_1.mp4 (t=1.0s sponsor bar)",
+      "caption": "Biji-biji Initiative logo."
+    },
+    {
+      "filename": "logo-imeche.webp",
+      "type": "image",
+      "width": 170,
+      "height": 53,
+      "bytes": 3866,
+      "source": "Personal Research/Thermotalkers/Thermo_ENG_1.mp4 (t=1.0s sponsor bar)",
+      "caption": "Institution of Mechanical Engineers (IMechE) logo."
+    },
+    {
+      "filename": "logo-us-asean.webp",
+      "type": "image",
+      "width": 320,
+      "height": 116,
+      "bytes": 10146,
+      "source": "Personal Research/Thermotalkers/YSEALI Completion Certificate.pdf (top-right seal & flag)",
+      "caption": "U.S. Mission to ASEAN flag and seal badge."
     }
   ]
 }

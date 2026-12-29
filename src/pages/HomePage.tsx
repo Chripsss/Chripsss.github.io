@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Award, Box, FolderGit2, Play } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
+import { ThermotalkersShowcase } from '../components/ThermotalkersShowcase';
 import { PublicationsSection } from '../components/PublicationsSection';
 import { AboutFooter } from '../components/AboutFooter';
 import { SimulationModal } from '../components/SimulationModal';
@@ -23,6 +24,7 @@ import {
   PUBLICATIONS,
   RESEARCH_LAB_NOTE,
   SIMULATION_MODALS,
+  THERMOTALKERS_SHOWCASE,
 } from '../data/portfolioData';
 import type { FlagshipProject, SecondaryProject } from '../types/portfolio';
 
@@ -166,6 +168,9 @@ interface SimulationModalCardProps {
 
 function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCardProps) {
   const showVideo = isVideoAsset(project.thumbnailSrc, project.thumbnailType);
+  const darkMedia =
+    project.thumbnailSrc.toLowerCase().includes('md-cunw-zn5') ||
+    project.thumbnailSrc.toLowerCase().includes('thermotalkers-demo');
 
   return (
     <button
@@ -173,7 +178,11 @@ function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCa
       onClick={() => onSelect(project)}
       className="journal-card group flex flex-col overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-journal-rule bg-white">
+      <div
+        className={`relative aspect-[16/10] w-full overflow-hidden border-b border-journal-rule ${
+          darkMedia ? 'bg-black' : 'bg-white'
+        }`}
+      >
         {showVideo ? (
           <video
             src={project.thumbnailSrc}
@@ -182,14 +191,18 @@ function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCa
             loop
             muted
             playsInline
-            className="h-full w-full bg-white object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className={`h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+              darkMedia ? 'bg-black' : 'bg-white'
+            }`}
           />
         ) : (
           <img
             src={project.thumbnailSrc}
             alt={project.thumbnailAlt}
             loading="lazy"
-            className="h-full w-full bg-white object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className={`h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+              darkMedia ? 'bg-black' : 'bg-white p-2'
+            }`}
           />
         )}
 
@@ -308,7 +321,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
               {researchProjects.map((project, idx) => (
                 <FlagshipCard
                   key={project.slug}
@@ -337,7 +350,7 @@ export default function HomePage() {
               </div>
               <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
                 <span className="journal-kicker">
-                  General Chemistry II · Group 4 · 2026
+                  Electrochemistry &amp; Surface Engineering · Lab Study
                 </span>
                 <h3 className="mt-1.5 font-serif text-[1.28rem] font-medium leading-[1.24] text-ink-primary transition-colors group-hover:text-plasma-700">
                   {RESEARCH_LAB_NOTE.title}
@@ -385,7 +398,8 @@ export default function HomePage() {
               </div>
               <p className="max-w-[44ch] text-[13.5px] leading-relaxed text-ink-muted">
                 LAMMPS molecular dynamics (AIREBO, OPLS-AA, EAM Cu, Cu–Zn EAM/Alloy,
-                Stillinger–Weber Si) and 3D collective-dynamics models in MATLAB.
+                Stillinger–Weber Si), Simcenter Nastran FEM, and 3D collective-dynamics models in
+                MATLAB.
               </p>
             </div>
 
@@ -400,7 +414,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
               {SIMULATION_MODALS.map((sim, idx) => (
                 <SimulationModalCard
                   key={sim.id}
@@ -436,15 +450,21 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {codingProjects.map((project, idx) => (
-                <FlagshipCard
-                  key={project.slug}
-                  project={project}
-                  badgeText={`Code ${String(idx + 1).padStart(2, '0')}`}
-                  ctaLabel="Read Build Dossier"
-                />
-              ))}
+            <div className="mt-9">
+              <ThermotalkersShowcase data={THERMOTALKERS_SHOWCASE} />
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+              {codingProjects
+                .filter((p) => p.slug !== 'thermotalkers')
+                .map((project, idx) => (
+                  <FlagshipCard
+                    key={project.slug}
+                    project={project}
+                    badgeText={`Code ${String(idx + 1).padStart(2, '0')}`}
+                    ctaLabel="Read Build Dossier"
+                  />
+                ))}
             </div>
           </div>
         </section>
@@ -585,11 +605,11 @@ export default function HomePage() {
                   </h3>
                 </div>
                 <p className="font-mono text-[11px] text-ink-muted">
-                  5 embedded previews extracted directly from Siemens NX .prt files
+                  {CAD_GALLERY.length} native Siemens NX .prt previews
                 </p>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {CAD_GALLERY.map((item, idx) => (
                   <div
                     key={item.id}
@@ -619,6 +639,21 @@ export default function HomePage() {
                       <p className="mt-1.5 flex-1 text-[12.5px] leading-[1.58] text-ink-body">
                         {item.summary}
                       </p>
+                      {item.detailModal && (
+                        <div className="mt-3.5 border-t border-journal-rule/80 pt-3">
+                          <button
+                            type="button"
+                            onClick={() => setActiveSimModal(item.detailModal!)}
+                            className="group inline-flex items-center gap-1.5 font-sans text-[12.5px] font-semibold text-plasma-700 transition-colors hover:text-plasma-800"
+                          >
+                            <span>Read More · View 2D Drawing</span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}

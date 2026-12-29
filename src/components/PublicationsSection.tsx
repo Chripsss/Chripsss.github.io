@@ -255,11 +255,31 @@ export function PublicationsSection({ publications, honors }: PublicationsSectio
                     {honor.date}
                   </span>
                   <div>
-                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                      {honor.badge && (
+                        <span
+                          className="inline-flex items-center text-[13.5px] leading-none tracking-[0.04em] select-none"
+                          aria-hidden="true"
+                        >
+                          {honor.badge}
+                        </span>
+                      )}
                       <span className="font-medium text-[14.5px] text-journal-ink">
                         {honor.title}
                       </span>
                       <span className="text-[13px] text-journal-muted">{honor.org}</span>
+                      {honor.url && (
+                        <a
+                          href={honor.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 hover:underline whitespace-nowrap"
+                          aria-label={`View ${honor.title}`}
+                        >
+                          <span>View Challenge</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      )}
                     </div>
                     <p className="mt-1 text-[13px] leading-[1.6] text-journal-body max-w-[78ch]">
                       {honor.detail}

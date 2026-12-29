@@ -36,6 +36,21 @@ async function copyEmailSafe(text: string): Promise<boolean> {
   }
 }
 
+function isDarkHeroVideo(src: string): boolean {
+  const lower = src.toLowerCase();
+  if (lower.includes('thermotalkers-demo') || lower.includes('md-cunw-zn5')) {
+    return true;
+  }
+  if (
+    lower.includes('md-cnt-fracture') ||
+    lower.includes('md-silicon-sw') ||
+    lower.includes('md-cu-')
+  ) {
+    return false;
+  }
+  return lower.includes('portrait') || lower.includes('dark');
+}
+
 export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -165,7 +180,7 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                   <div
                     role="tablist"
                     aria-label="Featured research highlights"
-                    className="mt-2.5 flex items-center gap-3.5 overflow-x-auto border-t border-journal-rule/60 pt-1 -mb-[1px]"
+                    className="mt-2.5 flex items-center gap-2.5 sm:gap-3 overflow-x-auto border-t border-journal-rule/60 pt-1 -mb-[1px]"
                   >
                     {slides.map((slide, idx) => {
                       const selected = idx === activeIndex;
@@ -177,13 +192,13 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                           aria-selected={selected}
                           aria-controls={`hero-slide-panel-${slide.id}`}
                           onClick={() => setActiveIndex(idx)}
-                          className={`shrink-0 pb-2.5 pt-1.5 text-[11.5px] sm:text-[12px] font-medium border-b-2 transition-colors whitespace-nowrap ${
+                          className={`shrink-0 pb-2 pt-1.5 px-0.5 text-[11px] sm:text-[11.5px] font-medium border-b-2 transition-colors whitespace-nowrap ${
                             selected
                               ? 'border-plasma-700 text-journal-ink'
                               : 'border-transparent text-journal-muted hover:text-journal-ink'
                           }`}
                         >
-                          <span className="font-mono text-[10.5px] text-plasma-700/80 mr-1 tabular-nums">
+                          <span className="font-mono text-[10px] text-plasma-700/80 mr-1 tabular-nums">
                             0{idx + 1}
                           </span>
                           {slide.tabLabel}
@@ -201,7 +216,15 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                   className="animate-editorial-in"
                 >
                   {/* Media Stage */}
-                  <div className="relative aspect-[16/10] bg-journal-paper border-y border-journal-rule overflow-hidden">
+                  <div
+                    className={`relative aspect-[16/10] border-y border-journal-rule overflow-hidden ${
+                      activeSlide.mediaType === 'video' && isDarkHeroVideo(activeSlide.mediaSrc)
+                        ? activeSlide.mediaSrc.toLowerCase().includes('md-cunw-zn5')
+                          ? 'bg-black'
+                          : 'bg-journal-obsidian'
+                        : 'bg-journal-paper'
+                    }`}
+                  >
                     {activeSlide.mediaType === '3d' &&
                     activeSlide.widgetId === 'magnetron-sputterer' ? (
                       <MagnetronSputterViewer compact interactive />
@@ -209,16 +232,37 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                       activeSlide.widgetId === 'hot-press-abstract' ? (
                       <HotPressAbstractViewer compact interactive />
                     ) : activeSlide.mediaType === 'video' ? (
-                      <video
-                        key={activeSlide.mediaSrc}
-                        src={activeSlide.mediaSrc}
-                        poster={activeSlide.posterSrc}
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="w-full h-full object-contain bg-white"
-                      />
+                      isDarkHeroVideo(activeSlide.mediaSrc) ? (
+                        <div
+                          className={`flex h-full w-full items-center justify-center ${
+                            activeSlide.mediaSrc.toLowerCase().includes('md-cunw-zn5')
+                              ? 'bg-black'
+                              : 'bg-journal-obsidian px-4'
+                          }`}
+                        >
+                          <video
+                            key={activeSlide.mediaSrc}
+                            src={activeSlide.mediaSrc}
+                            poster={activeSlide.posterSrc}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="h-full w-auto max-w-full object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <video
+                          key={activeSlide.mediaSrc}
+                          src={activeSlide.mediaSrc}
+                          poster={activeSlide.posterSrc}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="w-full h-full object-contain bg-white"
+                        />
+                      )
                     ) : (
                       <img
                         key={activeSlide.mediaSrc}

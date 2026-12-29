@@ -8,6 +8,7 @@ import type {
   ProfileInfo,
   PublicationItem,
   SecondaryProject,
+  ThermotalkersShowcaseData,
 } from '../types/portfolio';
 
 export const PROFILE_INFO: ProfileInfo = {
@@ -17,7 +18,7 @@ export const PROFILE_INFO: ProfileInfo = {
   location: 'Jakarta, Indonesia',
   githubUrl: 'https://github.com/Chripsss',
   linkedinUrl: 'https://www.linkedin.com/in/christian-keintjem-73a191243/',
-  portraitSrc: './media/christian-portrait.webp?v=2',
+  portraitSrc: './media/christian-portrait.webp?v=3',
   heroKicker: 'B.S. Mechanical Engineering · Double Degree (UA × SU)',
   heroRole:
     'The University of Arizona & Sampoerna University · Solid-State Materials & Electrochemical Interfaces',
@@ -33,7 +34,7 @@ export const PROFILE_INFO: ProfileInfo = {
         'Fall 2026 semester GPA: 4.00 / 4.00 (7/7 A grades across 19 credits; 3.80 / 4.00 cumulative verified on official December 2026 transcript).',
         'Special Group Scholarship recipient on entry; 97 total earned credits (94 SU graded + 3 transfer Pass).',
         'Coursework highlights: Fundamentals of Materials for Engineers (A), Mechanical Behavior of Engineering Materials (A), Instrumentation Lab (A), Engineering Analysis (A), Fluid Mechanics (A), Technical Writing (A).',
-        'Teaching & Leadership: Laboratory Assistant for General Chemistry I Lab (25 students) & General Physics II Lab (40 students), Sept 2026 – Ongoing; President, IMechE SU Student Chapter (2025–2026).',
+        'Teaching & Leadership: Laboratory Assistant for General Chemistry I Lab & General Physics II Lab, Sept 2026 – Ongoing; President, IMechE SU Student Chapter (2025–2026).',
       ],
     },
     {
@@ -132,7 +133,7 @@ export const PROFILE_INFO: ProfileInfo = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-utrip',
-    tabLabel: 'TTO Films',
+    tabLabel: 'TTO',
     kicker: 'UTRIP 2026 · University of Tokyo',
     title: 'Modulating Electrical Transport in Ta-Doped Anatase TiO₂',
     summary:
@@ -146,7 +147,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-rhac',
-    tabLabel: 'RHAC Cells',
+    tabLabel: 'RHAC',
     kicker: 'Submitted · J. Appl. Electrochem.',
     title: 'Fluorine-Free Rice-Husk Activated Carbon Electrodes',
     summary:
@@ -159,8 +160,22 @@ export const HERO_SLIDES: HeroSlide[] = [
     ctaLabel: 'Read EIS Case Study',
   },
   {
+    id: 'slide-thermotalkers',
+    tabLabel: 'Thermotalkers',
+    kicker: 'YSEALI Seeds for the Future · Assistive Hardware',
+    title: 'Thermotalkers: Offline Indonesian Talking Lab Thermometer',
+    summary:
+      'Open-hardware Arduino Nano & Talkie LPC speech thermometer enabling blind and low-vision students to conduct chemistry labs independently — 90+ devices donated across Indonesia & Malaysia.',
+    metric: '90+ Units · $5,000 YSEALI · Offline LPC',
+    mediaType: 'video',
+    mediaSrc: './media/thermotalkers-demo.mp4',
+    posterSrc: './media/thermotalkers-demo-poster.webp',
+    routeSlug: 'thermotalkers',
+    ctaLabel: 'Explore Thermotalkers',
+  },
+  {
     id: 'slide-cnt',
-    tabLabel: 'CNT MD',
+    tabLabel: 'CNT',
     kicker: 'Atomistic Molecular Dynamics',
     title: 'Reactive Bond Rupture in Single-Walled Carbon Nanotubes',
     summary:
@@ -188,7 +203,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-cunw-zn5',
-    tabLabel: 'Cu–Zn NW',
+    tabLabel: 'Cu–Zn',
     kicker: 'LAMMPS EAM/Alloy · OVITO Trajectory',
     title: 'Uniaxial Tensile Mechanics of 5 at.% Zn-Doped Cu Nanowires',
     summary:
@@ -759,6 +774,123 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 
   {
+    slug: 'btms-ev-simulation',
+    category: 'Research',
+    title: 'Indirect Liquid-Cooled EV Battery Thermal Management System Simulation',
+    shortTitle: 'EV Battery Thermal Management',
+    subtitle:
+      'MATLAB and XSteam modeling of a four-component indirect liquid cooling loop across repeated NEDC drive cycles — mapping outlet pressure, battery heat load, and coefficient of performance (COP) operating regimes for a 17.7 kWh pack.',
+    cardSummary:
+      'MATLAB + XSteam simulation (with M. J. A. Irsan & N. L. Long) of an MP150-pumped EV indirect liquid cooling loop predicting COP 5–11 at steady 0.5–1 kW loads and COP 30–40 under 2 kW aggressive discharge above 1.8 bar.',
+    coverSrc: './media/btms-cop-surface.webp',
+    coverAlt:
+      '3D COP performance surface plotted against cooling-loop outlet pressure and battery heat load for the indirect liquid-cooled EV BTMS simulation.',
+    kpis: [
+      {
+        value: '> 1.8 bar',
+        label: 'Optimal Loop Pressure',
+        sublabel: 'Pump & heat exchanger setpoint',
+      },
+      {
+        value: 'COP 5–11',
+        label: 'Steady Driving Regime',
+        sublabel: '0.5–1 kW battery heat load',
+      },
+      {
+        value: 'COP 30–40',
+        label: 'Aggressive Discharge',
+        sublabel: '2 kW peak battery heat load',
+      },
+      {
+        value: '17.7 kWh',
+        label: 'Battery Pack Capacity',
+        sublabel: 'NEDC 1180 s · repeated TDC',
+      },
+    ],
+    metadata: [
+      { label: 'Simulation Stack', value: 'MATLAB · XSteam Water Properties' },
+      { label: 'Drive Cycle', value: 'NEDC (1180 s/cycle · 120 kph max)' },
+      { label: 'Co-Authors', value: 'C. A. Keintjem, M. J. A. Irsan, N. L. Long' },
+      { label: 'Cooling Architecture', value: '4-Component Indirect Liquid Loop' },
+    ],
+    sections: [
+      {
+        id: 'btms-loop',
+        title: 'Four-Component Indirect Liquid Cooling Architecture',
+        paragraphs: [
+          'Maintaining lithium-ion battery packs within a narrow safe operating temperature window requires active heat rejection that scales gracefully from urban cruising to high-rate discharge. This study constructs a MATLAB model coupled with XSteam water-property lookups to evaluate a four-component indirect liquid cooling loop comprising an electric circulation pump, a trap, a dynamic heat exchanger, and an aluminum cold plate thermally coupled to the battery pack.',
+          'Rather than passing coolant directly over cell surfaces, the indirect cold-plate layout isolates electrical hardware from the liquid working fluid while preserving compact packaging and uniform lateral heat extraction across the 17.7 kWh pack.',
+        ],
+        figures: [
+          {
+            src: './media/btms-cycle.webp',
+            alt: 'Schematic of the four-component indirect liquid cooling loop showing electric pump, trap, dynamic heat exchanger, and cooling plate.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Four-component indirect liquid cooling loop modeled in MATLAB with XSteam water-property tables (electric pump, trap, dynamic heat exchanger, and cooling plate).',
+          },
+        ],
+        table: {
+          title: 'Table 1 · Component & Pack Parameters Used in the Simulation',
+          columns: ['Subsystem', 'Parameter', 'Model Value'],
+          rows: [
+            ['Electric Pump (MP150)', 'Flow rate range', '1200–3000 L/h'],
+            ['Electric Pump (MP150)', 'Differential pressure · Efficiency', '1.0–1.9 bar · >40%'],
+            ['Battery Pack', 'Available energy capacity', '17.7 kWh'],
+            ['Battery Cell (Table 2)', 'Mass · Specific heat · Capacity', '2.5 kg · 75 J/(kg·K) · 28 mAh'],
+            ['Cold Plate', 'Mass · Specific heat', '20 kg · 910 J/(kg·K)'],
+            ['Cold Plate Geometry', 'Area · Thickness · Thermal cond.', '0.5 m² · 1 mm · 205 W/(m·K)'],
+          ],
+          caption:
+            'Parameters transcribed verbatim from the project report specification tables (cell capacity 28 mAh as listed in Table 2).',
+        },
+      },
+      {
+        id: 'btms-nedc',
+        title: 'NEDC Duty Cycle & Battery Heat-Generation Profile',
+        paragraphs: [
+          'Transient thermal loads were driven using the New European Driving Cycle (NEDC), lasting 1180 s per cycle with a peak vehicle speed of 120 kph and an average speed of 33.9 kph. Multiple cycles were concatenated as a repeated Testing Driving Cycle (TDC) until full depletion of the 17.7 kWh pack.',
+          'Pairing the speed profile with pack discharge power captures the intermittent spikes in Joule and electrochemical heat generation produced during highway acceleration segments relative to lower-power urban stop-and-go cruising.',
+        ],
+        figures: [
+          {
+            src: './media/btms-nedc.webp',
+            alt: 'NEDC vehicle speed profile and corresponding battery heat generation over a 1180-second cycle.',
+            figLabel: 'Fig. 2',
+            caption:
+              'NEDC driving cycle speed trajectory (1180 s per cycle, 120 kph max, 33.9 kph average) and resulting battery heat-generation profile.',
+          },
+        ],
+      },
+      {
+        id: 'btms-results',
+        title: 'COP Performance Surface & Mitigation Pathways',
+        paragraphs: [
+          'Sweeping cooling-loop outlet pressure and battery heat load in MATLAB mapped a pronounced performance surface across the operating envelope. Optimal pump and heat-exchanger pressure sat above 1.8 bar, keeping parasitic pumping power low relative to rejected thermal duty.',
+          'During steady driving conditions (0.5–1 kW battery heat load), the cooling loop achieved a coefficient of performance (COP) between 5 and 11. Under aggressive discharge loads reaching 2 kW, rejected thermal power climbed sharply while auxiliary pump draw rose modestly, driving COP into the 30–40 range. Future mitigation options identified for extreme ambient climates and peak fast-discharge spikes include phase-change material (PCM) coatings for passive transient buffering and comparative evaluation of R-134a coolant against liquid water.',
+        ],
+        figures: [
+          {
+            src: './media/btms-cop-surface.webp',
+            alt: '3D surface plot of cooling-loop COP versus outlet pressure and battery heat load.',
+            figLabel: 'Fig. 3',
+            caption:
+              'Simulated 3D coefficient of performance (COP) surface vs. pump/HEX outlet pressure and battery heat load across steady (0.5–1 kW → COP 5–11) and aggressive discharge (2 kW → COP 30–40) regimes.',
+          },
+        ],
+        bullets: [
+          'Optimal pump/HEX pressure setpoint: > 1.8 bar within the MP150 1.0–1.9 bar envelope.',
+          'Steady driving (0.5–1 kW heat load): COP 5–11.',
+          'Aggressive discharge (2 kW heat load): COP 30–40.',
+          'Follow-on mitigation notes: PCM coatings and R-134a coolant evaluation.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Joint simulation study conducted by C. A. Keintjem, M. J. A. Irsan, and N. L. Long using MATLAB and XSteam water-property routines.',
+  },
+
+  {
     slug: 'lammps-cnt-fracture',
     category: 'Simulations',
     title:
@@ -1251,20 +1383,20 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     slug: 'thermotalkers',
     category: 'Coding & Embedded',
     title:
-      'Thermotalkers: Affordable Text-to-Speech Assistive Thermometer for Visually Impaired STEM Learners',
+      'Thermotalkers: Open-Hardware Talking Lab Thermometer & Inclusive STEM Outreach',
     shortTitle: 'Thermotalkers (YSEALI Grant)',
     subtitle:
-      'Grant-funded assistive laboratory instrument pairing analog NTC thermistor conditioning with on-device Indonesian LPC speech synthesis — built and distributed to 90+ devices across Indonesia and Malaysia.',
+      'Two-part initiative uniting an offline Indonesian LPC speech laboratory thermometer (Part I: Device) with multinational wet-lab chemistry workshops and donations across Indonesia and Malaysia (Part II: Initiative).',
     cardSummary:
-      'YSEALI Seeds for the Future ($5,000 USD) project delivering talking chemistry thermometers with predictive EMA slope narration for 50+ visually impaired youth and educators.',
-    coverSrc: './media/schematic-thermotalkers.svg',
+      'YSEALI Seeds for the Future ($5,000 USD) open-hardware Arduino Nano & Talkie LPC thermometer paired with SLB-A Jakarta & Johor Bahru chemistry workshops — 90+ devices donated.',
+    coverSrc: './media/thermotalkers-hero-3128.webp',
     coverAlt:
-      'Hardware signal-chain schematic for Thermotalkers showing NTC thermistor op-amp conditioning, Arduino C++ firmware (v1–v5.4), and Talkie LPC Indonesian speech synthesis output.',
+      'Thermotalkers inclusive STEM chemistry workshop showing blind and low-vision students using the talking laboratory thermometer.',
     kpis: [
       {
         value: '$5,000 USD',
         label: 'YSEALI Seeds Grant',
-        sublabel: 'US-ASEAN Emerging Leaders Award',
+        sublabel: 'U.S. Mission to ASEAN · 2025',
       },
       {
         value: '90+',
@@ -1273,8 +1405,8 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       },
       {
         value: '50+',
-        label: 'Students & Educators',
-        sublabel: 'Interactive chemistry workshops',
+        label: 'Youth & Educators',
+        sublabel: 'Inclusive chemistry workshops',
       },
       {
         value: '10 Iterations',
@@ -1289,7 +1421,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       { label: 'Repository', value: 'Chripsss/Thermotalkers (C++ / Arduino)' },
     ],
     recognition:
-      'YSEALI Seeds for the Future "Emerging Leaders" Grant Awardee ($5,000 USD, April 2025).',
+      'YSEALI Seeds for the Future 2025 Grant Awardee ($5,000 USD), supported by the U.S. Mission to ASEAN and implemented by Biji-biji Initiative.',
     links: [
       {
         label: 'GitHub: Chripsss/Thermotalkers',
@@ -1298,27 +1430,74 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     ],
     sections: [
       {
-        id: 'mission',
-        title: 'Closing the Accessible Wet-Lab Gap',
+        id: 'part-1-device',
+        title: 'Part I · The Device — Open-Hardware Assistive Thermometer',
         paragraphs: [
-          'Standard laboratory glass and digital thermometers rely exclusively on visual readouts, excluding blind and low-vision students from active participation in exothermic, endothermic, and titration experiments. Thermotalkers was founded to replace high-cost imported talking instruments with an open, field-repairable audio thermometer tailored to Indonesian-language classrooms.',
-          'Leading a multinational team of 5 core members and 30 volunteers supported by a $5,000 USD YSEALI Seeds for the Future grant, we engineered, assembled, and distributed over 90 units to special-needs schools in Jakarta (Indonesia) and Johor Bahru (Malaysia), accompanying hardware delivery with hands-on chemistry workshops for 50+ visually impaired youth and educators.',
+          'Standard glass and LCD laboratory thermometers exclude blind and low-vision students from tracking exothermic and endothermic reactions independently. Thermotalkers replaces expensive imported talking instruments with a reproducible, offline, battery-powered Indonesian audio thermometer built from commodity components and open-source firmware.',
+          'The hardware chain pairs an NTC 10 kΩ (β = 3950) thermistor probe and 10 kΩ fixed-resistor voltage divider on an Arduino Nano V3.0 analog input (A0) with on-device Talkie Linear Predictive Coding (LPC) speech output routed through an SJ1-355 3.5 mm TRS audio jack — zero internet connection or cloud TTS dependencies required. An SPDT toggle switch controls 9V battery power across a half-size solderless breadboard prototype layout before enclosure assembly.',
         ],
-      },
-      {
-        id: 'firmware-architecture',
-        title: 'Analog Conditioning & Indonesian LPC Speech Firmware',
-        paragraphs: [
-          'Inspection of the public firmware repository (Chripsss/Thermotalkers, 29 tracked files across 10 sketch iterations from v1 through v5_4Indo_ImprovedInterval) shows a lean, zero-internet embedded design optimized for classroom reliability without cloud TTS dependencies.',
-          'Temperature is sensed via an NTC thermistor (10 kΩ at 25 °C, β = 3950) fed through an op-amp conditioning stage into Arduino pin A0 (5.0 V reference) and converted via the Steinhart–Hart beta model. To ensure spoken readings keep pace during rapid heating or cooling, v5.4 introduces exponential moving average smoothing (EMA_ALPHA = 0.20), an 8-sample rolling slope estimator (calcSlopeDegPerSec), and predictive lead-time narration triggering early updates when temperature changes quickly.',
+        figures: [
+          {
+            src: './media/thermotalkers-demo.mp4',
+            alt: 'Closeup product demonstration video of the Thermotalkers assistive talking thermometer with 3.5 mm audio jack plug-in.',
+            figLabel: 'Video 1',
+            caption:
+              'Thermotalkers hardware demonstration excerpt (00:46.0–01:00.0 from Thermo_ENG_1.mp4) showing 3.5 mm audio jack connection and live spoken temperature readout.',
+            mediaType: 'video',
+            poster: './media/thermotalkers-demo-poster.webp',
+          },
+          {
+            src: './media/thermotalkers-cirkit-wiring.webp',
+            alt: 'Cirkit Designer breadboard wiring schematic showing Arduino Nano V3.0, SJ1-355 3.5 mm audio jack, NTC thermistor, 10 kOhm resistors, SPDT toggle switch, and 9V battery.',
+            figLabel: 'Fig. 1',
+            caption:
+              'Reproducible Cirkit Designer wiring schematic: Arduino Nano V3.0, SJ1-355 3.5 mm TRS audio jack, NTC 10 kΩ thermistor probe, 10 kΩ divider resistors, SPDT toggle switch, and 9V battery on a half-size breadboard.',
+          },
+          {
+            src: './media/thermotalkers-rd-1.webp',
+            alt: 'Thermotalkers early R&D hardware prototyping bench photo.',
+            figLabel: 'Fig. 2a',
+            caption:
+              'R&D electronics prototyping and bench calibration of the thermistor sensing stage and spoken readout firmware.',
+          },
+          {
+            src: './media/thermotalkers-rd-mfg.webp',
+            alt: 'Thermotalkers small-batch manufacturing and enclosure assembly photo.',
+            figLabel: 'Fig. 2b',
+            caption:
+              'Small-batch device assembly and manufacturing run preparing units for school workshops and donation.',
+          },
         ],
         table: {
-          title: 'Verified Firmware & Signal-Processing Parameters (Chripsss/Thermotalkers)',
+          title: 'Table 1 · Reproducible Prototype Bill of Materials (Cirkit Designer Schematic)',
+          columns: ['Component', 'Specification / Part', 'Qty', 'Role in Circuit'],
+          rows: [
+            ['Microcontroller', 'Arduino Nano V3.0 (ATmega328P)', '1', 'ADC sampling, Steinhart–Hart & Talkie LPC synthesis'],
+            ['Temperature Sensor', 'NTC Thermistor Probe (10 kΩ @ 25 °C, β = 3950)', '1', 'Immersible analog temperature sensing node'],
+            ['Audio Output Jack', 'SJ1-355 3.5 mm TRS Audio Jack', '1', 'Connects wired earphones or external speaker'],
+            ['Fixed Resistors', '10 kΩ Resistor (breadboard network)', '3', 'Voltage-divider & reference conditioning network'],
+            ['Power Switch', 'SPDT Toggle Switch', '1', 'Manual 9V battery power disconnect'],
+            ['Power Source', '9V Battery + Snap Connector', '1', 'Portable standalone power to Nano VIN/GND'],
+            ['Prototyping Base', 'Half-Size Solderless Breadboard (30 col.)', '1', 'Reproducible solderless assembly & bench testing'],
+          ],
+          caption:
+            'Matched directly to the verified Cirkit Designer schematic (Fig. 1).',
+        },
+      },
+      {
+        id: 'part-1-firmware',
+        title: 'Part I · Firmware & Signal-Processing Architecture (v5.4)',
+        paragraphs: [
+          'The public repository (Chripsss/Thermotalkers, 29 tracked files across 10 sketch iterations from v1 through v5_4Indo_ImprovedInterval) tracks the evolution from fixed-interval English readouts to adaptive, slope-aware Indonesian narration built specifically for live wet-lab titration and calorimetry.',
+          'Raw ADC readings on pin A0 are linearized via the Steinhart–Hart beta model, stabilized with an exponential moving average (EMA_ALPHA = 0.20), and monitored with an 8-sample ring-buffer slope estimator (calcSlopeDegPerSec). When temperature shifts rapidly, predictive lead-time narration triggers spoken updates early so students track reaction transients without lag.',
+        ],
+        table: {
+          title: 'Table 2 · Verified Firmware Parameters (Chripsss/Thermotalkers)',
           columns: ['Parameter / Module', 'Repository Value', 'Function'],
           rows: [
             ['Latest Sketch', 'thermotalker_code_v5_4Indo_ImprovedInterval', 'Adaptive integer/decimal readout'],
             ['Speech Engine', 'Talkie LPC + Vocab_ID_Large.h (PROGMEM)', 'Offline Indonesian spoken numerals & words'],
-            ['Thermistor Model', 'NTC 10 kΩ, β = 3950, R_fixed = 10 kΩ, T₀ = 298.15 K', 'Op-amp buffered on analog pin A0'],
+            ['Thermistor Model', 'NTC 10 kΩ, β = 3950, R_fixed = 10 kΩ, T₀ = 298.15 K', 'Buffered analog measurement on pin A0'],
             ['Smoothing & Slope', 'EMA_ALPHA = 0.20 · 8-sample ring buffer', 'Suppresses ADC jitter without lag'],
             ['Predictive Triggers', 'LEAD_TIME_S = 0.60 s · SLOPE_FAST_THRESH = 0.40 °C/s', 'Pre-empts narration delta ≥ 0.30 °C'],
             ['Audio Amplifier Mute', 'AUDIO_MUTE_PIN = D6', 'Prevents idle hiss between readouts'],
@@ -1328,20 +1507,59 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         },
       },
       {
-        id: 'impact',
-        title: 'Field Deployment & Pedagogical Impact',
+        id: 'part-2-initiative',
+        title: 'Part II · The Initiative — Multinational Inclusive STEM Outreach',
         paragraphs: [
-          'Workshops paired tactile glassware protocols with live audio temperature feedback so students could independently track reaction progress, identify thermal equilibrium, and record experimental endpoints. Iterating directly on educator feedback drove the firmware shift from fixed-interval English prototypes (v1) to adaptive Indonesian phrasing and slope-aware announcements (v5.4).',
+          'Beyond hardware engineering, Thermotalkers operates as a multinational outreach initiative funded by the $5,000 USD YSEALI Seeds for the Future 2025 grant (U.S. Mission to ASEAN, implemented by Biji-biji Initiative) in collaboration with IMechE Sampoerna University Student Chapter. Across Indonesia and Malaysia, a team of 5 core members and 30 volunteers fabricated, calibrated, and donated 90+ units while delivering hands-on accessible chemistry workshops reaching 50+ visually impaired youth and educators.',
+          'The documented Thermotalkers Collaboration Workshop 2025 took place on Friday, 3 October 2025 (08:00–11:00 WIB) at SLB-A Pembina Tingkat Nasional Jakarta (Jl. Pertanian Raya No. 12, Lebak Bulus, Cilandak, South Jakarta). Ten participating SMPLB students (grades VII–IX; 9 totally blind, 1 low vision — aggregate only) joined accompanying educators and 6–10 on-site volunteers (18 total volunteers across cohorts 2023–2025 spanning Mechanical Engineering, Industrial Engineering, Information Systems, Management, Psychology, VCD, and English Education) to run live exothermic (KOH + water) and endothermic (HNO₃ + water) experiments independently.',
+        ],
+        figures: [
+          {
+            src: './media/thermotalkers-yseali-cert.webp',
+            alt: 'YSEALI Seeds for the Future 2025 Completion Certificate signed by U.S. Mission to ASEAN and Biji-biji Initiative.',
+            figLabel: 'Fig. 3',
+            caption:
+              'YSEALI Seeds for the Future 2025 Completion Certificate signed by Joy M. Sakurai (Chargé d’Affaires a.i., U.S. Mission to ASEAN) and Nalindra Pelekai (Chief Program Officer, Biji-biji Initiative).',
+          },
+          {
+            src: './media/thermotalkers-workshop-1.webp',
+            alt: 'Thermotalkers Collaboration Workshop 2025 briefing session at SLB-A Pembina Tingkat Nasional Jakarta.',
+            figLabel: 'Fig. 4a',
+            caption:
+              'Thermotalkers Collaboration Workshop 2025 briefing and tactile orientation at SLB-A Pembina Tingkat Nasional Jakarta (3 October 2025).',
+          },
+          {
+            src: './media/thermotalkers-workshop-2.webp',
+            alt: 'Student performing gloved beaker temperature measurement during chemistry experiment.',
+            figLabel: 'Fig. 4b',
+            caption:
+              'Hands-on exothermic (KOH + water) and endothermic (HNO₃ + water) beaker temperature measurements with gloved tactile guidance.',
+          },
+          {
+            src: './media/thermotalkers-workshop-3.webp',
+            alt: 'Batch of assembled Thermotalkers units prepared in shipping box for donation.',
+            figLabel: 'Fig. 4c',
+            caption:
+              'Batch of calibrated Thermotalkers devices boxed and staged for distribution across partner schools.',
+          },
+          {
+            src: './media/thermotalkers-workshop-4.webp',
+            alt: 'Closeup of an assembled Thermotalkers unit alongside its printed instruction manual.',
+            figLabel: 'Fig. 4d',
+            caption:
+              'Assembled Thermotalkers unit paired with its accessible classroom instruction manual for educator onboarding.',
+          },
         ],
         bullets: [
-          '90+ field-ready devices fabricated, calibrated, and donated across Jakarta (Indonesia) and Johor Bahru (Malaysia).',
-          '50+ visually impaired students and STEM educators trained through structured interactive chemistry workshops.',
-          'All firmware iterations and custom Indonesian Talkie vocabulary open-sourced on GitHub for community replication.',
+          'Event: Thermotalkers Collaboration Workshop 2025 — Friday, 3 Oct 2025 (08:00–11:00 WIB) at SLB-A Pembina Tingkat Nasional Jakarta.',
+          'Experiments performed: live device demonstration, exothermic reaction (KOH + water), and endothermic reaction (HNO₃ + water).',
+          'Multinational reach: 90+ devices donated and 50+ visually impaired youth and educators engaged across Jakarta (Indonesia) and Johor Bahru (Malaysia).',
+          'Organizational approvals & mentorship: Christian Abhipraya Keintjem (Head of Thermotalkers Team / Head of UKM), Dr. Kushendarsyah Saptaji (UKM Advisor), Nadya Geraldine (Student Executive Board President), Arry Andriansyah (Student Enrichment & Org. Dev.), and Farrah Mahdaly (Head of Student & Alumni Affairs).',
         ],
       },
     ],
     acknowledgments:
-      'Funded by the U.S. Department of State YSEALI Seeds for the Future program ($5,000 USD) and executed by the Thermotalkers core team and 30 student volunteers across Indonesia and Malaysia.',
+      'Funded by the U.S. Mission to ASEAN through YSEALI Seeds for the Future 2025 ($5,000 USD), implemented by Biji-biji Initiative, and organized in collaboration with IMechE Sampoerna University Student Chapter. Individual student names are omitted for privacy.',
   },
 
   {
@@ -1436,12 +1654,84 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
   },
 ];
 
+export const THERMOTALKERS_SHOWCASE: ThermotalkersShowcaseData = {
+  kicker: 'YSEALI Seeds for the Future 2025 · $5,000 USD Grant',
+  title: 'Thermotalkers: Offline Talking Lab Thermometer & Inclusive STEM Outreach',
+  subtitle:
+    'Bridging accessible hardware engineering and multinational wet-lab education so blind and low-vision students can measure exothermic and endothermic chemistry reactions independently in Indonesian.',
+  heroImageSrc: './media/thermotalkers-hero-3128.webp',
+  heroImageAlt:
+    'Thermotalkers inclusive STEM chemistry workshop featuring hands-on accessible temperature measurements.',
+  demoVideoSrc: './media/thermotalkers-demo.mp4',
+  demoPosterSrc: './media/thermotalkers-demo-poster.webp',
+  wiringImageSrc: './media/thermotalkers-cirkit-wiring.webp',
+  wiringImageAlt:
+    'Cirkit Designer wiring diagram of Thermotalkers with Arduino Nano V3.0, NTC 10 kOhm thermistor, SJ1-355 3.5 mm audio jack, 10 kOhm resistors, SPDT switch, and 9V battery.',
+  metrics: [
+    { value: '90+ Units', label: 'Devices Donated', sublabel: 'Jakarta (ID) & Johor Bahru (MY)' },
+    { value: '50+', label: 'Youth & Educators', sublabel: 'Hands-on chemistry workshops' },
+    { value: '$5,000 USD', label: 'YSEALI Grant', sublabel: 'U.S. Mission to ASEAN' },
+    { value: 'ID & MY', label: 'Regional Footprint', sublabel: '5 core · 30 volunteers' },
+  ],
+  sponsors: [
+    {
+      name: 'U.S. Mission to ASEAN',
+      role: 'Funding Partner',
+      logoSrc: './media/logo-us-asean.webp',
+    },
+    {
+      name: 'YSEALI Seeds for the Future',
+      role: 'Grant Program (2025)',
+      logoSrc: './media/logo-yseali.webp',
+    },
+    {
+      name: 'Biji-biji Initiative',
+      role: 'Implementing Partner',
+      logoSrc: './media/logo-bijibiji.webp',
+    },
+    {
+      name: 'IMechE SU Chapter',
+      role: 'Student Organizer',
+      logoSrc: './media/logo-imeche.webp',
+    },
+    {
+      name: 'Sampoerna University',
+      role: 'Host Institution',
+      logoSrc: './media/logo-su.webp',
+    },
+    {
+      name: 'Thermotalkers',
+      role: 'Open-Hardware Project',
+      logoSrc: './media/logo-thermotalkers.webp',
+      url: 'https://github.com/Chripsss/Thermotalkers',
+    },
+  ],
+  deviceTitle: 'Part I · The Device — Open-Hardware Thermometer',
+  deviceSubtitle: 'Offline Arduino Nano V3.0 + Talkie LPC Indonesian Speech Engine',
+  devicePoints: [
+    'Arduino Nano V3.0 reading an NTC 10 kΩ (β = 3950) thermistor probe through a 10 kΩ resistor network on pin A0.',
+    'Offline Talkie LPC speech synthesis (Vocab_ID_Large.h) via SJ1-355 3.5 mm TRS audio jack — no internet needed.',
+    'Predictive v5.4 firmware with EMA smoothing (α = 0.20) and 8-sample slope look-ahead (0.60 s lead time).',
+    'Powered by a standalone 9V battery and SPDT toggle switch on a reproducible half-size solderless breadboard.',
+  ],
+  projectTitle: 'Part II · The Initiative — Inclusive STEM Outreach',
+  projectSubtitle: 'SLB-A Jakarta (3 Oct 2025) & Johor Bahru Wet-Lab Workshops',
+  projectPoints: [
+    'Thermotalkers Collaboration Workshop 2025 at SLB-A Pembina Tingkat Nasional Jakarta (10 SMPLB students, grades VII–IX).',
+    'Guided tactile experiments covering live device demos, exothermic (KOH + water), and endothermic (HNO₃ + water) reactions.',
+    'Cross-disciplinary team of 5 core leads and 30 volunteers (18 roster members across 7 majors in 2023–2025 cohorts).',
+    'YSEALI Seeds for the Future 2025 Completion Certificate issued by U.S. Mission to ASEAN & Biji-biji Initiative.',
+  ],
+  routeSlug: 'thermotalkers',
+  ctaLabel: 'Explore Device Wiring & Full Initiative Dossier',
+};
+
 export const RESEARCH_LAB_NOTE: SecondaryProject = {
   id: 'electroplating-genchem2',
   category: 'Research',
   title: 'Copper Electroplating of FDM (PLA) 3D-Printed Models',
   summary:
-    'General Chemistry II lab study (Group 4) coating insulating hexagonal PLA coupons with conductive graphite spray and electroplating them in acidic CuSO₄/H₂SO₄ using a custom 3D-printed tank bridge (electroplatingassembly.prt).',
+    'Electrochemistry and surface engineering study coating insulating hexagonal PLA coupons with conductive graphite spray and electroplating them in acidic CuSO₄/H₂SO₄ using a custom 3D-printed tank bridge (electroplatingassembly.prt).',
   thumbnailSrc: './media/ep-setup.webp',
   thumbnailAlt:
     'Benchtop copper electroplating apparatus operating at 0.7 V and 0.25 A with Corning magnetic stirrer and custom blue 3D-printed electrode bridge.',
@@ -1596,25 +1886,68 @@ export const SIMULATION_MODALS: SecondaryProject[] = [
       },
     ],
   },
+  {
+    id: 'impeller-fem',
+    category: 'Simulations',
+    title: 'Centrifugal Impeller Linear Static FEM — Simcenter Nastran SOL 101',
+    summary:
+      '28,055-element CTETRA structural simulation (45,644 nodes, 273,864 DOFs) in Simcenter Nastran 2312 evaluating a steel-equivalent impeller under uniform 100.0 psi blade face pressure — peak Von-Mises stress 2,452.32 psi (~16.91 MPa).',
+    thumbnailSrc: './media/md-impeller-fea.mp4',
+    thumbnailAlt:
+      'Animated Simcenter Nastran SOL 101 linear static deformation and Von-Mises stress contour of the centrifugal impeller.',
+    thumbnailType: 'video',
+    thumbnailPoster: './media/md-impeller-fea-poster.webp',
+    tags: ['Simcenter Nastran', 'SOL 101 FEM', 'Siemens NX', 'CTETRA Mesh'],
+    paragraphs: [
+      'A parametric centrifugal impeller modeled in Siemens NX (Impeller_Impeller_Chris.prt) was meshed and solved in Simcenter Nastran 2312 using SOL 101 (Linear Statics — Single Constraint; Subcase: Static Loads 1, Static Step 1) in the LBF-IN unit system (in, lbf, lbf·s²/in, psi).',
+      'The solid finite element discretization comprises 45,644 GRID nodes and 28,055 CTETRA tetrahedral elements (273,864 total DOFs, PSOLID #1). Material card MAT1 #1 specifies steel-equivalent isotropic elastic properties: E = 3.0000 × 10⁷ psi (~206.84 GPa), Poisson’s ratio ν = 0.27, and density ρ = 7.3558 × 10⁻⁴ lbf·s²/in⁴ (~7.85 g/cm³).',
+      'Boundary conditions enforce SPC constraints on 2,877 fixed nodes (DOFs 123456 = 0.0) and PLOAD4 uniform pressure loading of 100.0 psi applied across 1,090 blade pressure faces (static pressure load case; no RFORCE card). At maximum animation deformation (Frame 20/20), elemental Von-Mises stress spans 0.16 psi minimum to 2,452.32 psi maximum (~16.91 MPa, absolute rectangular CSYS).',
+    ],
+    figures: [
+      {
+        src: './media/md-impeller-fea.mp4',
+        alt: 'Looping Simcenter Nastran SOL 101 deformation and stress animation of the centrifugal impeller.',
+        figLabel: 'Video 1',
+        caption:
+          'Simcenter Nastran 2312 SOL 101 animation (38 source frames) showing nodal displacement magnitude and elemental Von-Mises stress under 100.0 psi uniform blade pressure.',
+        mediaType: 'video',
+        poster: './media/md-impeller-fea-poster.webp',
+      },
+      {
+        src: './media/md-impeller-fea-poster.webp',
+        alt: 'Frame 20 of 20 peak deformation Von-Mises stress contour with verified legend reading Min 0.16 psi and Max 2452.32 psi.',
+        figLabel: 'Fig. 1',
+        caption:
+          'Maximum deformation frame (20/20): Elemental Von-Mises stress contour legend reading Min: 0.16 psi, Max: 2,452.32 psi (~16.91 MPa), CSYS: Absolute Rectangular.',
+      },
+      {
+        src: './media/cad-nx-impeller.webp',
+        alt: 'Native Siemens NX CAD preview of Impeller_Impeller_Chris.prt.',
+        figLabel: 'Fig. 2',
+        caption:
+          'Native Siemens NX part preview extracted from Impeller_Impeller_Chris.prt.',
+      },
+    ],
+  },
 ];
 
 export const CAD_ASSEMBLIES: CadAssemblyItem[] = [
   {
-    id: 'rf-sputter-chuck',
-    title: 'RF Sputtering Substrate Holder (Procedural Slot)',
-    subtitle: 'Interactive CAD Reference & Drop-In .glb Assembly Viewer',
-    status: 'Interactive Slot · Ready for .glb',
+    id: 'magnetron-sputter-cathode',
+    title: '2-Inch Planar RF Magnetron Sputter Cathode',
+    subtitle: 'Ongoing Mechanical Design · Balanced Magnetic Array & Water-Cooled Backing Block',
+    status: 'Current Ongoing Project',
     software: ['SolidWorks', 'Siemens NX', 'Fusion 360', 'Three.js / GLTF'],
     summary:
-      'Live Three.js WebGL viewport pre-wired with crisp CAD edge overlays, orbit controls, and Draco/GLTF loading. Currently displays a procedural RF magnetron sputtering substrate holder & clamp assembly modeled after the UHV deposition geometry used during UTRIP 2026.',
+      'Active CAD design of a 2-inch planar RF magnetron sputter cathode featuring a ConFlat stainless-steel mounting flange, cutaway dark-space anode shield skirt, water-cooled OFHC copper backing block with chilled-water manifold tubes, central alumina-insulated RF coaxial feedthrough, balanced NdFeB N/S magnet pack on a soft-iron yoke, and a sintered ceramic target with an annular erosion racetrack beneath an E×B confined plasma ring.',
     specs: [
-      { label: 'Viewport Engine', value: 'Three.js WebGL + EdgesGeometry' },
-      { label: 'Supported Formats', value: '.glb (Standard & Draco-Compressed)' },
-      { label: 'Reference Features', value: 'Flange base, bolt ring, insulator collar, wafer chuck, 4 clips' },
+      { label: 'Target Diameter', value: '2 in. (50.8 mm) sintered ceramic disc' },
+      { label: 'Cooling Architecture', value: 'OFHC copper backing block · twin water tubes' },
+      { label: 'Magnetic Pack', value: 'Balanced NdFeB N-core + S-ring + soft-iron yoke' },
       { label: 'Primary CAD Tools', value: 'SolidWorks · Siemens NX · Fusion 360' },
     ],
     dropInNote:
-      'Export any upcoming SolidWorks, Siemens NX, or Fusion 360 assembly as a .glb into Portfolio/public/models/ and append an entry to CAD_ASSEMBLIES in src/data/portfolioData.ts.',
+      'Interactive cutaway WebGL preview of the ongoing cathode architecture; native .glb exports can be mounted directly via modelUrl inside Portfolio/public/models/.',
   },
 ];
 
@@ -1681,22 +2014,39 @@ export const CAD_GALLERY: CadGalleryItem[] = [
     software: 'Siemens NX',
     category: 'Surface & Solid CAD',
     summary:
-      'Multi-bevel tapered blade geometry with faceted spine, arched guard transition, and cylindrical tang modeled in Siemens NX.',
+      'Multi-bevel tapered blade geometry with faceted spine, arched guard transition, and cylindrical tang modeled in Siemens NX — includes the companion 2D orthographic engineering drawing inside the detail view.',
     previewSrc: './media/cad-nx-dragonslayer.webp',
     previewAlt: 'Siemens NX 3D solid model preview of beveled Dragonslayer greatsword blade.',
     fileSizeKb: '652 KB',
-  },
-  {
-    id: 'nx-dragonslayer-dwg',
-    title: 'Dragonslayer Engineering Drawing Sheet',
-    filename: 'dragonslayer_dwg1.prt',
-    software: 'Siemens NX Drafting',
-    category: '2D Technical Drawing',
-    summary:
-      'Dimensioned multi-view orthographic drafting sheet with magnified tip/guard detail views, sectional profiles, and title block.',
-    previewSrc: './media/cad-nx-dragonslayer-dwg.webp',
-    previewAlt: 'Siemens NX multi-view orthographic engineering drawing of the Dragonslayer blade.',
-    fileSizeKb: '515 KB',
+    detailModal: {
+      id: 'nx-dragonslayer-detail',
+      category: 'CAD Projects',
+      title: 'Dragonslayer Greatsword — 3D Solid Model & 2D Drafting Sheet',
+      summary:
+        'Paired Siemens NX solid assembly (Dragonslayer CLIOD Final.prt, 652 KB) and dimensioned multi-view orthographic engineering drawing (dragonslayer_dwg1.prt, 515 KB).',
+      thumbnailSrc: './media/cad-nx-dragonslayer.webp',
+      thumbnailAlt: 'Siemens NX 3D solid model preview of beveled Dragonslayer greatsword blade.',
+      tags: ['Siemens NX', 'Solid Modeling', '2D Drafting', 'Orthographic Drawing'],
+      paragraphs: [
+        'Dragonslayer CLIOD Final.prt (652 KB) models a multi-bevel tapered blade geometry with a faceted spine, arched guard transition, and cylindrical tang built using parametric sketch profiles and swept/chamfered solid operations in Siemens NX.',
+        'The accompanying engineering drawing sheet (dragonslayer_dwg1.prt, 515 KB) documents orthographic front, side, and plan projections alongside magnified tip and guard detail views, sectional profiles, and a standard title block.',
+      ],
+      figures: [
+        {
+          src: './media/cad-nx-dragonslayer.webp',
+          alt: 'Siemens NX 3D solid model preview of beveled Dragonslayer greatsword blade.',
+          figLabel: 'Fig. 1',
+          caption: '3D solid model preview — Dragonslayer CLIOD Final.prt (Siemens NX, 652 KB).',
+        },
+        {
+          src: './media/cad-nx-dragonslayer-dwg.webp',
+          alt: 'Siemens NX multi-view orthographic engineering drawing of the Dragonslayer blade.',
+          figLabel: 'Fig. 2',
+          caption:
+            'Dimensioned multi-view orthographic engineering drawing sheet — dragonslayer_dwg1.prt (Siemens NX Drafting, 515 KB).',
+        },
+      ],
+    },
   },
 ];
 
@@ -1790,43 +2140,59 @@ export const PUBLICATIONS: PublicationItem[] = [
 
 export const HONORS: HonorItem[] = [
   {
+    date: 'Dec 2026',
+    badge: '🏅 🌍',
+    title: 'Regional Semifinalist — Global Sustainability Challenge 2026–27',
+    org: 'Stanford Doerr School of Sustainability & Global University Network',
+    url: 'https://hub.globalsustainabilitychallenge.org/en/challenges/2026-27',
+    detail:
+      'Selected as a Regional Semifinalist advancing to Phase 2 (Build Up) & Regional Showcases in the international sustainability innovation program.',
+  },
+  {
     date: 'Jul 2026',
+    badge: '🥇 🇺🇳🌏',
     title: '1st Prize — Global & Southeast Asian Divisions',
-    org: 'ISETS-ESCAP Youth Voice Competition',
+    org: 'United Nations ISETS-ESCAP Youth Voice Competition',
     detail: 'Awarded for sustainable rice-husk activated carbon EDLC research.',
   },
   {
     date: 'Jun–Aug 2026',
+    badge: '🔬 🇯🇵',
     title: 'UTRIP 2026 Research Fellowship (1 of 16 Selected)',
     org: 'The University of Tokyo · Graduate School of Science',
     detail: 'Selected from 3,000+ international applicants; Hitosugi Solid-State Chemistry Lab.',
   },
   {
     date: 'Jun 2026',
-    title: 'Bronze Medal — Southeast Asian Division',
-    org: 'CICSIC ASEAN-Indonesia',
+    badge: '🥉 🇨🇳🇮🇩',
+    title: 'Bronze Medal — China International College Students’ Innovation Competition',
+    org: 'CICSIC ASEAN-Indonesia · Southeast Asian Division',
     detail: 'China International College Students’ Innovation Competition for RHAC EDLC electrodes.',
   },
   {
     date: 'Oct 2025',
+    badge: '🥇 🇮🇩',
     title: '1st Place — Indonesian Country Rounds',
     org: 'ASEAN-China-India Youth Leadership Sustainability Startathon (ACIYLS)',
     detail: 'Renewable energy case-study modeling and technical pitch.',
   },
   {
     date: 'Sep–Oct 2025',
+    badge: '🏆 🇯🇵',
     title: 'Best Participant / Best Student Award',
     org: 'BESTS Exchange · Institute of Science Tokyo',
     detail: 'International exchange research program supervised by Dr. Eng. Ir. Farid Triawan.',
   },
   {
     date: 'Apr 2025',
+    badge: '💰 🇺🇸🌏',
     title: 'YSEALI Seeds for the Future Grant ($5,000 USD)',
     org: 'U.S. Department of State · US-ASEAN',
     detail: '"Emerging Leaders" award funding 90+ Thermotalkers assistive devices.',
   },
   {
     date: 'Oct 2024',
+    badge: '🥇 🇮🇩 🥈 🌏',
     title: '1st Place (Indonesia) & 2nd Place (Southeast Asia)',
     org: 'IMechE Speak Out for Engineering (SOfE)',
     detail: 'International engineering technical presentation competition.',
