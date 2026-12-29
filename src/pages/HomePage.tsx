@@ -168,9 +168,7 @@ interface SimulationModalCardProps {
 
 function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCardProps) {
   const showVideo = isVideoAsset(project.thumbnailSrc, project.thumbnailType);
-  const darkMedia =
-    project.thumbnailSrc.toLowerCase().includes('md-cunw-zn5') ||
-    project.thumbnailSrc.toLowerCase().includes('thermotalkers-demo');
+  const darkMedia = project.thumbnailSrc.toLowerCase().includes('thermotalkers-demo');
 
   return (
     <button

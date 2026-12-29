@@ -513,18 +513,18 @@
       "type": "video",
       "width": 1280,
       "height": 720,
-      "bytes": 1318595,
+      "bytes": 1364886,
       "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/06_CuNW_Tensile/CuNW_Zn5_tensile_test.mov",
-      "caption": "OVITO trajectory of 10,752-atom Cu-5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (black background, 10.1 s loop)."
+      "caption": "OVITO white-background trajectory of 10,752-atom Cu-5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (101 frames, 10.1 s loop)."
     },
     {
       "filename": "md-cunw-zn5-poster.webp",
       "type": "image",
       "width": 1280,
       "height": 720,
-      "bytes": 47810,
+      "bytes": 44684,
       "source": "Extracted frame (t=4.5s) from CuNW_Zn5_tensile_test.mov",
-      "caption": "Poster frame for md-cunw-zn5-tensile.mp4."
+      "caption": "White-background poster frame of Cu-5.20 at.% Zn alloy nanowire tensile trajectory."
     },
     {
       "filename": "md-cunw-zn5-stress-strain.webp",

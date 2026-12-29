@@ -39,13 +39,14 @@ async function copyEmailSafe(text: string): Promise<boolean> {
 
 function isDarkHeroVideo(src: string): boolean {
   const lower = src.toLowerCase();
-  if (lower.includes('thermotalkers-demo') || lower.includes('md-cunw-zn5')) {
+  if (lower.includes('thermotalkers-demo')) {
     return true;
   }
   if (
     lower.includes('md-cnt-fracture') ||
     lower.includes('md-silicon-sw') ||
-    lower.includes('md-cu-')
+    lower.includes('md-cu-') ||
+    lower.includes('md-cunw-zn5')
   ) {
     return false;
   }
@@ -220,9 +221,7 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                   <div
                     className={`relative aspect-[16/10] border-y border-journal-rule overflow-hidden ${
                       activeSlide.mediaType === 'video' && isDarkHeroVideo(activeSlide.mediaSrc)
-                        ? activeSlide.mediaSrc.toLowerCase().includes('md-cunw-zn5')
-                          ? 'bg-black'
-                          : 'bg-journal-obsidian'
+                        ? 'bg-journal-obsidian'
                         : 'bg-journal-paper'
                     }`}
                   >
@@ -237,13 +236,7 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                       <ThermotalkersAssemblyViewer compact interactive />
                     ) : activeSlide.mediaType === 'video' ? (
                       isDarkHeroVideo(activeSlide.mediaSrc) ? (
-                        <div
-                          className={`flex h-full w-full items-center justify-center ${
-                            activeSlide.mediaSrc.toLowerCase().includes('md-cunw-zn5')
-                              ? 'bg-black'
-                              : 'bg-journal-obsidian px-4'
-                          }`}
-                        >
+                        <div className="flex h-full w-full items-center justify-center bg-journal-obsidian px-4">
                           <video
                             key={activeSlide.mediaSrc}
                             src={activeSlide.mediaSrc}

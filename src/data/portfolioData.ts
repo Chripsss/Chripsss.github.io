@@ -210,8 +210,8 @@ export const HERO_SLIDES: HeroSlide[] = [
       'End-grip uniaxial tension of a 10,752-atom finite cylindrical Cu–5.20 at.% Zn alloy nanowire (4 nm diameter, 300 K) revealing elastic softening, 7.20 GPa yield peak, and ductile necking.',
     metric: 'UTS = 7.20 GPa @ 9.07% · E = 73.0 GPa',
     mediaType: 'video',
-    mediaSrc: './media/md-cunw-zn5-tensile.mp4',
-    posterSrc: './media/md-cunw-zn5-poster.webp',
+    mediaSrc: './media/md-cunw-zn5-tensile.mp4?v=2',
+    posterSrc: './media/md-cunw-zn5-poster.webp?v=2',
     modalId: 'lammps-cunw-zn5',
     ctaLabel: 'Inspect Nanowire MD',
   },
@@ -1802,11 +1802,11 @@ export const SIMULATION_MODALS: SecondaryProject[] = [
     title: 'Cu–5 at.% Zn Alloy Nanowire: End-Grip Uniaxial Tension (EAM/Alloy)',
     summary:
       '10,752-atom finite cylindrical copper nanowire (5.20 at.% substitutional Zn, 4 nm diameter, CuZn.eam.alloy) pulled at 300 K to 20.1% engineering strain, yielding E = 73.0 GPa and UTS = 7.20 GPa at 9.07% strain.',
-    thumbnailSrc: './media/md-cunw-zn5-tensile.mp4',
+    thumbnailSrc: './media/md-cunw-zn5-tensile.mp4?v=2',
     thumbnailAlt:
       'Looping OVITO trajectory of a 10,752-atom Cu-5 at.% Zn alloy nanowire under uniaxial tension in LAMMPS.',
     thumbnailType: 'video',
-    thumbnailPoster: './media/md-cunw-zn5-poster.webp',
+    thumbnailPoster: './media/md-cunw-zn5-poster.webp?v=2',
     tags: ['LAMMPS', 'EAM/Alloy', 'Cu–Zn Nanowire', 'OVITO'],
     paragraphs: [
       'A finite cylindrical copper nanowire alloyed with substitutional zinc (10,752 total atoms: 10,193 Cu and 559 Zn, 5.20 at.% Zn) was modeled in LAMMPS with non-periodic free boundaries (f f f) using the CuZn.eam.alloy embedded-atom-method potential.',
@@ -1815,13 +1815,13 @@ export const SIMULATION_MODALS: SecondaryProject[] = [
     ],
     figures: [
       {
-        src: './media/md-cunw-zn5-tensile.mp4',
+        src: './media/md-cunw-zn5-tensile.mp4?v=2',
         alt: 'Looping OVITO trajectory of Cu-5 at.% Zn alloy nanowire under uniaxial tension.',
         figLabel: 'Video 1',
         caption:
           'OVITO trajectory of the 10,752-atom Cu–5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (101 frames, 10.1 s loop).',
         mediaType: 'video',
-        poster: './media/md-cunw-zn5-poster.webp',
+        poster: './media/md-cunw-zn5-poster.webp?v=2',
       },
       {
         src: './media/md-cunw-zn5-stress-strain.webp',
