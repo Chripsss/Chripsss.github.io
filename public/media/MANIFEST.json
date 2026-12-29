@@ -1,6 +1,6 @@
 {
   "generated_by": "media-curator + media-processor",
-  "total_files": 95,
+  "total_files": 96,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
     "md-silicon-sw.mp4": true,
@@ -867,6 +867,15 @@
       "bytes": 29752,
       "source": "Personal Research/ROS2/ROS2 Odometry & Localization Documentation.docx",
       "caption": "SLAMTEC RPLIDAR A1M8-R6 360-degree laser scanner development kit (USB serial interface)."
+    },
+    {
+      "filename": "thermotalkers-working-principle.svg",
+      "type": "image",
+      "width": 1200,
+      "height": 720,
+      "bytes": 15760,
+      "source": "Generated vector diagram from verified Chripsss/Thermotalkers firmware & Cirkit Designer schematic",
+      "caption": "Four-stage Thermotalkers working principle: NTC thermistor sensing, Arduino Nano v5.4 predictive smoothing, offline Talkie LPC speech synthesis, and accessible audio readout."
     }
   ]
 }

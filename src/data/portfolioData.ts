@@ -162,7 +162,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-thermotalkers',
     tabLabel: 'Thermotalkers',
-    kicker: 'YSEALI Seeds for the Future · Exploded 3D CAD',
+    kicker: 'YSEALI Seeds for the Future · Exploded CAD & Working Principle',
     title: 'Thermotalkers: Offline Indonesian Talking Lab Thermometer',
     summary:
       'Open-hardware Arduino Nano & Talkie LPC speech thermometer enabling blind and low-vision students to conduct chemistry labs independently — 90+ devices donated across Indonesia & Malaysia.',
@@ -1442,6 +1442,13 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
         ],
         widget: 'thermotalkers-assembly',
         figures: [
+          {
+            src: './media/thermotalkers-working-principle.svg',
+            alt: 'Graphical illustration of the four-stage Thermotalkers working principle: NTC thermistor sensing, Arduino Nano v5.4 predictive smoothing, offline Talkie LPC speech synthesis, and accessible audio readout.',
+            figLabel: 'Fig. 1a',
+            caption:
+              'Graphical illustration of the four-stage Thermotalkers working principle: NTC thermistor sensing, Arduino Nano v5.4 predictive smoothing, offline Talkie LPC speech synthesis, and accessible audio readout.',
+          },
           {
             src: './media/thermotalkers-demo.mp4',
             alt: 'Closeup product demonstration video of the Thermotalkers assistive talking thermometer with 3.5 mm audio jack plug-in.',
