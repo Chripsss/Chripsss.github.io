@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowRight, Check, Copy, Github, Linkedin } from 'lucide-react';
 import type { HeroSlide, ProfileInfo } from '../types/portfolio';
+import { MagnetronSputterViewer } from './interactive/MagnetronSputterViewer';
 
 export interface HeroProps {
   profile: ProfileInfo;
@@ -194,7 +195,10 @@ export function Hero({ profile, slides }: HeroProps) {
                 >
                   {/* Media Stage */}
                   <div className="relative aspect-[16/10] bg-journal-paper border-y border-journal-rule overflow-hidden">
-                    {activeSlide.mediaType === 'video' ? (
+                    {activeSlide.mediaType === '3d' &&
+                    activeSlide.widgetId === 'magnetron-sputterer' ? (
+                      <MagnetronSputterViewer compact interactive />
+                    ) : activeSlide.mediaType === 'video' ? (
                       <video
                         key={activeSlide.mediaSrc}
                         src={activeSlide.mediaSrc}

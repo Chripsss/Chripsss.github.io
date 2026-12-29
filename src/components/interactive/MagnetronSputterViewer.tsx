@@ -172,14 +172,22 @@ function addBoltRing(
   }
 }
 
-export const MagnetronSputterViewer: React.FC = () => {
+export interface MagnetronSputterViewerProps {
+  compact?: boolean;
+  interactive?: boolean;
+}
+
+export const MagnetronSputterViewer: React.FC<MagnetronSputterViewerProps> = ({
+  compact = false,
+  interactive = true,
+}) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [preset, setPreset] = useState<CameraPreset>('cutaway');
   const [stage, setStage] = useState<ProcessStage>('main');
   const [fO2Pct, setFO2Pct] = useState<number>(0.2);
   const [showBField, setShowBField] = useState<boolean>(true);
   const [showEdges, setShowEdges] = useState<boolean>(true);
-  const [autoRotate, setAutoRotate] = useState<boolean>(false);
+  const [autoRotate, setAutoRotate] = useState<boolean>(compact);
   const [webglError, setWebglError] = useState<string | null>(null);
 
   const stageSpec = PROCESS_STAGES.find((s) => s.id === stage) ?? PROCESS_STAGES[2];
@@ -208,11 +216,12 @@ export const MagnetronSputterViewer: React.FC = () => {
   });
 
   useEffect(() => {
+    if (compact) return;
     const cfg = CAMERA_PRESETS[preset];
     cameraGoalRef.current.pos.set(...cfg.pos);
     cameraGoalRef.current.target.set(...cfg.target);
     cameraGoalRef.current.active = true;
-  }, [preset]);
+  }, [preset, compact]);
 
   const handleReset = () => {
     const cfg = CAMERA_PRESETS[preset];
@@ -250,16 +259,28 @@ export const MagnetronSputterViewer: React.FC = () => {
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog('#0F0D18', 20, 40);
 
+    const initPos: [number, number, number] = compact
+      ? [2.2, 1.95, 8.3]
+      : CAMERA_PRESETS.cutaway.pos;
+    const initTarget: [number, number, number] = compact
+      ? [0.15, 0.12, 0]
+      : CAMERA_PRESETS.cutaway.target;
+
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(...CAMERA_PRESETS.cutaway.pos);
+    camera.position.set(...initPos);
 
     const controls = new OrbitControls(camera, renderer.domElement);
-    controls.target.set(...CAMERA_PRESETS.cutaway.target);
+    controls.target.set(...initTarget);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.minDistance = 2.6;
     controls.maxDistance = 20;
     controls.maxPolarAngle = Math.PI * 0.88;
+    if (compact) {
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.enabled = interactive;
+    }
     controls.update();
 
     const cancelGoal = () => {
@@ -890,7 +911,7 @@ export const MagnetronSputterViewer: React.FC = () => {
       }
 
       controls.autoRotate = s.autoRotate;
-      controls.autoRotateSpeed = 0.8;
+      controls.autoRotateSpeed = compact ? 0.65 : 0.8;
       controls.update();
       renderer.render(scene, camera);
     };
@@ -924,7 +945,31 @@ export const MagnetronSputterViewer: React.FC = () => {
       });
       renderer.dispose();
     };
-  }, []);
+  }, [compact, interactive]);
+
+  if (compact) {
+    return (
+      <div className={`relative w-full h-full bg-[#0F0D18] overflow-hidden ${interactive ? '' : 'pointer-events-none'}`}>
+        {webglError ? (
+          <img
+            src="./media/utrip-sputter-machine.webp"
+            alt="RF Magnetron Sputtering System at Hitosugi Lab"
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div
+            ref={containerRef}
+            className={`w-full h-full ${interactive ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'}`}
+          />
+        )}
+        {interactive && !webglError && (
+          <div className="pointer-events-none absolute top-3 right-3 rounded-sm border border-white/15 bg-[#0B0A14]/80 backdrop-blur-sm px-2 py-1 font-mono text-[10px] text-white/80">
+            Interactive 3D · Drag to orbit
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-lg border border-[#E5E3EC] bg-white overflow-hidden shadow-sm">

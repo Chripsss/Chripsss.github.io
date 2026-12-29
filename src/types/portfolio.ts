@@ -20,9 +20,10 @@ export interface HeroSlide {
   title: string;
   summary: string;
   metric: string;
-  mediaType: 'image' | 'video';
+  mediaType: 'image' | 'video' | '3d';
   mediaSrc: string;
   posterSrc?: string;
+  widgetId?: InteractiveWidgetId;
   routeSlug: string;
   ctaLabel: string;
 }
@@ -85,8 +86,9 @@ export interface FlagshipProject {
   cardSummary: string;
   coverSrc: string;
   coverAlt: string;
-  coverType?: 'image' | 'video';
+  coverType?: 'image' | 'video' | '3d';
   coverPoster?: string;
+  coverWidget?: InteractiveWidgetId;
   kpis: KpiMetric[];
   metadata: MetadataItem[];
   recognition?: string;

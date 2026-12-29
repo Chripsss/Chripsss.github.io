@@ -137,8 +137,9 @@ export const HERO_SLIDES: HeroSlide[] = [
     summary:
       'Oxygen partial pressure tuning of RF-sputtered Ti₀.₉₄Ta₀.₀₆O₂ on glass eliminates rutile segregation and reaches a global resistivity minimum via Kröger–Vink defect balance.',
     metric: 'ρ_min = 2.418 × 10⁻³ Ω·cm @ 0.20% O₂',
-    mediaType: 'image',
-    mediaSrc: './media/utrip-fig7.webp',
+    mediaType: '3d',
+    widgetId: 'magnetron-sputterer',
+    mediaSrc: './media/utrip-sputter-machine.webp',
     routeSlug: 'utrip-tto',
     ctaLabel: 'Read UTRIP Case Study',
   },
@@ -182,9 +183,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Oxygen partial pressure optimization, GI-XRD phase stabilization, and Kröger–Vink defect thermodynamics in indium-free Ti₀.₉₄Ta₀.₀₆O₂ transparent conducting oxides deposited on commercial soda-lime glass.',
     cardSummary:
       'RF magnetron sputtering and 500 °C vacuum annealing of 106 nm TTO films at Prof. Taro Hitosugi’s lab (UTRIP 2026), resolving the transition from rutile-mixed disorder to phase-pure degenerate anatase.',
-    coverSrc: './media/utrip-fig7.webp',
+    coverType: '3d',
+    coverWidget: 'magnetron-sputterer',
+    coverSrc: './media/utrip-sputter-machine.webp',
     coverAlt:
-      'Bulk electrical resistivity of sputtered Ti0.94Ta0.06O2 thin films versus oxygen partial pressure f(O2), showing the global minimum at 0.20% O2.',
+      'Interactive 3D cutaway reconstruction of the Hitosugi Lab UHV RF magnetron sputtering system depositing Ti0.94Ta0.06O2 thin films.',
     kpis: [
       {
         value: '2.418 mΩ·cm',

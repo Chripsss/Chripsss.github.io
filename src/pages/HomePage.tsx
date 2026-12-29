@@ -6,7 +6,7 @@ import { Hero } from '../components/Hero';
 import { PublicationsSection } from '../components/PublicationsSection';
 import { AboutFooter } from '../components/AboutFooter';
 import { SimulationModal } from '../components/SimulationModal';
-import { CadModelViewer } from '../components/interactive';
+import { CadModelViewer, MagnetronSputterViewer } from '../components/interactive';
 import {
   CAD_ASSEMBLIES,
   CAD_HIGHLIGHT,
@@ -19,7 +19,7 @@ import {
 } from '../data/portfolioData';
 import type { FlagshipProject, SecondaryProject } from '../types/portfolio';
 
-function isVideoAsset(src: string, explicitType?: 'image' | 'video'): boolean {
+function isVideoAsset(src: string, explicitType?: 'image' | 'video' | '3d'): boolean {
   return explicitType === 'video' || src.toLowerCase().endsWith('.mp4');
 }
 
@@ -38,7 +38,9 @@ function FlagshipCard({
   containMedia = true,
   ctaLabel = 'Read Case Study',
 }: FlagshipCardProps) {
-  const showVideo = isVideoAsset(project.coverSrc, project.coverType);
+  const show3d =
+    project.coverType === '3d' && project.coverWidget === 'magnetron-sputterer';
+  const showVideo = !show3d && isVideoAsset(project.coverSrc, project.coverType);
 
   return (
     <Link
@@ -46,11 +48,13 @@ function FlagshipCard({
       className="journal-card group flex flex-col overflow-hidden focus-visible:outline-plasma-700"
     >
       <div
-        className={`relative w-full overflow-hidden border-b border-journal-rule bg-white ${
-          featured ? 'aspect-[16/10]' : 'aspect-[16/10]'
-        }`}
+        className={`relative w-full overflow-hidden border-b border-journal-rule ${
+          show3d ? 'bg-[#0F0D18]' : 'bg-white'
+        } ${featured ? 'aspect-[16/10]' : 'aspect-[16/10]'}`}
       >
-        {showVideo ? (
+        {show3d ? (
+          <MagnetronSputterViewer compact interactive={false} />
+        ) : showVideo ? (
           <video
             src={project.coverSrc}
             poster={project.coverPoster}
@@ -76,6 +80,11 @@ function FlagshipCard({
           {badgeText && (
             <span className="rounded-sm border border-white/60 bg-journal-obsidian/85 px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.1em] text-white backdrop-blur-sm">
               {badgeText}
+            </span>
+          )}
+          {show3d && (
+            <span className="inline-flex items-center gap-1 rounded-sm border border-white/40 bg-plasma-700/90 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-white backdrop-blur-sm">
+              3D Live
             </span>
           )}
           {showVideo && (
