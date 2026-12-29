@@ -151,7 +151,7 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
           {activeSlide && (
             <div className="lg:col-span-7">
               <div className="bg-white rounded-sm shadow-highlight overflow-hidden border border-white/15">
-                {/* Card Header + 5-Tab Switcher */}
+                {/* Card Header + 6-Tab Switcher */}
                 <div className="px-4 sm:px-5 pt-3.5 bg-white">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-journal-muted">
@@ -165,7 +165,7 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                   <div
                     role="tablist"
                     aria-label="Featured research highlights"
-                    className="mt-2.5 flex items-center gap-4 overflow-x-auto border-t border-journal-rule/60 pt-1 -mb-[1px]"
+                    className="mt-2.5 flex items-center gap-3.5 overflow-x-auto border-t border-journal-rule/60 pt-1 -mb-[1px]"
                   >
                     {slides.map((slide, idx) => {
                       const selected = idx === activeIndex;

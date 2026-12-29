@@ -1,9 +1,12 @@
 {
   "generated_by": "media-curator",
-  "total_files": 41,
+  "total_files": 58,
   "videos_ok": {
     "md-cnt-fracture.mp4": true,
-    "md-silicon-sw.mp4": true
+    "md-silicon-sw.mp4": true,
+    "md-cu-tensile.mp4": true,
+    "md-cu-compression.mp4": true,
+    "md-cunw-zn5-tensile.mp4": true
   },
   "assets": [
     {
@@ -466,6 +469,69 @@
       "bytes": 85622,
       "source": "Final Project FME_Christian_Raphael.docx (Figure 4)",
       "caption": "OVITO atomic snapshots of bulk FCC copper before and after [001] compressive loading to -50% strain."
+    },
+    {
+      "filename": "md-cu-tensile.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1036904,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/FCC_Cu_tension_test.mov",
+      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper undergoing [001] uniaxial tensile cleavage at 300 K (51 frames, 5.1 s loop)."
+    },
+    {
+      "filename": "md-cu-tensile-poster.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "bytes": 58454,
+      "source": "Extracted frame (t=3.5s) from FCC_Cu_tension_test.mov",
+      "caption": "Poster frame of bulk FCC copper [001] tensile cleavage trajectory."
+    },
+    {
+      "filename": "md-cu-compression.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "bytes": 949488,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/04_Compression_Test/FCC_Cu_compression_test.mov",
+      "caption": "OVITO trajectory of 4,000-atom bulk FCC copper under uniaxial-strain compression to -50% at 300 K (76 frames, 7.6 s loop)."
+    },
+    {
+      "filename": "md-cu-compression-poster.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "bytes": 32962,
+      "source": "Extracted frame (t=5.0s) from FCC_Cu_compression_test.mov",
+      "caption": "Poster frame of bulk FCC copper uniaxial-strain compression trajectory."
+    },
+    {
+      "filename": "md-cunw-zn5-tensile.mp4",
+      "type": "video",
+      "width": 1280,
+      "height": 720,
+      "bytes": 1318595,
+      "source": "Personal Research/[Extra] Molecular dynamics/lammps_final/06_CuNW_Tensile/CuNW_Zn5_tensile_test.mov",
+      "caption": "OVITO trajectory of 10,752-atom Cu-5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (101 frames, 10.1 s loop)."
+    },
+    {
+      "filename": "md-cunw-zn5-poster.webp",
+      "type": "image",
+      "width": 1280,
+      "height": 720,
+      "bytes": 43182,
+      "source": "Extracted frame (t=4.5s) from CuNW_Zn5_tensile_test.mov",
+      "caption": "Poster frame of Cu-5.20 at.% Zn alloy nanowire tensile trajectory."
+    },
+    {
+      "filename": "md-cunw-zn5-stress-strain.webp",
+      "type": "image",
+      "width": 1200,
+      "height": 750,
+      "bytes": 62132,
+      "source": "Generated from Personal Research/[Extra] Molecular dynamics/lammps_final/06_CuNW_Tensile/CuNW_Zn5_tensile_stress_strain.dat",
+      "caption": "Uniaxial tensile stress-strain response of Cu-5.20 at.% Zn nanowire at 300 K (E = 73.0 GPa, UTS = 7.20 GPa at 9.07% strain)."
     }
   ]
 }

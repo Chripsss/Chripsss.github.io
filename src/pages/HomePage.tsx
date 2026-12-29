@@ -336,8 +336,8 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-[44ch] text-[13.5px] leading-relaxed text-ink-muted">
-                LAMMPS molecular dynamics (AIREBO, OPLS-AA, EAM Cu, Stillinger–Weber Si) and 3D
-                collective-dynamics models in MATLAB.
+                LAMMPS molecular dynamics (AIREBO, OPLS-AA, EAM Cu, Cu–Zn EAM/Alloy,
+                Stillinger–Weber Si) and 3D collective-dynamics models in MATLAB.
               </p>
             </div>
 
@@ -350,6 +350,9 @@ export default function HomePage() {
                   ctaLabel="Read Case Study"
                 />
               ))}
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {SIMULATION_MODALS.map((sim, idx) => (
                 <SimulationModalCard
                   key={sim.id}

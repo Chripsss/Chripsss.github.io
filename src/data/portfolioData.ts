@@ -131,7 +131,7 @@ export const PROFILE_INFO: ProfileInfo = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-utrip',
-    tabLabel: 'TTO Thin Films',
+    tabLabel: 'TTO Films',
     kicker: 'UTRIP 2026 · University of Tokyo',
     title: 'Modulating Electrical Transport in Ta-Doped Anatase TiO₂',
     summary:
@@ -145,7 +145,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-rhac',
-    tabLabel: 'RHAC Electrodes',
+    tabLabel: 'RHAC Cells',
     kicker: 'Submitted · J. Appl. Electrochem.',
     title: 'Fluorine-Free Rice-Husk Activated Carbon Electrodes',
     summary:
@@ -159,7 +159,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-cnt',
-    tabLabel: 'CNT Fracture',
+    tabLabel: 'CNT MD',
     kicker: 'Atomistic Molecular Dynamics',
     title: 'Reactive Bond Rupture in Single-Walled Carbon Nanotubes',
     summary:
@@ -173,20 +173,35 @@ export const HERO_SLIDES: HeroSlide[] = [
   },
   {
     id: 'slide-fcc-cu',
-    tabLabel: 'FCC Copper',
-    kicker: 'LAMMPS EAM · OVITO Visualization',
+    tabLabel: 'FCC Cu',
+    kicker: 'LAMMPS EAM · OVITO Trajectory',
     title: 'Elastic Tensor & Uniaxial Mechanics of Bulk FCC Copper',
     summary:
       '4,000-atom Cu_u3.eam crystal benchmarked for 0 K cohesive energy, Born-stable Voigt elastic moduli, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
     metric: 'C₁₁ = 167.3 GPa · UTS = 15.75 GPa',
-    mediaType: 'image',
-    mediaSrc: './media/md-cu-ovito-compression.webp',
+    mediaType: 'video',
+    mediaSrc: './media/md-cu-tensile.mp4',
+    posterSrc: './media/md-cu-tensile-poster.webp',
     routeSlug: 'lammps-fcc-copper',
     ctaLabel: 'Explore Cu Case Study',
   },
   {
+    id: 'slide-cunw-zn5',
+    tabLabel: 'Cu–Zn NW',
+    kicker: 'LAMMPS EAM/Alloy · OVITO Trajectory',
+    title: 'Uniaxial Tensile Mechanics of 5 at.% Zn-Doped Cu Nanowires',
+    summary:
+      'End-grip uniaxial tension of a 10,752-atom finite cylindrical Cu–5.20 at.% Zn alloy nanowire (4 nm diameter, 300 K) revealing elastic softening, 7.20 GPa yield peak, and ductile necking.',
+    metric: 'UTS = 7.20 GPa @ 9.07% · E = 73.0 GPa',
+    mediaType: 'video',
+    mediaSrc: './media/md-cunw-zn5-tensile.mp4',
+    posterSrc: './media/md-cunw-zn5-poster.webp',
+    modalId: 'lammps-cunw-zn5',
+    ctaLabel: 'Inspect Nanowire MD',
+  },
+  {
     id: 'slide-silicon-sw',
-    tabLabel: 'Silicon MD',
+    tabLabel: 'Si MD',
     kicker: 'LAMMPS Stillinger–Weber · OVITO',
     title: 'Diamond-Cubic Silicon Trajectory & Voigt Elastic Scan',
     summary:
@@ -750,9 +765,11 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Embedded-atom-method (Cu_u3.eam) molecular dynamics characterization of defect-free 10×10×10 FCC copper (4,000 atoms): 0 K cohesive energy, six-direction Voigt elastic constants with Born stability checks, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
     cardSummary:
       'Full LAMMPS mechanical benchmark (with Raphael Antonio) yielding E_coh = −3.54 eV/atom, C₁₁/C₁₂/C₄₄ = 167.3 / 124.2 / 76.5 GPa (Zener A = 3.55), and 15.75 GPa ideal tensile peak vs. anharmonic compression stiffening.',
-    coverSrc: './media/md-cu-ovito-compression.webp',
+    coverType: 'video',
+    coverSrc: './media/md-cu-tensile.mp4',
+    coverPoster: './media/md-cu-tensile-poster.webp',
     coverAlt:
-      'OVITO visualization of 4,000-atom bulk FCC copper unloaded versus compressed to −50% uniaxial strain in LAMMPS.',
+      'Looping OVITO trajectory of 4,000-atom bulk FCC copper undergoing [001] uniaxial tensile cleavage in LAMMPS.',
     kpis: [
       {
         value: '−3.54 eV/atom',
@@ -869,11 +886,29 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       },
       {
         id: 'cu-ovito',
-        title: 'OVITO Atomic-Scale Deformation Snapshots',
+        title: 'OVITO Atomic-Scale Deformation Trajectories & Snapshots',
         paragraphs: [
-          'Saved LAMMPS trajectories were inspected in OVITO to visualize the lattice before and after extreme deformation. Under [001] tension, cohesive rupture opens a clean cleavage void across the periodic cross-section consistent with the abrupt energy release above 19.1% strain; under −50% compression, severe planar packing collapse reflects the extreme hydrostatic pressure (~365 GPa mean pressure).',
+          'Saved LAMMPS trajectories were rendered in OVITO to visualize the lattice throughout extreme deformation. Under [001] tension, cohesive rupture opens a clean cleavage void across the periodic cross-section consistent with the abrupt energy release above 19.1% strain; under −50% compression, severe planar packing collapse reflects the extreme hydrostatic pressure (~365 GPa mean pressure).',
         ],
         figures: [
+          {
+            src: './media/md-cu-tensile.mp4',
+            alt: 'Looping OVITO trajectory of bulk FCC copper undergoing [001] tensile cleavage.',
+            figLabel: 'Video 1',
+            caption:
+              'OVITO trajectory of 4,000-atom bulk FCC copper under [001] uniaxial tensile loading to cohesive cleavage (51 frames, 5.1 s loop).',
+            mediaType: 'video',
+            poster: './media/md-cu-tensile-poster.webp',
+          },
+          {
+            src: './media/md-cu-compression.mp4',
+            alt: 'Looping OVITO trajectory of bulk FCC copper undergoing uniaxial-strain compression to -50%.',
+            figLabel: 'Video 2',
+            caption:
+              'OVITO trajectory of 4,000-atom bulk FCC copper under uniaxial-strain compression to −50% engineering strain (76 frames, 7.6 s loop).',
+            mediaType: 'video',
+            poster: './media/md-cu-compression-poster.webp',
+          },
           {
             src: './media/md-cu-ovito-tensile.webp',
             alt: 'OVITO atomic snapshots of FCC copper before and after tensile loading.',
@@ -1242,6 +1277,42 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
 ];
 
 export const SIMULATION_MODALS: SecondaryProject[] = [
+  {
+    id: 'lammps-cunw-zn5',
+    category: 'Simulations',
+    title: 'Cu–5 at.% Zn Alloy Nanowire: End-Grip Uniaxial Tension (EAM/Alloy)',
+    summary:
+      '10,752-atom finite cylindrical copper nanowire (5.20 at.% substitutional Zn, 4 nm diameter, CuZn.eam.alloy) pulled at 300 K to 20.1% engineering strain, yielding E = 73.0 GPa and UTS = 7.20 GPa at 9.07% strain.',
+    thumbnailSrc: './media/md-cunw-zn5-tensile.mp4',
+    thumbnailAlt:
+      'Looping OVITO trajectory of a 10,752-atom Cu-5 at.% Zn alloy nanowire under uniaxial tension in LAMMPS.',
+    thumbnailType: 'video',
+    thumbnailPoster: './media/md-cunw-zn5-poster.webp',
+    tags: ['LAMMPS', 'EAM/Alloy', 'Cu–Zn Nanowire', 'OVITO'],
+    paragraphs: [
+      'A finite cylindrical copper nanowire alloyed with substitutional zinc (10,752 total atoms: 10,193 Cu and 559 Zn, 5.20 at.% Zn) was modeled in LAMMPS with non-periodic free boundaries (f f f) using the CuZn.eam.alloy embedded-atom-method potential.',
+      'Following conjugate-gradient energy minimization, thin 0.5 Å end grips were frozen at the bottom (175 atoms) and top (177 atoms) while the mobile middle core (10,400 atoms) equilibrated under NVT at 300 K to a reference grip separation of L₀ = 99.46 Å (nominal circular cross-section A = π × (20 Å)² = 1,256.6 Å²).',
+      'Equal-and-opposite end-grip velocities of ±0.05 Å/ps drove uniaxial tension to 20.11% engineering strain (2,001 logged stress–strain points). Linear regression across 0.2%–5.0% strain recovers an apparent axial modulus of E = 73.0 GPa, peaking at UTS = 7.20 GPa (56.51 eV/Å grip force) at 9.07% strain before yielding and ductile plastic flow down to 3.46 GPa at 20.11% strain.',
+    ],
+    figures: [
+      {
+        src: './media/md-cunw-zn5-tensile.mp4',
+        alt: 'Looping OVITO trajectory of Cu-5 at.% Zn alloy nanowire under uniaxial tension.',
+        figLabel: 'Video 1',
+        caption:
+          'OVITO trajectory of the 10,752-atom Cu–5.20 at.% Zn alloy nanowire under end-grip uniaxial tension at 300 K (101 frames, 10.1 s loop).',
+        mediaType: 'video',
+        poster: './media/md-cunw-zn5-poster.webp',
+      },
+      {
+        src: './media/md-cunw-zn5-stress-strain.webp',
+        alt: 'Uniaxial tensile stress-strain curve of Cu-5 at.% Zn nanowire showing E=73.0 GPa and UTS=7.20 GPa at 9.07% strain.',
+        figLabel: 'Fig. 1',
+        caption:
+          'Verified stress–strain curve from CuNW_Zn5_tensile_stress_strain.dat (2,001 points): E = 73.0 GPa (0.2%–5% fit), UTS = 7.20 GPa at 9.07% strain.',
+      },
+    ],
+  },
   {
     id: 'sw-silicon-md',
     category: 'Simulations',
