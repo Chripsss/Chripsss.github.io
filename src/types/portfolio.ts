@@ -155,6 +155,8 @@ export interface ThermotalkersShowcaseData {
   subtitle: string;
   heroImageSrc: string;
   heroImageAlt: string;
+  componentsImageSrc: string;
+  componentsImageAlt: string;
   demoVideoSrc: string;
   demoPosterSrc: string;
   wiringImageSrc: string;

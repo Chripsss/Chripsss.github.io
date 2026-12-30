@@ -781,7 +781,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     subtitle:
       'MATLAB and XSteam modeling of a four-component indirect liquid cooling loop across repeated NEDC drive cycles — mapping outlet pressure, battery heat load, and coefficient of performance (COP) operating regimes for a 17.7 kWh pack.',
     cardSummary:
-      'MATLAB + XSteam simulation (with M. J. A. Irsan & N. L. Long) of an MP150-pumped EV indirect liquid cooling loop predicting COP 5–11 at steady 0.5–1 kW loads and COP 30–40 under 2 kW aggressive discharge above 1.8 bar.',
+      'MATLAB + XSteam simulation of an MP150-pumped EV indirect liquid cooling loop predicting COP 5–11 at steady 0.5–1 kW loads and COP 30–40 under 2 kW aggressive discharge above 1.8 bar.',
     coverSrc: './media/btms-cop-surface.webp',
     coverAlt:
       '3D COP performance surface plotted against cooling-loop outlet pressure and battery heat load for the indirect liquid-cooled EV BTMS simulation.',
@@ -1056,7 +1056,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     subtitle:
       'Embedded-atom-method (Cu_u3.eam) molecular dynamics characterization of defect-free 10×10×10 FCC copper (4,000 atoms): 0 K cohesive energy, six-direction Voigt elastic constants with Born stability checks, and asymmetric ±50% uniaxial-strain tension and compression at 300 K.',
     cardSummary:
-      'Full LAMMPS mechanical benchmark (with Raphael Antonio) yielding E_coh = −3.54 eV/atom, C₁₁/C₁₂/C₄₄ = 167.3 / 124.2 / 76.5 GPa (Zener A = 3.55), and 15.75 GPa ideal tensile peak vs. anharmonic compression stiffening.',
+      'Full LAMMPS mechanical benchmark yielding E_coh = −3.54 eV/atom, C₁₁/C₁₂/C₄₄ = 167.3 / 124.2 / 76.5 GPa (Zener A = 3.55), and 15.75 GPa ideal tensile peak vs. anharmonic compression stiffening.',
     coverType: 'video',
     coverSrc: './media/md-cu-tensile.mp4',
     coverPoster: './media/md-cu-tensile-poster.webp',
@@ -1698,6 +1698,9 @@ export const THERMOTALKERS_SHOWCASE: ThermotalkersShowcaseData = {
   heroImageSrc: './media/thermotalkers-hero-3128.webp',
   heroImageAlt:
     'Thermotalkers inclusive STEM chemistry workshop featuring hands-on accessible temperature measurements.',
+  componentsImageSrc: './media/thermotalkers-components.webp',
+  componentsImageAlt:
+    'Labeled Thermotalkers hardware components diagram highlighting the USB-C plug, 3.5 mm audio jack, temperature sensor probe, and power switch.',
   demoVideoSrc: './media/thermotalkers-demo.mp4',
   demoPosterSrc: './media/thermotalkers-demo-poster.webp',
   wiringImageSrc: './media/thermotalkers-cirkit-wiring.webp',
@@ -1973,14 +1976,14 @@ export const CAD_ASSEMBLIES: CadAssemblyItem[] = [
     title: '2-Inch Planar RF Magnetron Sputter Cathode',
     subtitle: 'Ongoing Mechanical Design · Balanced Magnetic Array & Water-Cooled Backing Block',
     status: 'Current Ongoing Project',
-    software: ['SolidWorks', 'Siemens NX', 'Fusion 360', 'Three.js / GLTF'],
+    software: ['Siemens NX', 'Three.js / GLTF'],
     summary:
       'Active CAD design of a 2-inch planar RF magnetron sputter cathode featuring a ConFlat stainless-steel mounting flange, cutaway dark-space anode shield skirt, water-cooled OFHC copper backing block with chilled-water manifold tubes, central alumina-insulated RF coaxial feedthrough, balanced NdFeB N/S magnet pack on a soft-iron yoke, and a sintered ceramic target with an annular erosion racetrack beneath an E×B confined plasma ring.',
     specs: [
       { label: 'Target Diameter', value: '2 in. (50.8 mm) sintered ceramic disc' },
       { label: 'Cooling Architecture', value: 'OFHC copper backing block · twin water tubes' },
       { label: 'Magnetic Pack', value: 'Balanced NdFeB N-core + S-ring + soft-iron yoke' },
-      { label: 'Primary CAD Tools', value: 'SolidWorks · Siemens NX · Fusion 360' },
+      { label: 'Primary CAD Tool', value: 'Siemens NX' },
     ],
   },
 ];
@@ -2175,7 +2178,6 @@ export const PUBLICATIONS: PublicationItem[] = [
 export const HONORS: HonorItem[] = [
   {
     date: 'Dec 2026',
-    badge: '🏅',
     title: 'Regional Semifinalist — Stanford Global Sustainability 2026–27 Challenge',
     org: 'Stanford Doerr School of Sustainability & Global University Network',
     url: 'https://hub.globalsustainabilitychallenge.org/en/challenges/2026-27',
@@ -2184,51 +2186,51 @@ export const HONORS: HonorItem[] = [
   },
   {
     date: 'Jul 2026',
-    badge: '🥇',
     title: '1st Prize — Global & Southeast Asian Divisions',
     org: 'United Nations ISETS-ESCAP Youth Voice Competition',
+    url: 'https://isets.org/youth2026/',
     detail: 'Awarded for sustainable rice-husk activated carbon EDLC research.',
   },
   {
     date: 'Jun–Aug 2026',
-    badge: '🔬',
-    title: 'UTRIP 2026 Research Fellowship (1 of 16 Selected)',
+    title: 'University of Tokyo Research Internship Program 2026 — Research Fellowship (1 of 16 Selected)',
     org: 'The University of Tokyo · Graduate School of Science',
+    url: 'https://www.s.u-tokyo.ac.jp/en/utrip/',
     detail: 'Selected from 3,000+ international applicants; Hitosugi Solid-State Chemistry Lab.',
   },
   {
     date: 'Jun 2026',
-    badge: '🥉',
     title: 'Bronze Medal — China International College Students’ Innovation Competition',
     org: 'CICSIC ASEAN-Indonesia · Southeast Asian Division',
+    url: 'https://events.xmu.edu.my/seacicsic26/',
     detail: 'China International College Students’ Innovation Competition for RHAC EDLC electrodes.',
   },
   {
     date: 'Oct 2025',
-    badge: '🥇',
     title: '1st Place — Indonesian Country Rounds',
     org: 'ASEAN-China-India Youth Leadership Sustainability Startathon (ACIYLS)',
+    url: 'https://www.osgyouthalliance.org/',
     detail: 'Renewable energy case-study modeling and technical pitch.',
   },
   {
     date: 'Sep–Oct 2025',
-    badge: '🏆',
     title: 'Best Participant / Best Student Award',
     org: 'BESTS Exchange · Institute of Science Tokyo',
+    url: 'https://www.isct.ac.jp/en',
     detail: 'International exchange research program supervised by Dr. Eng. Ir. Farid Triawan.',
   },
   {
     date: 'Apr 2025',
-    badge: '💰',
     title: 'YSEALI Seeds for the Future Grant ($5,000 USD)',
     org: 'U.S. Department of State · US-ASEAN',
+    url: 'https://ysealiseeds.com',
     detail: '"Emerging Leaders" award funding 90+ Thermotalkers assistive devices.',
   },
   {
     date: 'Oct 2024',
-    badge: '🥇🥈',
     title: '1st Place (Indonesia) & 2nd Place (Southeast Asia)',
     org: 'IMechE Speak Out for Engineering (SOfE)',
+    url: 'https://www.imeche.org/get-involved/young-members-network/speak-out-for-engineering/about-the-competition',
     detail: 'International engineering technical presentation competition.',
   },
 ];

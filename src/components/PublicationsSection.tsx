@@ -274,9 +274,9 @@ export function PublicationsSection({ publications, honors }: PublicationsSectio
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 hover:underline whitespace-nowrap"
-                          aria-label={`View ${honor.title}`}
+                          aria-label={`Official website for ${honor.title}`}
                         >
-                          <span>View Challenge</span>
+                          <span>Official Website</span>
                           <ExternalLink className="w-3 h-3" aria-hidden="true" />
                         </a>
                       )}

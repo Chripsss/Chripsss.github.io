@@ -67,10 +67,10 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
       aria-labelledby="thermotalkers-showcase-title"
       className="overflow-hidden rounded-sm border border-plasma-200/80 border-t-2 border-t-plasma-700 bg-white shadow-card"
     >
-      {/* Top Hero Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left: Primary Documentary Hero Image */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-journal-obsidian lg:col-span-7 lg:aspect-auto lg:min-h-[380px]">
+      {/* Row 1: Full-Width Dual-Visual Hero Banner (People 2/3 + Components Diagram 1/3, Equal Height) */}
+      <div className="grid grid-cols-1 border-b border-journal-rule md:grid-cols-12">
+        {/* Left: Primary Documentary Hero Image (people take up more space) */}
+        <div className="relative aspect-[3/2] w-full overflow-hidden bg-journal-obsidian md:col-span-8 md:aspect-auto md:h-[430px] lg:h-[480px]">
           <img
             src={data.heroImageSrc}
             alt={data.heroImageAlt}
@@ -81,56 +81,44 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-journal-obsidian/70 via-journal-obsidian/15 to-transparent"
             aria-hidden="true"
           />
-          <div className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 flex flex-wrap items-center gap-2">
+          <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2 sm:left-4 sm:top-4">
             <span className="rounded-sm border border-white/40 bg-journal-obsidian/85 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-white backdrop-blur-sm">
               Flagship Spotlight · Assistive Hardware
             </span>
           </div>
-          <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
             <span className="inline-flex items-center rounded-sm border border-plasma-300/40 bg-plasma-900/85 px-2.5 py-1 font-mono text-[10.5px] font-medium text-plasma-100 backdrop-blur-sm">
               YSEALI Seeds for the Future · $5,000 USD
             </span>
           </div>
         </div>
 
-        {/* Right: Editorial Framing, 2x2 KPIs, CTA */}
-        <div className="flex flex-col justify-between p-5 sm:p-7 lg:col-span-5">
-          <div>
-            <p className="journal-kicker">{data.kicker}</p>
-            <h3
-              id="thermotalkers-showcase-title"
-              className="mt-2 font-serif text-[1.55rem] sm:text-[1.78rem] font-medium leading-[1.18] tracking-[-0.015em] text-journal-ink"
-            >
-              {data.title}
-            </h3>
-            <p className="mt-3 text-[13.5px] sm:text-[14px] leading-[1.64] text-journal-body">
-              {data.subtitle}
-            </p>
+        {/* Right: Hardware Components Diagram (matching full hero height) */}
+        <div className="relative flex items-center justify-center border-t border-journal-rule bg-[#F8F7F3] p-3 sm:p-4 md:col-span-4 md:h-[430px] md:border-l md:border-t-0 lg:h-[480px]">
+          <img
+            src={data.componentsImageSrc}
+            alt={data.componentsImageAlt}
+            loading="eager"
+            className="h-full max-h-full w-full object-contain"
+          />
+        </div>
+      </div>
 
-            {/* 2x2 Verified KPI Metrics */}
-            <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-journal-rule pt-4">
-              {data.metrics.slice(0, 4).map((metric) => (
-                <div
-                  key={metric.label}
-                  className="min-w-0 rounded-sm border border-journal-rule/80 bg-journal-paper/70 px-3 py-2.5"
-                >
-                  <dt className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-journal-muted">
-                    {metric.label}
-                  </dt>
-                  <dd className="mt-0.5 tabular-nums font-mono text-[15px] sm:text-[16px] font-semibold leading-tight text-journal-ink">
-                    {metric.value}
-                  </dd>
-                  {metric.sublabel && (
-                    <p className="mt-0.5 truncate text-[10.5px] text-journal-muted">
-                      {metric.sublabel}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </dl>
-          </div>
+      {/* Row 2: Editorial Framing, Primary CTA & 2×2 KPIs */}
+      <div className="grid grid-cols-1 items-center gap-6 p-5 sm:p-7 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <p className="journal-kicker">{data.kicker}</p>
+          <h3
+            id="thermotalkers-showcase-title"
+            className="mt-2 font-serif text-[1.55rem] font-medium leading-[1.18] tracking-[-0.015em] text-journal-ink sm:text-[1.78rem]"
+          >
+            {data.title}
+          </h3>
+          <p className="mt-3 max-w-[62ch] text-[13.5px] leading-[1.64] text-journal-body sm:text-[14px]">
+            {data.subtitle}
+          </p>
 
-          <div className="mt-6 pt-4 border-t border-journal-rule/80">
+          <div className="mt-5">
             <Link
               to={`/${data.routeSlug}`}
               className="group inline-flex w-full items-center justify-center gap-2 rounded-sm bg-plasma-700 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-plasma-800 sm:w-auto"
@@ -143,6 +131,28 @@ export function ThermotalkersShowcase({ data }: ThermotalkersShowcaseProps) {
             </Link>
           </div>
         </div>
+
+        {/* 2x2 Verified KPI Metrics */}
+        <dl className="grid grid-cols-2 gap-3 lg:col-span-5">
+          {data.metrics.slice(0, 4).map((metric) => (
+            <div
+              key={metric.label}
+              className="min-w-0 rounded-sm border border-journal-rule/80 bg-journal-paper/70 px-3 py-2.5"
+            >
+              <dt className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-journal-muted">
+                {metric.label}
+              </dt>
+              <dd className="mt-0.5 tabular-nums font-mono text-[15px] font-semibold leading-tight text-journal-ink sm:text-[16px]">
+                {metric.value}
+              </dd>
+              {metric.sublabel && (
+                <p className="mt-0.5 truncate text-[10.5px] text-journal-muted">
+                  {metric.sublabel}
+                </p>
+              )}
+            </div>
+          ))}
+        </dl>
       </div>
 
       {/* Sponsors & Collaborating Parties Bar */}
