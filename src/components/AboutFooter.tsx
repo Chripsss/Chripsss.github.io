@@ -46,11 +46,11 @@ export function AboutFooter({ profile }: AboutFooterProps) {
     <footer
       id="section-about"
       aria-labelledby="about-heading"
-      className="bg-journal-paper border-t border-journal-rule scroll-mt-16"
+      className="bg-white border-t border-journal-rule scroll-mt-16"
     >
       <div className="max-w-editorial mx-auto px-6 lg:px-8 py-16 lg:py-20">
         <div className="pb-8 border-b border-journal-rule">
-          <p className="journal-kicker mb-2">06 · Academic Profile</p>
+          <p className="journal-kicker mb-2">07 · Academic Profile</p>
           <h2
             id="about-heading"
             className="font-serif text-[2rem] sm:text-[2.35rem] font-medium leading-[1.15] tracking-[-0.015em] text-journal-ink"

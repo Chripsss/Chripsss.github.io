@@ -177,27 +177,26 @@ export interface ThermotalkersShowcaseData {
 export interface RapidCadShowcaseData {
   kicker: string;
   title: string;
-  subtitle: string;
+  period: string;
+  summary: string;
   heroImageSrc: string;
   heroImageAlt: string;
-  logoImageSrc: string;
-  logoImageAlt: string;
-  workshopImageSrc: string;
-  workshopImageAlt: string;
-  winnersImageSrc: string;
-  winnersImageAlt: string;
-  stageImageSrc: string;
-  stageImageAlt: string;
   metrics: KpiMetric[];
-  partners: PartnerLogoItem[];
-  phase1Title: string;
-  phase1Subtitle: string;
-  phase1Points: string[];
-  phase2Title: string;
-  phase2Subtitle: string;
-  phase2Points: string[];
+  tags: string[];
   routeSlug: string;
   ctaLabel: string;
+}
+
+export interface CommitteePositionItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  scopeTag: string;
+  summary: string;
+  highlights: string[];
+  routeSlug?: string;
+  ctaLabel?: string;
 }
 
 export interface SkillGroup {

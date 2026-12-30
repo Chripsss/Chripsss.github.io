@@ -14,6 +14,7 @@ const NAV_ITEMS = [
   { label: 'Coding', targetId: 'section-coding' },
   { label: 'CAD', targetId: 'section-cad' },
   { label: 'Publications', targetId: 'section-publications' },
+  { label: 'Leadership', targetId: 'section-leadership' },
   { label: 'About', targetId: 'section-about' },
 ];
 

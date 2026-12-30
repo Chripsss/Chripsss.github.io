@@ -6,6 +6,7 @@ import { Hero } from '../components/Hero';
 import { RapidCadShowcase } from '../components/RapidCadShowcase';
 import { ThermotalkersShowcase } from '../components/ThermotalkersShowcase';
 import { PublicationsSection } from '../components/PublicationsSection';
+import { CommitteeSection } from '../components/CommitteeSection';
 import { AboutFooter } from '../components/AboutFooter';
 import { SimulationModal } from '../components/SimulationModal';
 import { FigureLightbox } from '../components/FigureLightbox';
@@ -17,6 +18,7 @@ import {
 import {
   CAD_ASSEMBLIES,
   CAD_GALLERY,
+  COMMITTEE_POSITIONS,
   FLAGSHIP_PROJECTS,
   HERO_SLIDES,
   HONORS,
@@ -576,13 +578,9 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
-                National CAD competition leadership (RapidCAD 2026), interactive 3D vacuum-hardware
-                assemblies, and native Siemens NX part &amp; drafting archives.
+                Interactive 3D vacuum-hardware assemblies, native Siemens NX part &amp; drafting
+                archives, and national CAD competition leadership.
               </p>
-            </div>
-
-            <div className="mt-9">
-              <RapidCadShowcase data={RAPIDCAD_SHOWCASE} />
             </div>
 
             {/* Inline Interactive 3D CAD Viewport Card */}
@@ -752,14 +750,22 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
+
+            {/* RapidCAD 2026 Competition Highlight (placed below CAD assemblies & gallery) */}
+            <div className="mt-10">
+              <RapidCadShowcase data={RAPIDCAD_SHOWCASE} />
+            </div>
           </div>
         </section>
 
         {/* 05 · PUBLICATIONS & HONORS (bg-white) */}
         <PublicationsSection publications={PUBLICATIONS} honors={HONORS} />
+
+        {/* 06 · COMMITTEE POSITIONS & LEADERSHIP (bg-journal-paper) */}
+        <CommitteeSection positions={COMMITTEE_POSITIONS} />
       </main>
 
-      {/* 06 · ABOUT & TECHNICAL PROFILE (bg-journal-paper + obsidian footer) */}
+      {/* 07 · ABOUT & TECHNICAL PROFILE (bg-white + obsidian footer) */}
       <AboutFooter profile={PROFILE_INFO} />
 
       <SimulationModal
