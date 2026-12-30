@@ -2181,6 +2181,7 @@ export const HONORS: HonorItem[] = [
     title: 'Regional Semifinalist — Stanford Global Sustainability 2026–27 Challenge',
     org: 'Stanford Doerr School of Sustainability & Global University Network',
     url: 'https://hub.globalsustainabilitychallenge.org/en/challenges/2026-27',
+    linkText: 'Stanford Global Sustainability 2026–27 Challenge',
     detail:
       'Selected as a Regional Semifinalist advancing to Phase 2 (Build Up) & Regional Showcases in the international sustainability innovation program.',
   },
@@ -2189,6 +2190,7 @@ export const HONORS: HonorItem[] = [
     title: '1st Prize — Global & Southeast Asian Divisions',
     org: 'United Nations ISETS-ESCAP Youth Voice Competition',
     url: 'https://isets.org/youth2026/',
+    linkText: 'United Nations ISETS-ESCAP Youth Voice Competition',
     detail: 'Awarded for sustainable rice-husk activated carbon EDLC research.',
   },
   {
@@ -2196,6 +2198,7 @@ export const HONORS: HonorItem[] = [
     title: 'University of Tokyo Research Internship Program 2026 — Research Fellowship (1 of 16 Selected)',
     org: 'The University of Tokyo · Graduate School of Science',
     url: 'https://www.s.u-tokyo.ac.jp/en/utrip/',
+    linkText: 'University of Tokyo Research Internship Program 2026',
     detail: 'Selected from 3,000+ international applicants; Hitosugi Solid-State Chemistry Lab.',
   },
   {
@@ -2203,6 +2206,7 @@ export const HONORS: HonorItem[] = [
     title: 'Bronze Medal — China International College Students’ Innovation Competition',
     org: 'CICSIC ASEAN-Indonesia · Southeast Asian Division',
     url: 'https://events.xmu.edu.my/seacicsic26/',
+    linkText: 'China International College Students’ Innovation Competition',
     detail: 'China International College Students’ Innovation Competition for RHAC EDLC electrodes.',
   },
   {
@@ -2210,6 +2214,7 @@ export const HONORS: HonorItem[] = [
     title: '1st Place — Indonesian Country Rounds',
     org: 'ASEAN-China-India Youth Leadership Sustainability Startathon (ACIYLS)',
     url: 'https://www.osgyouthalliance.org/',
+    linkText: 'ASEAN-China-India Youth Leadership Sustainability Startathon (ACIYLS)',
     detail: 'Renewable energy case-study modeling and technical pitch.',
   },
   {
@@ -2217,6 +2222,7 @@ export const HONORS: HonorItem[] = [
     title: 'Best Participant / Best Student Award',
     org: 'BESTS Exchange · Institute of Science Tokyo',
     url: 'https://www.isct.ac.jp/en',
+    linkText: 'BESTS Exchange · Institute of Science Tokyo',
     detail: 'International exchange research program supervised by Dr. Eng. Ir. Farid Triawan.',
   },
   {
@@ -2224,6 +2230,7 @@ export const HONORS: HonorItem[] = [
     title: 'YSEALI Seeds for the Future Grant ($5,000 USD)',
     org: 'U.S. Department of State · US-ASEAN',
     url: 'https://ysealiseeds.com',
+    linkText: 'YSEALI Seeds for the Future Grant',
     detail: '"Emerging Leaders" award funding 90+ Thermotalkers assistive devices.',
   },
   {
@@ -2231,6 +2238,7 @@ export const HONORS: HonorItem[] = [
     title: '1st Place (Indonesia) & 2nd Place (Southeast Asia)',
     org: 'IMechE Speak Out for Engineering (SOfE)',
     url: 'https://www.imeche.org/get-involved/young-members-network/speak-out-for-engineering/about-the-competition',
+    linkText: 'IMechE Speak Out for Engineering (SOfE)',
     detail: 'International engineering technical presentation competition.',
   },
 ];

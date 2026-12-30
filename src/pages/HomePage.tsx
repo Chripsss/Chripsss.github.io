@@ -52,6 +52,7 @@ function FlagshipCard({
     (project.coverWidget === 'magnetron-sputterer' ||
       project.coverWidget === 'hot-press-abstract');
   const showVideo = !show3d && isVideoAsset(project.coverSrc, project.coverType);
+  const isCntPreview = project.slug === 'lammps-cnt-fracture';
 
   return (
     <Link
@@ -76,7 +77,11 @@ function FlagshipCard({
             muted
             playsInline
             aria-label={project.coverAlt}
-            className="h-full w-full bg-white object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className={`h-full w-full bg-white object-contain transition-transform duration-500 ease-out ${
+              isCntPreview
+                ? 'scale-[1.15] group-hover:scale-[1.18]'
+                : 'group-hover:scale-[1.02]'
+            }`}
           />
         ) : (
           <img
@@ -164,9 +169,15 @@ interface SimulationModalCardProps {
   project: SecondaryProject;
   badgeText: string;
   onSelect: (project: SecondaryProject) => void;
+  horizontal?: boolean;
 }
 
-function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCardProps) {
+function SimulationModalCard({
+  project,
+  badgeText,
+  onSelect,
+  horizontal = false,
+}: SimulationModalCardProps) {
   const showVideo = isVideoAsset(project.thumbnailSrc, project.thumbnailType);
   const darkMedia = project.thumbnailSrc.toLowerCase().includes('thermotalkers-demo');
 
@@ -174,12 +185,16 @@ function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCa
     <button
       type="button"
       onClick={() => onSelect(project)}
-      className="journal-card group flex flex-col overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700"
+      className={`journal-card group w-full overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700 ${
+        horizontal ? 'grid grid-cols-1 md:grid-cols-12' : 'flex flex-col'
+      }`}
     >
       <div
-        className={`relative aspect-[16/10] w-full overflow-hidden border-b border-journal-rule ${
-          darkMedia ? 'bg-black' : 'bg-white'
-        }`}
+        className={`relative aspect-[16/10] w-full overflow-hidden ${
+          horizontal
+            ? 'border-b border-journal-rule md:col-span-6 md:border-b-0 md:border-r'
+            : 'border-b border-journal-rule'
+        } ${darkMedia ? 'bg-black' : 'bg-white'}`}
       >
         {showVideo ? (
           <video
@@ -217,7 +232,11 @@ function SimulationModalCard({ project, badgeText, onSelect }: SimulationModalCa
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div
+        className={`flex flex-1 flex-col ${
+          horizontal ? 'justify-between p-5 sm:p-7 md:col-span-6' : 'p-5 sm:p-6'
+        }`}
+      >
         <span className="journal-kicker mb-2">{project.category}</span>
 
         <h3 className="font-serif text-[1.22rem] sm:text-[1.3rem] font-medium leading-[1.24] text-ink-primary transition-colors group-hover:text-plasma-700">
@@ -275,6 +294,11 @@ export default function HomePage() {
 
   const researchProjects = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Research');
   const simulationFlagships = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Simulations');
+  const lammpsModals = SIMULATION_MODALS.filter(
+    (s) => s.id === 'lammps-cunw-zn5' || s.id === 'sw-silicon-md'
+  );
+  const femSim = SIMULATION_MODALS.find((s) => s.id === 'impeller-fem');
+  const matlabSim = SIMULATION_MODALS.find((s) => s.id === 'boids-matlab');
   const codingProjects = FLAGSHIP_PROJECTS.filter((p) => p.category === 'Coding & Embedded');
   const activeCad = CAD_ASSEMBLIES[activeCadIdx] ?? CAD_ASSEMBLIES[0];
 
@@ -401,27 +425,93 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
-              {simulationFlagships.map((project, idx) => (
-                <FlagshipCard
-                  key={project.slug}
-                  project={project}
-                  badgeText={`Sim ${String(idx + 1).padStart(2, '0')}`}
-                  ctaLabel="Read Case Study"
-                />
-              ))}
+            {/* Subsection 1: Molecular Dynamics (MD) Simulations — LAMMPS */}
+            <div className="mt-10">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="journal-kicker">Atomistic Modeling · LAMMPS · OVITO &amp; Python</p>
+                  <h3 className="mt-1 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                    Molecular Dynamics (MD) Simulations — LAMMPS
+                  </h3>
+                </div>
+                <p className="font-mono text-[11px] text-ink-muted">
+                  {simulationFlagships.length + lammpsModals.length} LAMMPS studies
+                </p>
+              </div>
+
+              <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+                {simulationFlagships.map((project, idx) => (
+                  <FlagshipCard
+                    key={project.slug}
+                    project={project}
+                    badgeText={`MD ${String(idx + 1).padStart(2, '0')}`}
+                    ctaLabel="Read Case Study"
+                  />
+                ))}
+                {lammpsModals.map((sim, idx) => (
+                  <SimulationModalCard
+                    key={sim.id}
+                    project={sim}
+                    badgeText={`MD ${String(simulationFlagships.length + idx + 1).padStart(2, '0')}`}
+                    onSelect={setActiveSimModal}
+                  />
+                ))}
+              </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
-              {SIMULATION_MODALS.map((sim, idx) => (
-                <SimulationModalCard
-                  key={sim.id}
-                  project={sim}
-                  badgeText={`Sim ${String(simulationFlagships.length + idx + 1).padStart(2, '0')}`}
-                  onSelect={setActiveSimModal}
-                />
-              ))}
-            </div>
+            {/* Subsection 2: Finite Element Method (FEM) Simulations — Simcenter Nastran */}
+            {femSim && (
+              <div className="mt-12 border-t border-journal-rule/80 pt-9">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="journal-kicker">
+                      Structural Mechanics · Simcenter Nastran · Siemens NX
+                    </p>
+                    <h3 className="mt-1 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                      Finite Element Method (FEM) Simulations — Simcenter Nastran
+                    </h3>
+                  </div>
+                  <p className="font-mono text-[11px] text-ink-muted">
+                    1 SOL 101 linear static study
+                  </p>
+                </div>
+
+                <div className="mt-5">
+                  <SimulationModalCard
+                    project={femSim}
+                    badgeText="FEM 01"
+                    onSelect={setActiveSimModal}
+                    horizontal
+                  />
+                </div>
+              </div>
+            )}
+
+            {/* Subsection 3: Agent-Based & Collective Dynamics — MATLAB */}
+            {matlabSim && (
+              <div className="mt-12 border-t border-journal-rule/80 pt-9">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="journal-kicker">Swarm Kinematics · MATLAB · KD-Tree Search</p>
+                    <h3 className="mt-1 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
+                      Agent-Based &amp; Collective Dynamics — MATLAB
+                    </h3>
+                  </div>
+                  <p className="font-mono text-[11px] text-ink-muted">
+                    1 MATLAB collective-dynamics study
+                  </p>
+                </div>
+
+                <div className="mt-5">
+                  <SimulationModalCard
+                    project={matlabSim}
+                    badgeText="MATLAB 01"
+                    onSelect={setActiveSimModal}
+                    horizontal
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

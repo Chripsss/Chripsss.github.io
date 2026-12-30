@@ -138,6 +138,7 @@ export interface HonorItem {
   title: string;
   org: string;
   url?: string;
+  linkText?: string;
   detail: string;
 }
 

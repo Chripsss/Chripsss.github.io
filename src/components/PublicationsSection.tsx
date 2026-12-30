@@ -57,6 +57,32 @@ function renderFormattedAuthors(authors: string) {
   );
 }
 
+function renderHonorLinkedText(text: string, url?: string, linkText?: string) {
+  if (!url || !linkText || !text.includes(linkText)) {
+    return text;
+  }
+  const start = text.indexOf(linkText);
+  const end = start + linkText.length;
+  return (
+    <>
+      {text.slice(0, start)}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-inherit hover:underline decoration-current/45 underline-offset-2 transition-opacity hover:opacity-85"
+      >
+        {linkText}
+        <ExternalLink
+          className="inline-block w-3 h-3 ml-1 -mt-0.5 align-middle opacity-70"
+          aria-hidden="true"
+        />
+      </a>
+      {text.slice(end)}
+    </>
+  );
+}
+
 export function PublicationsSection({ publications, honors }: PublicationsSectionProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -265,21 +291,26 @@ export function PublicationsSection({ publications, honors }: PublicationsSectio
                         </span>
                       )}
                       <span className="font-medium text-[14.5px] text-journal-ink">
-                        {honor.title}
+                        {honor.url && !honor.linkText ? (
+                          <a
+                            href={honor.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-inherit hover:underline decoration-current/45 underline-offset-2 transition-opacity hover:opacity-85"
+                          >
+                            {honor.title}
+                            <ExternalLink
+                              className="inline-block w-3 h-3 ml-1 -mt-0.5 align-middle opacity-70"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          renderHonorLinkedText(honor.title, honor.url, honor.linkText)
+                        )}
                       </span>
-                      <span className="text-[13px] text-journal-muted">{honor.org}</span>
-                      {honor.url && (
-                        <a
-                          href={honor.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 hover:underline whitespace-nowrap"
-                          aria-label={`Official website for ${honor.title}`}
-                        >
-                          <span>Official Website</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      )}
+                      <span className="text-[13px] text-journal-muted">
+                        {renderHonorLinkedText(honor.org, honor.url, honor.linkText)}
+                      </span>
                     </div>
                     <p className="mt-1 text-[13px] leading-[1.6] text-journal-body max-w-[78ch]">
                       {honor.detail}

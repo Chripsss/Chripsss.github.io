@@ -257,7 +257,11 @@ export function Hero({ profile, slides, onOpenSimulationModal }: HeroProps) {
                           muted
                           loop
                           playsInline
-                          className="w-full h-full object-contain bg-white"
+                          className={`w-full h-full object-contain bg-white ${
+                            activeSlide.mediaSrc.toLowerCase().includes('md-cnt-fracture')
+                              ? 'scale-[1.15]'
+                              : ''
+                          }`}
                         />
                       )
                     ) : (
