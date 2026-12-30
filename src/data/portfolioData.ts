@@ -1885,16 +1885,16 @@ export const COMMITTEE_POSITIONS: CommitteePositionItem[] = [
     ctaLabel: 'View Event Overview',
   },
   {
-    id: 'sofe-project-lead',
-    role: 'Project Lead — Institutional & National Rounds',
-    organization: 'IMechE Speak Out for Engineering (SOfE) 2025 Indonesia',
-    period: '2025',
-    scopeTag: 'National Event Committee',
+    id: 'tedx-su-head-events',
+    role: 'Head of Event Division',
+    organization: 'TEDxSampoernaUniversity 2026',
+    period: 'Sep 2025 – Mar 2026',
+    scopeTag: 'Event Division Lead',
     summary:
-      'Directed planning, coordination, and execution of the 2025 SOfE institutional and national technical-presentation rounds connecting IMechE student chapters nationwide.',
+      'Oversaw, coordinated, and organized event planning for TEDxSampoernaUniversity 2026 in Jakarta using the Kanban framework via Trello.',
     highlights: [
-      'Coordinated participation across 5 Indonesian engineering universities: ITB, UGM, UMJ, Sampoerna University, and Akamigas.',
-      'Managed round logistics, judging workflows, and cross-chapter communication schedules.',
+      'Coordinated venue and event planning in collaboration with @america Jakarta and Taman Ismail Marzuki Jakarta.',
+      'Directed Event Division workflows and milestone tracking via Trello Kanban.',
     ],
   },
   {
@@ -1912,6 +1912,32 @@ export const COMMITTEE_POSITIONS: CommitteePositionItem[] = [
     ],
     routeSlug: 'thermotalkers',
     ctaLabel: 'Explore Initiative Dossier',
+  },
+  {
+    id: 'sofe-project-lead',
+    role: 'Project Lead — Institutional & National Rounds',
+    organization: 'IMechE Speak Out for Engineering (SOfE) 2025 Indonesia',
+    period: '2025',
+    scopeTag: 'National Event Committee',
+    summary:
+      'Directed planning, coordination, and execution of the 2025 SOfE institutional and national technical-presentation rounds connecting IMechE student chapters nationwide.',
+    highlights: [
+      'Coordinated participation across 5 Indonesian engineering universities: ITB, UGM, UMJ, Sampoerna University, and Akamigas.',
+      'Managed round logistics, judging workflows, and cross-chapter communication schedules.',
+    ],
+  },
+  {
+    id: 'tedx-su-event-organizer',
+    role: 'Event Organizer (Event Division)',
+    organization: 'TEDxSampoernaUniversity 2025',
+    period: 'Oct 2024 – Oct 2025',
+    scopeTag: 'Event Division',
+    summary:
+      'Planned and managed operations for TEDxSampoernaUniversity 2025 across pre-event and main-stage programs in Jakarta.',
+    highlights: [
+      'Key organizer of the pre-event in collaboration with @america, Jakarta and the main event at Salihara Theatre, Jakarta.',
+      'Authored event rundowns, developed event concepts, and ushered VIP guests during event days.',
+    ],
   },
 ];
 

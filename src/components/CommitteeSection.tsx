@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Users } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import type { CommitteePositionItem } from '../types/portfolio';
 
 export interface CommitteeSectionProps {
@@ -7,6 +8,20 @@ export interface CommitteeSectionProps {
 }
 
 export function CommitteeSection({ positions }: CommitteeSectionProps) {
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
+
+  const togglePosition = (id: string) => {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
   return (
     <section
       id="section-leadership"
@@ -30,65 +45,90 @@ export function CommitteeSection({ positions }: CommitteeSectionProps) {
           </p>
         </div>
 
-        {/* 2×2 Editorial Grid */}
-        <div className="mt-9 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {positions.map((pos) => (
-            <article
-              key={pos.id}
-              className="rounded-sm border border-journal-rule bg-white p-6 shadow-card flex flex-col"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="inline-flex items-center gap-1.5 rounded-sm border border-plasma-200 bg-plasma-50 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.06em] text-plasma-800">
-                  <Users className="h-3 w-3" aria-hidden="true" />
-                  {pos.scopeTag}
-                </span>
-                <span className="font-mono text-[11px] text-journal-muted tabular-nums">
+        {/* Compact Expandable List (Matching Honors, Grants & Distinctions) */}
+        <div className="divide-y divide-journal-rule border-b border-journal-rule">
+          {positions.map((pos) => {
+            const isExpanded = expandedIds.has(pos.id);
+            const panelId = `committee-details-${pos.id}`;
+
+            return (
+              <div
+                key={pos.id}
+                className="py-4 grid grid-cols-1 md:grid-cols-[150px_minmax(0,1fr)] gap-1.5 md:gap-6 items-baseline"
+              >
+                <span className="font-mono text-[11.5px] font-medium text-plasma-700 tabular-nums">
                   {pos.period}
                 </span>
-              </div>
 
-              <h3 className="font-serif text-[1.28rem] font-medium leading-[1.26] text-journal-ink">
-                {pos.role}
-              </h3>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
+                      <span className="font-medium text-[14.5px] text-journal-ink">
+                        {pos.role}
+                      </span>
+                      <span className="text-[13px] text-journal-muted">
+                        {pos.organization}
+                      </span>
+                    </div>
 
-              <p className="mt-1 text-[13.5px] font-medium text-plasma-800/90">
-                {pos.organization}
-              </p>
-
-              <p className="mt-3 text-[13.5px] leading-[1.64] text-journal-body">
-                {pos.summary}
-              </p>
-
-              {pos.highlights.length > 0 && (
-                <ul className="mt-3.5 space-y-1.5 text-[13px] leading-[1.58] text-journal-body">
-                  {pos.highlights.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2">
-                      <span
-                        className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-plasma-600"
+                    <button
+                      type="button"
+                      onClick={() => togglePosition(pos.id)}
+                      aria-expanded={isExpanded}
+                      aria-controls={panelId}
+                      className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700 rounded-sm"
+                    >
+                      <span>{isExpanded ? 'Hide details' : 'Read more'}</span>
+                      <ChevronDown
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
                         aria-hidden="true"
                       />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                    </button>
+                  </div>
 
-              {pos.routeSlug && (
-                <div className="mt-auto pt-4 border-t border-journal-rule/80 flex justify-end">
-                  <Link
-                    to={`/${pos.routeSlug}`}
-                    className="mt-3 group inline-flex items-center gap-1.5 font-sans text-[12.5px] font-semibold text-plasma-700 hover:text-plasma-800 transition-colors"
-                  >
-                    <span>{pos.ctaLabel ?? 'View Details'}</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  {isExpanded && (
+                    <div
+                      id={panelId}
+                      className="mt-3 rounded-sm border border-journal-rule bg-white px-4 py-3.5 text-[13px] leading-[1.62] text-journal-body max-w-[78ch] animate-editorial-in"
+                    >
+                      <p>{pos.summary}</p>
+
+                      {pos.highlights.length > 0 && (
+                        <ul className="mt-2.5 space-y-1.5">
+                          {pos.highlights.map((bullet) => (
+                            <li key={bullet} className="flex items-start gap-2">
+                              <span
+                                className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-plasma-600"
+                                aria-hidden="true"
+                              />
+                              <span>{bullet}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {pos.routeSlug && (
+                        <div className="mt-3 pt-2.5 border-t border-journal-rule/80">
+                          <Link
+                            to={`/${pos.routeSlug}`}
+                            className="group inline-flex items-center gap-1.5 font-sans text-[12.5px] font-semibold text-plasma-700 hover:text-plasma-800 transition-colors"
+                          >
+                            <span>{pos.ctaLabel ?? 'View Details'}</span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              )}
-            </article>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
