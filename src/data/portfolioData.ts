@@ -1587,7 +1587,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, 30 Hz EKF fusion, and RPLIDAR A1M8 / SLAM Toolbox mapping alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
     coverSrc: './media/ros2-rviz-lidar-scan.webp',
     coverAlt:
-      'Live RViz2 visualization of 360-degree RPLIDAR A1M8 /scan point cloud mapping indoor room walls at 30 Hz on ROS 2 Jazzy.',
+      'Live RViz2 window showing 360-degree RPLIDAR A1M8 /scan point cloud outlining indoor wall geometry on ROS 2 Jazzy.',
     kpis: [
       {
         value: '6 Packages',
