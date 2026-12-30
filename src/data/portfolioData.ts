@@ -1245,9 +1245,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Gated systems design (Gates 1–5) of a battery-isolated, 5-decade ±100 mA cyclic voltammetry potentiostat validated against real measured RHAC supercapacitor EIS spectra, 1,000-corner Monte Carlo stability sweeps, and Virtual HIL firmware tests.',
     cardSummary:
       'Pre-build engineering package (simulated & Virtual HIL verified; not yet bench-assembled) combining STM32F411, DAC8563, ADS1220, ADuM3160 isolation, and Indonesian-stocked BOM (~Rp 1.80M / $110 USD).',
-    coverSrc: './media/potentiostat-fig0.webp',
+    coverSrc: './media/potentiostat-hardware-preview.webp',
     coverAlt:
-      'System architecture diagram of the custom STM32 cyclic voltammetry potentiostat for supercapacitor diagnostics.',
+      'Isometric technical hardware illustration of the battery-isolated STM32 cyclic voltammetry potentiostat with cutaway PCB, relay bank, heatsinks, dual 3S 18650 power bay, and 3-electrode leads connected to a pouch supercapacitor cell.',
     kpis: [
       {
         value: '99.9%',
@@ -1585,9 +1585,9 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
       'Embedded robotics and multi-station sensor architecture developed at the Sampoerna University Cyber Physical Systems Lab — spanning Gazebo/EKF rover localization (Chripsss/rover_ws) and ESP32 RFID/HTTP sports telemetry (Chripsss/SportHub).',
     cardSummary:
       'Six custom ROS 2 packages implementing wheel-odometry, IMU republishing, 30 Hz EKF fusion, and RPLIDAR A1M8 / SLAM Toolbox mapping alongside a multi-station ESP32/Arduino athlete-timing and MySQL telemetry suite.',
-    coverSrc: './media/schematic-rover-iot.svg',
+    coverSrc: './media/ros2-rviz-lidar-scan.webp',
     coverAlt:
-      'System architecture diagram of the ROS 2 Jazzy 30 Hz EKF rover localization stack (Chripsss/rover_ws) and SportHub ESP32/PHP/MySQL wireless telemetry suite.',
+      'Live RViz2 visualization of 360-degree RPLIDAR A1M8 /scan point cloud mapping indoor room walls at 30 Hz on ROS 2 Jazzy.',
     kpis: [
       {
         value: '6 Packages',
@@ -1917,7 +1917,7 @@ export const COMMITTEE_POSITIONS: CommitteePositionItem[] = [
     id: 'sofe-project-lead',
     role: 'Project Lead — Institutional & National Rounds',
     organization: 'IMechE Speak Out for Engineering (SOfE) 2025 Indonesia',
-    period: '2025',
+    period: 'Aug – Oct 2025',
     scopeTag: 'National Event Committee',
     summary:
       'Directed planning, coordination, and execution of the 2025 SOfE institutional and national technical-presentation rounds connecting IMechE student chapters nationwide.',

@@ -54,21 +54,21 @@ export function CommitteeSection({ positions }: CommitteeSectionProps) {
             return (
               <div
                 key={pos.id}
-                className="py-4 grid grid-cols-1 md:grid-cols-[150px_minmax(0,1fr)] gap-1.5 md:gap-6 items-baseline"
+                className="py-4 grid grid-cols-1 md:grid-cols-[150px_minmax(0,1fr)] gap-1.5 md:gap-6 items-start"
               >
-                <span className="font-mono text-[11.5px] font-medium text-plasma-700 tabular-nums">
+                <span className="font-mono text-[11.5px] font-medium text-plasma-700 tabular-nums md:pt-0.5">
                   {pos.period}
                 </span>
 
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 min-w-0">
-                      <span className="font-medium text-[14.5px] text-journal-ink">
+                  <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+                    <div className="min-w-0">
+                      <div className="font-medium text-[14.5px] text-journal-ink leading-snug">
                         {pos.role}
-                      </span>
-                      <span className="text-[13px] text-journal-muted">
+                      </div>
+                      <div className="mt-0.5 text-[13px] text-journal-muted">
                         {pos.organization}
-                      </span>
+                      </div>
                     </div>
 
                     <button
@@ -76,7 +76,7 @@ export function CommitteeSection({ positions }: CommitteeSectionProps) {
                       onClick={() => togglePosition(pos.id)}
                       aria-expanded={isExpanded}
                       aria-controls={panelId}
-                      className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700 rounded-sm"
+                      className="inline-flex shrink-0 items-center gap-1 md:pt-0.5 font-mono text-[11px] font-medium text-plasma-700 hover:text-plasma-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-plasma-700 rounded-sm"
                     >
                       <span>{isExpanded ? 'Hide details' : 'Read more'}</span>
                       <ChevronDown
