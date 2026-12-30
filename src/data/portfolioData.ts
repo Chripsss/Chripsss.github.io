@@ -7,6 +7,7 @@ import type {
   HonorItem,
   ProfileInfo,
   PublicationItem,
+  RapidCadShowcaseData,
   SecondaryProject,
   ThermotalkersShowcaseData,
 } from '../types/portfolio';
@@ -1688,7 +1689,228 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     acknowledgments:
       'Developed at the Cyber Physical Systems (CPS) Laboratory, Faculty of Engineering and Technology, Sampoerna University (June 2025 – April 2026).',
   },
+
+  {
+    slug: 'rapidcad-2026',
+    category: 'CAD Projects',
+    title: 'RapidCAD 2026: National Siemens NX Workshop & Speed Modeling Tournament',
+    shortTitle: 'RapidCAD 2026 National CAD',
+    subtitle:
+      'National-scale dual-phase CAD competency program organized by IMechE Sampoerna University Student Chapter under the theme “Precision and Persistence” — uniting a 4.5-hour certified Siemens NX workshop with a live 5-hour speed modeling finals across 8 Indonesian universities.',
+    cardSummary:
+      'Founded and supervised Indonesia’s national dual-phase Siemens NX workshop and live Speed Modeling Tournament (24 Jan & 6 Feb 2026) — 22 finalists across 8 universities, 24-member committee, 32.2% under SAA budget.',
+    coverSrc: './media/rapidcad-hero-duel.webp',
+    coverAlt:
+      'Two finalists competing head-to-head during the RapidCAD 2026 National Speed Modeling Tournament beneath dual projection screens and the IMechE RapidCAD backdrop.',
+    kpis: [
+      {
+        value: '8 Universities',
+        label: 'National Representation',
+        sublabel: 'ITB, ITS, UGM, SU, UNJ, UMB, UNTIRTA, UMS',
+      },
+      {
+        value: '22 Finalists',
+        label: 'Tournament Competitors',
+        sublabel: 'Selected for live finals · 100+ program reach',
+      },
+      {
+        value: '4.5 h + 5 h',
+        label: 'Dual-Phase Execution',
+        sublabel: '24 Jan Workshop · 6 Feb Live Finals',
+      },
+      {
+        value: '24 Committee',
+        label: '32.2% Under SAA Budget',
+        sublabel: 'Rp 1.86M realized / Rp 2.75M proposed',
+      },
+    ],
+    metadata: [
+      { label: 'Role', value: 'Founder & Executive Supervisor · IMechE SU President' },
+      { label: 'Program Dates', value: '24 Jan 2026 & 6 Feb 2026' },
+      { label: 'Organizer', value: 'IMechE Sampoerna University Student Chapter' },
+      { label: 'Theme & Platform', value: '“Precision and Persistence” · Siemens NX & CAD' },
+    ],
+    recognition:
+      'National-scale dual-phase CAD competency program organized by IMechE Sampoerna University Student Chapter (SUSC) with industry workshop support from Hitachi Sunway.',
+    sections: [
+      {
+        id: 'rapidcad-overview',
+        title: 'Dual-Phase Program Architecture & Industry Alignment',
+        paragraphs: [
+          'RapidCAD 2026 was designed to bridge formal undergraduate mechanical engineering coursework and the efficiency-driven demands of modern industrial CAD workflows. Operating under the theme “Precision and Persistence,” the program combined structured software upskilling with timed, high-pressure modeling execution.',
+          'Phase I opened on 24 January 2026 with an offline 4.5-hour professional Siemens NX workshop led by two certified industry experts in partnership with Hitachi Sunway. Phase II followed on 6 February 2026 as a 5-hour live national Speed Modeling Tournament featuring dual-screen projection, live commentary, and broadcast recording at Sampoerna University, Jakarta.',
+        ],
+        figures: [
+          {
+            src: './media/rapidcad-workshop.webp',
+            alt: 'Engineering students attending the hands-on Siemens NX workshop inside Sampoerna University computer lab.',
+            figLabel: 'Fig. 1a',
+            caption:
+              'Phase I · Offline Siemens NX workshop in the Sampoerna University computer lab (24 Jan 2026, ~4.5 hours) featuring two certified industry experts.',
+          },
+          {
+            src: './media/rapidcad-stage.webp',
+            alt: 'RapidCAD 2026 main stage flanked by twin projection screens during the live tournament ceremony.',
+            figLabel: 'Fig. 1b',
+            caption:
+              'Phase II · Main stage, dual projection setup, livestream rig, and audience seating at Sampoerna University (6 Feb 2026, ~5 hours).',
+          },
+        ],
+      },
+      {
+        id: 'rapidcad-universities',
+        title: 'National Footprint — 8 Indonesian Universities',
+        paragraphs: [
+          'The finals brought together 22 student competitors representing 8 engineering universities across Indonesia — spanning West Java, Central Java, East Java, Banten, and Jakarta. Individual competitor names from the official attendance roster are omitted here for privacy.',
+        ],
+        table: {
+          title: 'Table 1 · Official RapidCAD 2026 Finalist Distribution by University',
+          columns: ['University', 'City / Region', 'Finalists'],
+          rows: [
+            ['Sampoerna University (SU)', 'Jakarta', '10'],
+            ['Institut Teknologi Bandung (ITB)', 'Bandung', '2'],
+            ['Universitas Gadjah Mada (UGM)', 'Yogyakarta', '2'],
+            ['Universitas Negeri Jakarta (UNJ)', 'Jakarta', '2'],
+            ['Universitas Mercu Buana (UMB)', 'Jakarta', '2'],
+            ['Universitas Sultan Ageng Tirtayasa (UNTIRTA)', 'Cilegon / Banten', '2'],
+            ['Institut Teknologi Sepuluh Nopember (ITS)', 'Surabaya', '1'],
+            ['Universitas Muhammadiyah Surakarta (UMS)', 'Surakarta', '1'],
+            ['Total National Finals Roster', '8 Universities', '22'],
+          ],
+          caption:
+            'Counts tabulated directly from the official RapidCAD 2026 Final Report participant roster (individual names omitted for privacy).',
+        },
+        figures: [
+          {
+            src: './media/rapidcad-cohort.webp',
+            alt: 'Full group photograph of RapidCAD 2026 finalists, committee members, and faculty advisor.',
+            figLabel: 'Fig. 2a',
+            caption:
+              'Full RapidCAD 2026 national cohort group photograph bringing together finalists across 8 universities, the 24-member organizing committee, and faculty advisor.',
+          },
+          {
+            src: './media/rapidcad-audience.webp',
+            alt: 'Participants and student spectators watching live tournament proceedings.',
+            figLabel: 'Fig. 2b',
+            caption:
+              'Audience and competing university delegations observing the live national Speed Modeling finals.',
+          },
+        ],
+      },
+      {
+        id: 'rapidcad-finals-ops',
+        title: 'Live Finals Execution, Budget Discipline & Post-Event Review',
+        paragraphs: [
+          'As Chapter President / Head of UKM, I oversaw a 24-member organizing committee structured with Trello Kanban and Sprint workflows — coordinating technical problem design, industry alignment, event logistics, and formal Student & Alumni Affairs (SAA) reporting alongside Project Officer Daver Azriel Putra and UKM Advisor Assoc. Prof. Dr. Kushendarsyah Saptaji.',
+          'Institutional funding requested from SAA totaled Rp 2,750,000, while final audited realization closed at Rp 1,863,802 (32.2% under budget, saving Rp 886,198). Post-event review documented concrete operational improvements for subsequent editions.',
+        ],
+        figures: [
+          {
+            src: './media/rapidcad-hero-duel.webp',
+            alt: 'Two finalists modeling side by side under timed competition conditions at RapidCAD 2026.',
+            figLabel: 'Fig. 3a',
+            caption:
+              'Head-to-head live finals modeling round displaying real-time CAD screens on stage projection during the 6 Feb 2026 tournament.',
+          },
+          {
+            src: './media/rapidcad-winners.webp',
+            alt: 'RapidCAD 2026 winners podium holding plaques and certificates alongside Christian Keintjem and Dr. Kushendarsyah Saptaji.',
+            figLabel: 'Fig. 3b',
+            caption:
+              'National winners podium with Chapter President Christian A. Keintjem (left) and UKM Advisor Dr. Kushendarsyah Saptaji (right) on 6 Feb 2026.',
+          },
+        ],
+        table: {
+          title: 'Table 2 · Audited SAA Budget Realization (RapidCAD 2026 Final Report)',
+          columns: ['Budget Line Item', 'SAA Proposed (IDR)', 'Realized (IDR)', 'Variance'],
+          rows: [
+            ['ID Card / Winner Frames', 'Rp 150,000', 'Rp 330,000', '+Rp 180,000'],
+            ['Lunch (Participants)', 'Rp 1,800,000', 'Rp 1,307,000', '−Rp 493,000'],
+            ['Banner, Backdrop & Poster Set', 'Rp 800,000', 'Rp 226,802', '−Rp 573,198'],
+            ['Total SAA Budget', 'Rp 2,750,000', 'Rp 1,863,802', '−Rp 886,198 (−32.2%)'],
+          ],
+          caption:
+            'Transcribed verbatim from the Realization table in (SAA) Report RapidCAD National 2026.docx. Full event total across merch, certificates, and logistics was managed alongside SAA allocations.',
+        },
+        bullets: [
+          'Event flow & announcement script: Lock final podium announcement sequence and stage run-throughs with MC and committee leads.',
+          'MC & commentator boundaries: Separate live CAD play-by-play commentary from ceremony hosting duties to prevent overlap.',
+          'Liaison Officer (LO) wayfinding: Deploy clearer campus signage and LO escort checkpoints for visiting out-of-town universities.',
+          'Projector & livestream lighting: Manage floor traffic around projection cones and balance ambient window lighting for broadcast clarity.',
+        ],
+      },
+    ],
+    acknowledgments:
+      'Organized by Institution of Mechanical Engineers (IMechE) Sampoerna University Student Chapter (SUSC) under Chapter President / Head of UKM Christian Abhipraya Keintjem, Project Officer Daver Azriel Putra, and UKM Advisor Assoc. Prof. Dr. Kushendarsyah Saptaji, with industry workshop support from Hitachi Sunway and institutional approval from Sampoerna University Student & Alumni Affairs (SAA). Individual competitor names are omitted for privacy.',
+  },
 ];
+
+export const RAPIDCAD_SHOWCASE: RapidCadShowcaseData = {
+  kicker: 'IMechE SU Student Chapter · National Dual-Phase Program',
+  title: 'RapidCAD 2026: National Siemens NX Workshop & Speed Modeling Tournament',
+  subtitle:
+    'Founded and supervised a national-scale dual-phase CAD competency program under the theme “Precision and Persistence” — combining certified Siemens NX industry training with live head-to-head speed modeling finals across 8 Indonesian universities.',
+  heroImageSrc: './media/rapidcad-hero-duel.webp',
+  heroImageAlt:
+    'Two finalists competing head-to-head during the RapidCAD 2026 National Speed Modeling Tournament beneath dual projection screens.',
+  logoImageSrc: './media/rapidcad-logo.webp',
+  logoImageAlt: 'Official RapidCAD 2026 National Speed Modeling Tournament logo.',
+  workshopImageSrc: './media/rapidcad-workshop.webp',
+  workshopImageAlt:
+    'Offline Siemens NX workshop inside Sampoerna University computer lab during RapidCAD 2026 Phase I.',
+  winnersImageSrc: './media/rapidcad-winners.webp',
+  winnersImageAlt:
+    'RapidCAD 2026 National Winners Podium with Christian Abhipraya Keintjem and Dr. Kushendarsyah Saptaji.',
+  stageImageSrc: './media/rapidcad-stage.webp',
+  stageImageAlt:
+    'RapidCAD 2026 live tournament main stage flanked by twin projection screens.',
+  metrics: [
+    { value: '8 Universities', label: 'National Footprint', sublabel: 'ITB, ITS, UGM, SU, UNJ & more' },
+    { value: '22 Finalists', label: 'Finals Roster', sublabel: '100+ total program reach' },
+    { value: '4.5 h + 5 h', label: 'Dual-Phase Format', sublabel: '24 Jan Workshop · 6 Feb Finals' },
+    { value: '−32.2%', label: 'Under SAA Budget', sublabel: 'Rp 1.86M / Rp 2.75M realized' },
+  ],
+  partners: [
+    {
+      name: 'IMechE SU Chapter',
+      role: 'Organizer (SUSC)',
+      logoSrc: './media/logo-imeche.webp',
+    },
+    {
+      name: 'Sampoerna University',
+      role: 'Host Venue · SAA',
+      logoSrc: './media/logo-su.webp',
+    },
+    {
+      name: 'Hitachi Sunway',
+      role: 'Industry CAD Partner',
+      monogram: 'HS',
+    },
+    {
+      name: 'RapidCAD 2026',
+      role: 'National Tournament',
+      logoSrc: './media/rapidcad-logo.webp',
+    },
+  ],
+  phase1Title: 'Phase I · Professional Siemens NX Workshop',
+  phase1Subtitle: '24 January 2026 · ~4.5 Hours Offline Computer Lab',
+  phase1Points: [
+    'Hands-on Siemens NX session preparing participants for industrial parametric speed and assembly workflows.',
+    'Co-delivered with two certified professional industry experts in partnership with Hitachi Sunway.',
+    'Bridged formal mechanical engineering coursework with real-world tolerance and efficiency standards.',
+    'Open training foundation ahead of the high-pressure national speed modeling qualification round.',
+  ],
+  phase2Title: 'Phase II · Speed Modeling Finals & Operations',
+  phase2Subtitle: '6 February 2026 · ~5 Hours Live National Tournament',
+  phase2Points: [
+    '22 finalists representing 8 universities (SU 10, ITB 2, UGM 2, UNJ 2, UMB 2, UNTIRTA 2, ITS 1, UMS 1).',
+    'Head-to-head live finals with dual projection screens, stage commentary, and broadcast documentation.',
+    'Executed by a 24-member committee managed via Trello Kanban & Sprint workflows.',
+    'Audited SAA realization closed at Rp 1,863,802 vs. Rp 2,750,000 proposed (32.2% savings).',
+  ],
+  routeSlug: 'rapidcad-2026',
+  ctaLabel: 'Explore Full Report, Roster & Budget Dossier',
+};
 
 export const THERMOTALKERS_SHOWCASE: ThermotalkersShowcaseData = {
   kicker: 'YSEALI Seeds for the Future 2025 · $5,000 USD Grant',

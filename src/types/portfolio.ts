@@ -174,6 +174,32 @@ export interface ThermotalkersShowcaseData {
   ctaLabel: string;
 }
 
+export interface RapidCadShowcaseData {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  heroImageSrc: string;
+  heroImageAlt: string;
+  logoImageSrc: string;
+  logoImageAlt: string;
+  workshopImageSrc: string;
+  workshopImageAlt: string;
+  winnersImageSrc: string;
+  winnersImageAlt: string;
+  stageImageSrc: string;
+  stageImageAlt: string;
+  metrics: KpiMetric[];
+  partners: PartnerLogoItem[];
+  phase1Title: string;
+  phase1Subtitle: string;
+  phase1Points: string[];
+  phase2Title: string;
+  phase2Subtitle: string;
+  phase2Points: string[];
+  routeSlug: string;
+  ctaLabel: string;
+}
+
 export interface SkillGroup {
   category: string;
   items: string[];

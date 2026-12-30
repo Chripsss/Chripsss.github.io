@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Award, Box, FolderGit2, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Box, FolderGit2, Play } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Hero } from '../components/Hero';
+import { RapidCadShowcase } from '../components/RapidCadShowcase';
 import { ThermotalkersShowcase } from '../components/ThermotalkersShowcase';
 import { PublicationsSection } from '../components/PublicationsSection';
 import { AboutFooter } from '../components/AboutFooter';
@@ -16,12 +17,12 @@ import {
 import {
   CAD_ASSEMBLIES,
   CAD_GALLERY,
-  CAD_HIGHLIGHT,
   FLAGSHIP_PROJECTS,
   HERO_SLIDES,
   HONORS,
   PROFILE_INFO,
   PUBLICATIONS,
+  RAPIDCAD_SHOWCASE,
   RESEARCH_LAB_NOTE,
   SIMULATION_MODALS,
   THERMOTALKERS_SHOWCASE,
@@ -575,9 +576,13 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="max-w-[42ch] text-[13.5px] leading-relaxed text-ink-muted">
-                Interactive WebGL CAD assembly bay pre-wired for upcoming SolidWorks, Siemens NX,
-                and Fusion 360 `.glb` exports.
+                National CAD competition leadership (RapidCAD 2026), interactive 3D vacuum-hardware
+                assemblies, and native Siemens NX part &amp; drafting archives.
               </p>
+            </div>
+
+            <div className="mt-9">
+              <RapidCadShowcase data={RAPIDCAD_SHOWCASE} />
             </div>
 
             {/* Inline Interactive 3D CAD Viewport Card */}
@@ -745,55 +750,6 @@ export default function HomePage() {
                     </div>
                   </div>
                 ))}
-              </div>
-            </div>
-
-            {/* Companion CAD Leadership Card */}
-            <div className="mt-6 rounded-sm border border-journal-rule bg-white p-6 shadow-card sm:p-7">
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-plasma-700">
-                      <Award className="h-3.5 w-3.5" aria-hidden="true" />
-                      {CAD_HIGHLIGHT.kicker}
-                    </span>
-                  </div>
-                  <h3 className="mt-2 font-serif text-[1.45rem] font-medium leading-[1.24] text-ink-primary">
-                    {CAD_HIGHLIGHT.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-[11px] text-ink-muted">
-                    {CAD_HIGHLIGHT.period}
-                  </p>
-                  <p className="mt-3 text-[14px] leading-[1.68] text-ink-body">
-                    {CAD_HIGHLIGHT.summary}
-                  </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {CAD_HIGHLIGHT.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-sm border border-journal-rule bg-journal-paper px-2 py-0.5 font-mono text-[10px] text-ink-muted"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid shrink-0 grid-cols-3 gap-4 border-t border-journal-rule pt-5 lg:w-[360px] lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                  {CAD_HIGHLIGHT.metrics.map((m) => (
-                    <div key={m.label}>
-                      <div className="tabular-nums font-mono text-[15px] font-semibold leading-tight text-ink-primary">
-                        {m.value}
-                      </div>
-                      <div className="mt-1 text-[11px] font-medium leading-snug text-ink-body">
-                        {m.label}
-                      </div>
-                      {m.sublabel && (
-                        <div className="mt-0.5 text-[10px] text-ink-muted">{m.sublabel}</div>
-                      )}
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </div>
