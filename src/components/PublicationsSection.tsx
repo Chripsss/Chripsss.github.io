@@ -34,11 +34,11 @@ async function copyTextSafe(text: string): Promise<boolean> {
 
 function getStatusPillClasses(status: string): string {
   const s = status.toLowerCase();
-  if (s.includes('review') || s.includes('submitted')) {
-    return 'bg-plasma-50 text-plasma-800 border-plasma-200';
-  }
   if (s.includes('publish') || s.includes('proceeding')) {
     return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  }
+  if (s.includes('review') || s.includes('submitted')) {
+    return 'bg-plasma-50 text-plasma-800 border-plasma-200';
   }
   return 'bg-slate-100 text-slate-700 border-slate-200';
 }
