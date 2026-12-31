@@ -2361,6 +2361,32 @@ export const PUBLICATIONS: PublicationItem[] = [
     apa: 'Keintjem, C. A., Saptaji, K., Irsan, M. J. A., Wu, Y., & Darma, P. N. (2026). Interfacial optimization of sustainable aqueous rice husk activated carbon supercapacitors [Manuscript submitted for publication, December 15, 2026]. Journal of Applied Electrochemistry.',
   },
   {
+    id: 'jamt-2026',
+    type: 'Journal Article',
+    status: 'Published · Peer-Reviewed',
+    title:
+      'Electric Linear Actuator-Driven Benchtop Injection Molding Machine: Performance of CNC-Milled Aluminium Versus SLA 3D-Printed Resin Molds',
+    authors:
+      'K. Saptaji*, S. R. Abdillah, Ifat, F. Triawan, C. A. Keintjem, I. Setiawan, A. Azhari, and A. I. Ramadhan',
+    venue: 'Journal of Advanced Manufacturing Technology (JAMT), Vol. 20, No. 3, pp. 33–55',
+    year: '2026',
+    url: 'https://jamt.utem.edu.my/jamt/article/view/7135',
+    summary:
+      'Co-authored peer-reviewed study (data collection) developing a compact electric linear actuator benchtop injection molding machine (1,500 N actuator, 76.43 MPa pressure, FEA safety factor 3.94) and comparing CNC-milled Al-6061 molds (2.71–3.37% dimensional error across 10 PP runs at 170 °C, 300 s hold, 5.88 mm/s) against SLA High Temp resin molds (3.36–5.97% error, core fracture after run 6).',
+    bibtex: `@article{saptaji2026benchtop,
+  author  = {Saptaji, K. and Abdillah, S. R. and Ifat and Triawan, F. and Keintjem, C. A. and Setiawan, I. and Azhari, A. and Ramadhan, A. I.},
+  title   = {Electric Linear Actuator-Driven Benchtop Injection Molding Machine: Performance of CNC-Milled Aluminium Versus SLA 3D-Printed Resin Molds},
+  journal = {Journal of Advanced Manufacturing Technology (JAMT)},
+  volume  = {20},
+  number  = {3},
+  pages   = {33--55},
+  year    = {2026},
+  issn    = {1985-3157},
+  url     = {https://jamt.utem.edu.my/jamt/article/view/7135}
+}`,
+    apa: 'Saptaji, K., Abdillah, S. R., Ifat, Triawan, F., Keintjem, C. A., Setiawan, I., Azhari, A., & Ramadhan, A. I. (2026). Electric linear actuator-driven benchtop injection molding machine: Performance of CNC-milled aluminium versus SLA 3D-printed resin molds. Journal of Advanced Manufacturing Technology (JAMT), 20(3), 33–55. https://jamt.utem.edu.my/jamt/article/view/7135',
+  },
+  {
     id: 'pub-uav-propeller-2026',
     type: 'Conference / Journal Manuscript',
     status: 'Working Submission · 2026',

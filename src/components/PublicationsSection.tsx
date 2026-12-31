@@ -44,7 +44,7 @@ function getStatusPillClasses(status: string): string {
 }
 
 function renderFormattedAuthors(authors: string) {
-  const match = authors.match(/(Christian\s+(?:A\.|Abhipraya)\s+Keintjem|Keintjem,\s*C\.\s*A\.?)/i);
+  const match = authors.match(/(Christian\s+(?:A\.|Abhipraya)\s+Keintjem|C\.\s*A\.\s*Keintjem\*?|Keintjem,\s*C\.\s*A\.?)/i);
   if (!match || match.index === undefined) return authors;
   const start = match.index;
   const end = start + match[0].length;
